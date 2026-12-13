@@ -44,6 +44,7 @@ chiller. Water for the chiller's own heat rejection is not counted.
 """
 import argparse
 import csv
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -96,6 +97,11 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "text.color"
 
 
 # ---- psychrometrics ----------------------------------------------------------
+def covering_value(x, share):
+    """Smallest hourly value with at least `share` of the hours at or below it."""
+    xs = np.sort(np.asarray(x, dtype=float))
+    return xs[int(np.ceil(share * len(xs))) - 1]
+
 def p_sat(t):
     """Saturation pressure of water vapour over liquid, Pa (Magnus form, t in C)."""
     return 610.94 * np.exp(17.625 * t / (t + 243.04))
@@ -165,13 +171,19 @@ def read_epw(path):
     lines = Path(path).read_text(errors="ignore").splitlines()
     loc = lines[0].split(",")
     des = lines[1].split(",")
+    edition = des[2].strip() if len(des) > 2 and des[0].strip().upper() == "DESIGN CONDITIONS" else None
     design = None
     try:
         c = des.index("Cooling")
         design = dict(db_04=float(des[c + 3]), mcwb_04=float(des[c + 4]), wb_04=float(des[c + 9]), mcdb_04=float(des[c + 10]))
         e = des.index("Extremes")
-        # extreme annual dry bulb and wet bulb with a 20-year return period (n = 20 maxima)
-        design.update(db_n20=float(des[e + 13]), wb_n20=float(des[e + 25]))
+        # extreme annual dry bulb and wet bulb with a 20-year return period (n = 20 maxima). The fixed offsets fit
+        # the layout of these files: 3 wind speeds, then 12 dry-bulb and 12 wet-bulb values. Any other layout is skipped.
+        n_ext = sum(1 for x in des[e + 1:] if x.strip())
+        if n_ext == 27:
+            design.update(db_n20=float(des[e + 13]), wb_n20=float(des[e + 25]))
+        else:
+            print(f"  ! {Path(path).name}: {n_ext} values after 'Extremes', not 27 ({edition}); 20-year extremes are skipped")
     except (ValueError, IndexError):
         if design is None:
             print(f"  ! {Path(path).name}: no ASHRAE design conditions in the header; design-point outputs are skipped")
@@ -190,7 +202,8 @@ def read_epw(path):
         a = a[ok]
     if len(a) < 24:
         raise SystemExit(f"{Path(path).name}: no usable hours (dry bulb, humidity and pressure are all needed)")
-    return dict(station=loc[1], lat=float(loc[6]), lon=float(loc[7]), design=design,
+    source = dict(file=Path(path).name, sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(), design_edition=edition)
+    return dict(station=loc[1], lat=float(loc[6]), lon=float(loc[7]), design=design, source=source,
                 month=a[:, 0].astype(int), day=a[:, 1].astype(int), hour=a[:, 2].astype(int),
                 tdb=a[:, 3], tdp=np.minimum(a[:, 4], a[:, 3]), p=a[:, 5])
 
@@ -335,7 +348,9 @@ def analyse(w):
     out["quality"] = q
     # coolant supply temperature the racks would have to accept for 99.5 % (and all) of the hours to be chiller-free;
     # the outdoor percentiles are given too so other approach temperatures can be applied by hand
-    out["threshold"] = {t: dict(p995=float(np.percentile(out["tech"][t]["coolant_hourly"], 99.5)),
+    # p995 is the hourly value at rank ceil(0.995 n), so at least 99.5 % of hours are at or below it
+    # (np.percentile interpolates between hours and can fall short)
+    out["threshold"] = {t: dict(p995=float(covering_value(out["tech"][t]["coolant_hourly"], 0.995)),
                                 p100=float(out["tech"][t]["coolant_hourly"].max())) for t in TECH}
     out["outdoor_p995"] = dict(db=float(np.percentile(w["tdb"], 99.5)), wb=float(np.percentile(twb, 99.5)))
     out["twb"] = twb
@@ -391,7 +406,7 @@ def fig_matrix(results, path):
         ax.set_xlabel("coolant supply temperature at the rack")
         for sp in ax.spines.values():
             sp.set_visible(False)
-    fig.text(0.125, 0.965, "Share of the year a Gulf data centre could cool its liquid-cooled racks without chillers (%)",
+    fig.text(0.125, 0.965, "Share of the year the liquid loop of a Gulf data centre needs no chiller (%)",
              fontsize=17, fontweight="bold", va="center")
     fig.text(0.125, 0.918, f"Typical year (TMYx 2011-2025), hourly. Approach: dry cooler {DRY_APPROACH:g} K, tower {TOWER_APPROACH:g} K "
              f"(small print: tower theory), CDU {CDU_APPROACH:g} K. Adiabatic pads {100 * PAD_EFFICIENCY:.0f} % effective. "
@@ -653,7 +668,7 @@ def main():
     print("   " + ", ".join(f"{c} {results[c]['air_loop_free_pct']:.0f} %" for c in cities))
     print("   with the approach from tower theory (band): "
           + ", ".join(f"{c} {results[c]['air_loop_free_theory_pct'][0]:.0f} to {results[c]['air_loop_free_theory_pct'][1]:.0f} %" for c in cities))
-    slim = {c: dict(station=results[c]["station"], design=results[c]["design"],
+    slim = {c: dict(station=results[c]["station"], source=weather[c]["source"], design=results[c]["design"],
                     tdb_max=round(results[c]["tdb_max"], 1), twb_max=round(results[c]["twb_max"], 1),
                     air_loop_free_pct=round(results[c]["air_loop_free_pct"], 1),
                     air_loop_free_theory_pct=[round(x, 1) for x in results[c]["air_loop_free_theory_pct"]],

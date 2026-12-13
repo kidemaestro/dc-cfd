@@ -1,0 +1,411 @@
+Post-hoc review checks, step 4 (not scores). Finished runs: aau_idle, d1_ff_eb, s1_tm, s2_ff, s2_q075, s2_q125, s3_face, s3_umean, s5_blank, s6_tab1, s9_bke
+
+0. Inputs: measured values in comparison.csv against data/measured_<period>.json
+  aau_idle    64 sensors compared, 0 differ by more than 0.0005
+  d1_ff_eb    64 sensors compared, 0 differ by more than 0.0005
+  s1_tm       64 sensors compared, 0 differ by more than 0.0005
+  s2_ff       64 sensors compared, 0 differ by more than 0.0005
+  s2_q075     64 sensors compared, 0 differ by more than 0.0005
+  s2_q125     64 sensors compared, 0 differ by more than 0.0005
+  s3_face     64 sensors compared, 0 differ by more than 0.0005
+  s3_umean    64 sensors compared, 0 differ by more than 0.0005
+  s5_blank    64 sensors compared, 0 differ by more than 0.0005
+  s6_tab1     64 sensors compared, 0 differ by more than 0.0005
+  s9_bke      64 sensors compared, 0 differ by more than 0.0005
+
+1. Rack inlets, racks 2-6 (rack 5 = mean of its four front sensors)
+
+[aau_idle]  period idle, cell 0.05 m, 15000 iterations, fan-coil air 0.460 m3/s
+  R1: measured 23.651  model 22.951  error -0.700 K (empty, not in the score)
+  R2: measured 23.535  model 22.746  error -0.789 K
+  R3: measured 23.434  model 22.685  error -0.749 K
+  R4: measured 23.336  model 22.647  error -0.689 K
+  R5: measured 24.035  model 23.011  error -1.024 K
+  R6: measured 23.168  model 23.256  error +0.088 K
+  racks 2-6: mae 0.668  bias -0.633  rmse 0.737  max 1.024  low 4 of 5
+  registered in result.json: mae 0.668  bias -0.633  rmse 0.737
+  rack-bias shift: -0.411 vs t_v2_idle, -0.551 vs t_v2b_idle
+
+[d1_ff_eb]  period idle, cell 0.1 m, 10000 iterations, fan-coil air 1.516 m3/s
+  R1: measured 23.651  model 23.322  error -0.329 K (empty, not in the score)
+  R2: measured 23.535  model 23.291  error -0.244 K
+  R3: measured 23.434  model 23.393  error -0.041 K
+  R4: measured 23.336  model 23.469  error +0.133 K
+  R5: measured 24.035  model 23.557  error -0.478 K
+  R6: measured 23.168  model 23.663  error +0.495 K
+  racks 2-6: mae 0.278  bias -0.027  rmse 0.332  max 0.495  low 3 of 5
+  registered in result.json: mae 0.278  bias -0.027  rmse 0.332
+  rack-bias shift: +0.194 vs t_v2_idle, +0.054 vs t_v2b_idle
+
+[s1_tm]  period idle, cell 0.1 m, 10000 iterations, fan-coil air 0.582 m3/s
+  R1: measured 23.651  model 23.688  error +0.037 K (empty, not in the score)
+  R2: measured 23.535  model 23.548  error +0.013 K
+  R3: measured 23.434  model 23.460  error +0.026 K
+  R4: measured 23.336  model 23.562  error +0.226 K
+  R5: measured 24.035  model 23.890  error -0.145 K
+  R6: measured 23.168  model 23.970  error +0.802 K
+  racks 2-6: mae 0.242  bias +0.184  rmse 0.379  max 0.802  low 1 of 5
+  registered in result.json: mae 0.242  bias 0.184  rmse 0.378
+  rack-bias shift: +0.406 vs t_v2_idle, +0.266 vs t_v2b_idle
+
+[s2_ff]  period idle, cell 0.1 m, 10000 iterations, fan-coil air 1.516 m3/s
+  R1: measured 23.651  model 20.062  error -3.589 K (empty, not in the score)
+  R2: measured 23.535  model 20.153  error -3.382 K
+  R3: measured 23.434  model 20.347  error -3.087 K
+  R4: measured 23.336  model 20.476  error -2.860 K
+  R5: measured 24.035  model 20.557  error -3.478 K
+  R6: measured 23.168  model 20.677  error -2.491 K
+  racks 2-6: mae 3.060  bias -3.060  rmse 3.081  max 3.478  low 5 of 5
+  registered in result.json: mae 3.06  bias -3.06  rmse 3.081
+  rack-bias shift: -2.838 vs t_v2_idle, -2.978 vs t_v2b_idle
+
+[s2_q075]  period idle, cell 0.1 m, 10000 iterations, fan-coil air 0.345 m3/s
+  R1: measured 23.651  model 24.294  error +0.643 K (empty, not in the score)
+  R2: measured 23.535  model 24.387  error +0.852 K
+  R3: measured 23.434  model 23.927  error +0.493 K
+  R4: measured 23.336  model 23.954  error +0.618 K
+  R5: measured 24.035  model 24.608  error +0.573 K
+  R6: measured 23.168  model 24.503  error +1.335 K
+  racks 2-6: mae 0.774  bias +0.774  rmse 0.832  max 1.335  low 0 of 5
+  registered in result.json: mae 0.774  bias 0.774  rmse 0.832
+  rack-bias shift: +0.995 vs t_v2_idle, +0.856 vs t_v2b_idle
+
+[s2_q125]  period idle, cell 0.1 m, 10000 iterations, fan-coil air 0.575 m3/s
+  R1: measured 23.651  model 22.604  error -1.047 K (empty, not in the score)
+  R2: measured 23.535  model 22.454  error -1.081 K
+  R3: measured 23.434  model 22.414  error -1.020 K
+  R4: measured 23.336  model 22.523  error -0.813 K
+  R5: measured 24.035  model 22.834  error -1.201 K
+  R6: measured 23.168  model 22.863  error -0.305 K
+  racks 2-6: mae 0.884  bias -0.884  rmse 0.939  max 1.201  low 5 of 5
+  registered in result.json: mae 0.884  bias -0.884  rmse 0.939
+  rack-bias shift: -0.663 vs t_v2_idle, -0.803 vs t_v2b_idle
+
+[s3_face]  period idle, cell 0.1 m, 10000 iterations, fan-coil air 0.460 m3/s
+  R1: measured 23.651  model 21.838  error -1.813 K (empty, not in the score)
+  R2: measured 23.535  model 22.045  error -1.490 K
+  R3: measured 23.434  model 22.410  error -1.024 K
+  R4: measured 23.336  model 22.733  error -0.603 K
+  R5: measured 24.035  model 22.906  error -1.129 K
+  R6: measured 23.168  model 22.647  error -0.521 K
+  racks 2-6: mae 0.953  bias -0.953  rmse 1.018  max 1.490  low 5 of 5
+  registered in result.json: mae 0.953  bias -0.953  rmse 1.018
+  rack-bias shift: -0.732 vs t_v2_idle, -0.872 vs t_v2b_idle
+
+[s3_umean]  period idle, cell 0.1 m, 10000 iterations, fan-coil air 0.460 m3/s
+  R1: measured 23.651  model 22.835  error -0.816 K (empty, not in the score)
+  R2: measured 23.535  model 22.763  error -0.772 K
+  R3: measured 23.434  model 22.843  error -0.591 K
+  R4: measured 23.336  model 23.100  error -0.236 K
+  R5: measured 24.035  model 23.474  error -0.561 K
+  R6: measured 23.168  model 23.346  error +0.178 K
+  racks 2-6: mae 0.468  bias -0.396  rmse 0.519  max 0.772  low 4 of 5
+  registered in result.json: mae 0.468  bias -0.396  rmse 0.519
+  rack-bias shift: -0.175 vs t_v2_idle, -0.315 vs t_v2b_idle
+
+[s5_blank]  period idle, cell 0.1 m, 10000 iterations, fan-coil air 0.460 m3/s
+  R1: measured 23.651  model 22.446  error -1.205 K (empty, not in the score)
+  R2: measured 23.535  model 22.464  error -1.071 K
+  R3: measured 23.434  model 22.378  error -1.056 K
+  R4: measured 23.336  model 22.672  error -0.664 K
+  R5: measured 24.035  model 22.810  error -1.225 K
+  R6: measured 23.168  model 22.837  error -0.331 K
+  racks 2-6: mae 0.869  bias -0.869  rmse 0.929  max 1.225  low 5 of 5
+  registered in result.json: mae 0.869  bias -0.869  rmse 0.929
+  rack-bias shift: -0.648 vs t_v2_idle, -0.788 vs t_v2b_idle
+
+[s6_tab1]  period idle, cell 0.1 m, 10000 iterations, fan-coil air 0.460 m3/s
+  R1: measured 23.651  model 23.584  error -0.067 K (empty, not in the score)
+  R2: measured 23.535  model 23.322  error -0.213 K
+  R3: measured 23.434  model 22.892  error -0.542 K
+  R4: measured 23.336  model 23.056  error -0.280 K
+  R5: measured 24.035  model 23.555  error -0.480 K
+  R6: measured 23.168  model 23.741  error +0.573 K
+  racks 2-6: mae 0.418  bias -0.188  rmse 0.442  max 0.573  low 4 of 5
+  registered in result.json: mae 0.418  bias -0.188  rmse 0.442
+  rack-bias shift: +0.033 vs t_v2_idle, -0.107 vs t_v2b_idle
+
+[s9_bke]  period idle, cell 0.1 m, 10000 iterations, fan-coil air 0.460 m3/s
+  R1: measured 23.651  model 23.885  error +0.234 K (empty, not in the score)
+  R2: measured 23.535  model 23.461  error -0.074 K
+  R3: measured 23.434  model 22.974  error -0.460 K
+  R4: measured 23.336  model 23.227  error -0.109 K
+  R5: measured 24.035  model 23.752  error -0.282 K
+  R6: measured 23.168  model 23.966  error +0.799 K
+  racks 2-6: mae 0.345  bias -0.025  rmse 0.435  max 0.799  low 4 of 5
+  registered in result.json: mae 0.345  bias -0.025  rmse 0.435
+  rack-bias shift: +0.196 vs t_v2_idle, +0.056 vs t_v2b_idle
+
+[t_v2_idle (pre-freeze ref)]  period idle, cell 0.1 m, 8000 iterations, fan-coil air 0.460 m3/s
+  R1: measured 23.651  model 23.302  error -0.349 K (empty, not in the score)
+  R2: measured 23.535  model 23.234  error -0.301 K
+  R3: measured 23.434  model 22.960  error -0.474 K
+  R4: measured 23.336  model 23.079  error -0.257 K
+  R5: measured 24.035  model 23.597  error -0.438 K
+  R6: measured 23.168  model 23.532  error +0.364 K
+  racks 2-6: mae 0.367  bias -0.221  rmse 0.376  max 0.474  low 4 of 5
+  registered in result.json: mae 0.367  bias -0.221  rmse 0.376
+
+[t_v2b_idle (pre-freeze ref)]  period idle, cell 0.1 m, 8000 iterations, fan-coil air 0.460 m3/s
+  R1: measured 23.651  model 23.774  error +0.123 K (empty, not in the score)
+  R2: measured 23.535  model 23.415  error -0.120 K
+  R3: measured 23.434  model 22.959  error -0.475 K
+  R4: measured 23.336  model 23.168  error -0.168 K
+  R5: measured 24.035  model 23.678  error -0.357 K
+  R6: measured 23.168  model 23.881  error +0.713 K
+  racks 2-6: mae 0.367  bias -0.081  rmse 0.425  max 0.713  low 4 of 5
+  registered in result.json: mae 0.367  bias -0.081  rmse 0.425
+
+2. Centred comparison (post hoc): each model's mean offset removed; idle runs only
+
+[aau_idle] this model, all 4 rack-5 sensors: mae 0.668  bias -0.633  rmse 0.737  cmae 0.288  crmse 0.378  offset share 73.7 %  r -0.025
+[aau_idle] this model, without rack 5's top:  mae 0.518  bias -0.483  rmse 0.590  cmae 0.312  crmse 0.340  r -0.610
+  paper vs this window: mae 1.622  bias -1.622  rmse 1.653  cmae 0.295  crmse 0.322  offset share 96.2 %  r -0.032
+  paper vs its own figure: mae 1.614  bias -1.614  rmse 1.655  cmae 0.297  crmse 0.365  offset share 95.1 %  r +0.020
+  paper vs this window, without rack 5's top (paper R5 as plotted): mae 1.438  bias -1.438  rmse 1.456  cmae 0.186  crmse 0.224  offset share 97.6 %  r -0.247
+  References (no CFD):
+    every rack at the observed mean 23.502 C (all 4 rack-5 sensors): mae 0.227  rmse 0.293  (any constant has this centred error)
+    every rack at the observed mean 23.318 C (without rack 5's top): mae 0.140  rmse 0.157  (any constant has this centred error)
+    every rack at the mixed speed-weighted return 24.267 C: mae 0.765  bias +0.765  rmse 0.820  (CFD better by +0.097 K MAE)
+    every rack at the mixed time-mean return 24.410 C: mae 0.908  bias +0.908  rmse 0.954  (CFD better by +0.240 K MAE)
+
+[d1_ff_eb] this model, all 4 rack-5 sensors: mae 0.278  bias -0.027  rmse 0.332  cmae 0.273  crmse 0.331  offset share 0.7 %  r -0.099
+[d1_ff_eb] this model, without rack 5's top:  mae 0.263  bias +0.149  rmse 0.312  cmae 0.240  crmse 0.274  r -0.889
+
+[s1_tm] this model, all 4 rack-5 sensors: mae 0.242  bias +0.184  rmse 0.379  cmae 0.264  crmse 0.331  offset share 23.7 %  r +0.150
+[s1_tm] this model, without rack 5's top:  mae 0.336  bias +0.336  rmse 0.462  cmae 0.297  crmse 0.318  r -0.776
+
+[s2_ff] this model, all 4 rack-5 sensors: mae 3.060  bias -3.060  rmse 3.081  cmae 0.307  crmse 0.359  offset share 98.6 %  r -0.099
+[s2_ff] this model, without rack 5's top:  mae 2.887  bias -2.887  rmse 2.905  cmae 0.278  crmse 0.321  r -0.882
+
+[s2_q075] this model, all 4 rack-5 sensors: mae 0.774  bias +0.774  rmse 0.832  cmae 0.256  crmse 0.305  offset share 86.6 %  r +0.439
+[s2_q075] this model, without rack 5's top:  mae 0.862  bias +0.862  rmse 0.912  cmae 0.250  crmse 0.298  r -0.154
+
+[s2_q125] this model, all 4 rack-5 sensors: mae 0.884  bias -0.884  rmse 0.939  cmae 0.260  crmse 0.316  offset share 88.7 %  r +0.204
+[s2_q125] this model, without rack 5's top:  mae 0.729  bias -0.729  rmse 0.793  cmae 0.291  crmse 0.312  r -0.861
+
+[s3_face] this model, all 4 rack-5 sensors: mae 0.953  bias -0.953  rmse 1.018  cmae 0.313  crmse 0.356  offset share 87.8 %  r +0.275
+[s3_face] this model, without rack 5's top:  mae 0.804  bias -0.804  rmse 0.900  cmae 0.363  crmse 0.405  r -0.845
+
+[s3_umean] this model, all 4 rack-5 sensors: mae 0.468  bias -0.396  rmse 0.519  cmae 0.294  crmse 0.335  offset share 58.3 %  r +0.306
+[s3_umean] this model, without rack 5's top:  mae 0.381  bias -0.258  rmse 0.458  cmae 0.339  crmse 0.378  r -0.957
+
+[s5_blank] this model, all 4 rack-5 sensors: mae 0.869  bias -0.869  rmse 0.929  cmae 0.298  crmse 0.327  offset share 87.6 %  r +0.117
+[s5_blank] this model, without rack 5's top:  mae 0.715  bias -0.715  rmse 0.777  cmae 0.279  crmse 0.304  r -0.803
+
+[s6_tab1] this model, all 4 rack-5 sensors: mae 0.418  bias -0.188  rmse 0.442  cmae 0.305  crmse 0.400  offset share 18.2 %  r +0.126
+[s6_tab1] this model, without rack 5's top:  mae 0.353  bias -0.062  rmse 0.393  cmae 0.340  crmse 0.388  r -0.479
+
+[s9_bke] this model, all 4 rack-5 sensors: mae 0.345  bias -0.025  rmse 0.435  cmae 0.330  crmse 0.434  offset share 0.3 %  r +0.112
+[s9_bke] this model, without rack 5's top:  mae 0.360  bias +0.103  rmse 0.446  cmae 0.380  crmse 0.434  r -0.543
+
+3. PT100 sensors (model minus measured, K; 'low' = model reads low)
+  aau_idle    all 42 (42): mae 1.22 bias -1.22 low 40 | without rack 1 (39): mae 1.23 bias -1.23 low 37 | fronts (9): mae 0.79 bias -0.77 low 8 | rears (28): mae 1.46 bias -1.46 low 28 | pole behind (5): mae 0.66 bias -0.63 low 4
+  d1_ff_eb    all 42 (42): mae 0.73 bias -0.40 low 26 | without rack 1 (39): mae 0.72 bias -0.36 low 23 | fronts (9): mae 0.62 bias -0.21 low 4 | rears (28): mae 0.82 bias -0.47 low 18 | pole behind (5): mae 0.45 bias -0.37 low 4
+  s1_tm       all 42 (42): mae 0.60 bias -0.37 low 27 | without rack 1 (39): mae 0.64 bias -0.40 low 26 | fronts (9): mae 0.59 bias +0.06 low 1 | rears (28): mae 0.61 bias -0.47 low 21 | pole behind (5): mae 0.57 bias -0.57 low 5
+  s2_ff       all 42 (42): mae 3.46 bias -3.46 low 42 | without rack 1 (39): mae 3.41 bias -3.41 low 39 | fronts (9): mae 3.26 bias -3.26 low 9 | rears (28): mae 3.61 bias -3.61 low 28 | pole behind (5): mae 2.99 bias -2.99 low 5
+  s2_q075     all 42 (42): mae 0.77 bias -0.18 low 23 | without rack 1 (39): mae 0.80 bias -0.22 low 23 | fronts (9): mae 0.86 bias +0.69 low 1 | rears (28): mae 0.77 bias -0.59 low 22 | pole behind (5): mae 0.57 bias +0.57 low 0
+  s2_q125     all 42 (42): mae 1.39 bias -1.39 low 42 | without rack 1 (39): mae 1.41 bias -1.41 low 39 | fronts (9): mae 1.01 bias -1.01 low 9 | rears (28): mae 1.49 bias -1.49 low 28 | pole behind (5): mae 1.49 bias -1.49 low 5
+  s3_face     all 42 (42): mae 1.78 bias -1.78 low 42 | without rack 1 (39): mae 1.73 bias -1.73 low 39 | fronts (9): mae 1.11 bias -1.11 low 9 | rears (28): mae 2.16 bias -2.16 low 28 | pole behind (5): mae 0.86 bias -0.86 low 5
+  s3_umean    all 42 (42): mae 1.11 bias -1.06 low 38 | without rack 1 (39): mae 1.11 bias -1.06 low 35 | fronts (9): mae 0.65 bias -0.50 low 6 | rears (28): mae 1.30 bias -1.30 low 28 | pole behind (5): mae 0.88 bias -0.75 low 4
+  s5_blank    all 42 (42): mae 1.55 bias -1.54 low 41 | without rack 1 (39): mae 1.56 bias -1.54 low 38 | fronts (9): mae 1.03 bias -1.03 low 9 | rears (28): mae 1.80 bias -1.80 low 28 | pole behind (5): mae 1.08 bias -0.98 low 4
+  s6_tab1     all 42 (42): mae 1.16 bias -1.10 low 37 | without rack 1 (39): mae 1.22 bias -1.15 low 34 | fronts (9): mae 0.51 bias -0.27 low 6 | rears (28): mae 1.51 bias -1.50 low 27 | pole behind (5): mae 0.39 bias -0.34 low 4
+  s9_bke      all 42 (42): mae 1.20 bias -1.07 low 34 | without rack 1 (39): mae 1.27 bias -1.14 low 32 | fronts (9): mae 0.55 bias -0.08 low 4 | rears (28): mae 1.57 bias -1.56 low 27 | pole behind (5): mae 0.31 bias -0.13 low 3
+  t_v2_idle (pre-freeze ref) all 42 (42): mae 1.09 bias -1.04 low 36 | without rack 1 (39): mae 1.12 bias -1.06 low 33 | fronts (9): mae 0.52 bias -0.31 low 5 | rears (28): mae 1.35 bias -1.34 low 27 | pole behind (5): mae 0.72 bias -0.64 low 4
+  t_v2b_idle (pre-freeze ref) all 42 (42): mae 1.16 bias -1.05 low 35 | without rack 1 (39): mae 1.22 bias -1.12 low 33 | fronts (9): mae 0.51 bias -0.15 low 4 | rears (28): mae 1.51 bias -1.50 low 27 | pole behind (5): mae 0.35 bias -0.20 low 4
+
+4. Anemometers (14): group means measured/model, m/s
+  aau_idle    measured/model m/s: rear L 0.942/0.373  rear M 1.030/0.129  rear R 1.007/0.112  all rear 0.993/0.204  front pole 0.943/0.140  all 14 0.976/0.181
+              with k: all 14 model 0.260; low 14/14, with k 14/14; r -0.376 (with k -0.363); model/measured 2 to 44 %; V_11 1.094/0.021
+              bias: all 14 -0.794, front pole -0.803, rear -0.789
+  d1_ff_eb    measured/model m/s: rear L 0.942/0.735  rear M 1.030/0.396  rear R 1.007/0.549  all rear 0.993/0.560  front pole 0.943/0.212  all 14 0.976/0.436
+              with k: all 14 model 0.525; low 14/14, with k 14/14; r -0.110 (with k -0.195); model/measured 6 to 80 %; V_11 1.094/0.197
+              bias: all 14 -0.540, front pole -0.731, rear -0.433
+  s1_tm       measured/model m/s: rear L 0.942/0.321  rear M 1.030/0.230  rear R 1.007/0.170  all rear 0.993/0.241  front pole 0.943/0.143  all 14 0.976/0.206
+              with k: all 14 model 0.260; low 14/14, with k 14/14; r -0.169 (with k -0.241); model/measured 8 to 38 %; V_11 1.094/0.083
+              bias: all 14 -0.770, front pole -0.800, rear -0.753
+  s2_ff       measured/model m/s: rear L 0.942/0.770  rear M 1.030/0.364  rear R 1.007/0.547  all rear 0.993/0.560  front pole 0.943/0.237  all 14 0.976/0.445
+              with k: all 14 model 0.532; low 14/14, with k 14/14; r -0.105 (with k -0.201); model/measured 10 to 83 %; V_11 1.094/0.203
+              bias: all 14 -0.531, front pole -0.706, rear -0.433
+  s2_q075     measured/model m/s: rear L 0.942/0.312  rear M 1.030/0.111  rear R 1.007/0.123  all rear 0.993/0.182  front pole 0.943/0.084  all 14 0.976/0.147
+              with k: all 14 model 0.214; low 14/14, with k 14/14; r +0.039 (with k -0.114); model/measured 2 to 36 %; V_11 1.094/0.068
+              bias: all 14 -0.829, front pole -0.859, rear -0.811
+  s2_q125     measured/model m/s: rear L 0.942/0.322  rear M 1.030/0.230  rear R 1.007/0.168  all rear 0.993/0.240  front pole 0.943/0.132  all 14 0.976/0.202
+              with k: all 14 model 0.253; low 14/14, with k 14/14; r -0.102 (with k -0.196); model/measured 7 to 38 %; V_11 1.094/0.074
+              bias: all 14 -0.774, front pole -0.811, rear -0.753
+  s3_face     measured/model m/s: rear L 0.942/0.376  rear M 1.030/0.078  rear R 1.007/0.335  all rear 0.993/0.263  front pole 0.943/0.075  all 14 0.976/0.196
+              with k: all 14 model 0.247; low 14/14, with k 14/14; r -0.040 (with k +0.000); model/measured 4 to 43 %; V_11 1.094/0.051
+              bias: all 14 -0.780, front pole -0.868, rear -0.730
+  s3_umean    measured/model m/s: rear L 0.942/0.299  rear M 1.030/0.144  rear R 1.007/0.121  all rear 0.993/0.188  front pole 0.943/0.096  all 14 0.976/0.155
+              with k: all 14 model 0.210; low 14/14, with k 14/14; r -0.168 (with k -0.238); model/measured 4 to 37 %; V_11 1.094/0.043
+              bias: all 14 -0.820, front pole -0.847, rear -0.805
+  s5_blank    measured/model m/s: rear L 0.942/0.422  rear M 1.030/0.125  rear R 1.007/0.120  all rear 0.993/0.222  front pole 0.943/0.115  all 14 0.976/0.184
+              with k: all 14 model 0.249; low 14/14, with k 14/14; r -0.061 (with k -0.135); model/measured 4 to 48 %; V_11 1.094/0.092
+              bias: all 14 -0.792, front pole -0.829, rear -0.771
+  s6_tab1     measured/model m/s: rear L 0.942/0.305  rear M 1.030/0.136  rear R 1.007/0.118  all rear 0.993/0.186  front pole 0.943/0.133  all 14 0.976/0.167
+              with k: all 14 model 0.240; low 14/14, with k 14/14; r -0.154 (with k -0.170); model/measured 5 to 33 %; V_11 1.094/0.058
+              bias: all 14 -0.808, front pole -0.810, rear -0.807
+  s9_bke      measured/model m/s: rear L 0.942/0.254  rear M 1.030/0.145  rear R 1.007/0.115  all rear 0.993/0.171  front pole 0.943/0.130  all 14 0.976/0.156
+              with k: all 14 model 0.221; low 14/14, with k 14/14; r -0.190 (with k -0.175); model/measured 4 to 30 %; V_11 1.094/0.043
+              bias: all 14 -0.819, front pole -0.814, rear -0.822
+  t_v2_idle (pre-freeze ref) measured/model m/s: rear L 0.942/0.328  rear M 1.030/0.159  rear R 1.007/0.120  all rear 0.993/0.202  front pole 0.943/0.106  all 14 0.976/0.168
+              with k: all 14 model 0.235; low 14/14, with k 14/14; r -0.002 (with k -0.116); model/measured 5 to 35 %; V_11 1.094/0.064
+              bias: all 14 -0.808, front pole -0.837, rear -0.791
+  t_v2b_idle (pre-freeze ref) measured/model m/s: rear L 0.942/0.268  rear M 1.030/0.141  rear R 1.007/0.114  all rear 0.993/0.174  front pole 0.943/0.130  all 14 0.976/0.159
+              with k: all 14 model 0.231; low 14/14, with k 14/14; r -0.122 (with k -0.146); model/measured 5 to 31 %; V_11 1.094/0.056
+              bias: all 14 -0.817, front pole -0.813, rear -0.819
+
+4b. Air-speed changes against the two pre-freeze 0.1 m test runs (idle runs only)
+  aau_idle    vs t_v2_idle: mean bias change +0.013, largest single change +0.164 (V_16), 4 of 14 move > 0.05 | vs t_v2b_idle: mean bias change +0.023, largest single change +0.152 (V_02), 3 of 14 move > 0.05
+  d1_ff_eb    vs t_v2_idle: mean bias change +0.268, largest single change +0.452 (V_15), 13 of 14 move > 0.05 | vs t_v2b_idle: mean bias change +0.277, largest single change +0.483 (V_02), 13 of 14 move > 0.05
+  s1_tm       vs t_v2_idle: mean bias change +0.038, largest single change +0.126 (V_16), 6 of 14 move > 0.05 | vs t_v2b_idle: mean bias change +0.047, largest single change +0.107 (V_13), 10 of 14 move > 0.05
+  s2_ff       vs t_v2_idle: mean bias change +0.277, largest single change +0.457 (V_04), 14 of 14 move > 0.05 | vs t_v2b_idle: mean bias change +0.286, largest single change +0.512 (V_02), 13 of 14 move > 0.05
+  s2_q075     vs t_v2_idle: mean bias change -0.021, largest single change -0.060 (V_16), 1 of 14 move > 0.05 | vs t_v2b_idle: mean bias change -0.012, largest single change -0.124 (V_16), 3 of 14 move > 0.05
+  s2_q125     vs t_v2_idle: mean bias change +0.034, largest single change +0.103 (V_16), 6 of 14 move > 0.05 | vs t_v2b_idle: mean bias change +0.043, largest single change +0.103 (V_13), 9 of 14 move > 0.05
+  s3_face     vs t_v2_idle: mean bias change +0.028, largest single change +0.231 (V_15), 8 of 14 move > 0.05 | vs t_v2b_idle: mean bias change +0.037, largest single change +0.228 (V_14), 11 of 14 move > 0.05
+  s3_umean    vs t_v2_idle: mean bias change -0.013, largest single change -0.072 (V_04), 3 of 14 move > 0.05 | vs t_v2b_idle: mean bias change -0.003, largest single change +0.096 (V_02), 3 of 14 move > 0.05
+  s5_blank    vs t_v2_idle: mean bias change +0.016, largest single change +0.110 (V_02), 3 of 14 move > 0.05 | vs t_v2b_idle: mean bias change +0.025, largest single change +0.189 (V_02), 4 of 14 move > 0.05
+  s6_tab1     vs t_v2_idle: mean bias change -0.001, largest single change +0.069 (V_16), 1 of 14 move > 0.05 | vs t_v2b_idle: mean bias change +0.009, largest single change +0.044 (V_02), 0 of 14 move > 0.05
+  s9_bke      vs t_v2_idle: mean bias change -0.012, largest single change -0.099 (V_02), 5 of 14 move > 0.05 | vs t_v2b_idle: mean bias change -0.002, largest single change -0.020 (V_02), 0 of 14 move > 0.05
+
+5. Rack 5 front, top sensor minus the one below (order bottom-up by z)
+  aau_idle    top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.391 K; top sensor error -3.274 K (its share of the rack-5 mean error -0.819 of -1.024); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/22.66, 0.89: 23.06/22.76, 1.54: 23.62/23.12, 1.91: 26.78/23.51
+  d1_ff_eb    top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.039 K; top sensor error -3.116 K (its share of the rack-5 mean error -0.779 of -0.478); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/23.44, 0.89: 23.06/23.50, 1.54: 23.62/23.63, 1.91: 26.78/23.67
+  s1_tm       top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.518 K; top sensor error -2.415 K (its share of the rack-5 mean error -0.604 of -0.145); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/23.60, 0.89: 23.06/23.74, 1.54: 23.62/23.85, 1.91: 26.78/24.37
+  s2_ff       top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.098 K; top sensor error -6.064 K (its share of the rack-5 mean error -1.516 of -3.478); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/20.44, 0.89: 23.06/20.45, 1.54: 23.62/20.62, 1.91: 26.78/20.72
+  s2_q075     top pair (z 1.54 -> 1.91 m): measured +3.158, model +1.277 K; top sensor error -0.747 K (its share of the rack-5 mean error -0.187 of +0.573); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/23.61, 0.89: 23.06/24.02, 1.54: 23.62/24.76, 1.91: 26.78/26.04
+  s2_q125     top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.461 K; top sensor error -3.523 K (its share of the rack-5 mean error -0.881 of -1.201); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/22.59, 0.89: 23.06/22.70, 1.54: 23.62/22.80, 1.91: 26.78/23.26
+  s3_face     top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.440 K; top sensor error -3.373 K (its share of the rack-5 mean error -0.843 of -1.129); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/22.55, 0.89: 23.06/22.69, 1.54: 23.62/22.97, 1.91: 26.78/23.41
+  s3_umean    top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.640 K; top sensor error -2.630 K (its share of the rack-5 mean error -0.658 of -0.561); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/23.03, 0.89: 23.06/23.20, 1.54: 23.62/23.51, 1.91: 26.78/24.15
+  s5_blank    top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.306 K; top sensor error -3.544 K (its share of the rack-5 mean error -0.886 of -1.225); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/22.36, 0.89: 23.06/22.71, 1.54: 23.62/22.93, 1.91: 26.78/23.24
+  s6_tab1     top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.796 K; top sensor error -2.381 K (its share of the rack-5 mean error -0.595 of -0.480); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/22.90, 0.89: 23.06/23.32, 1.54: 23.62/23.61, 1.91: 26.78/24.40
+  s9_bke      top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.693 K; top sensor error -2.203 K (its share of the rack-5 mean error -0.551 of -0.282); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/23.02, 0.89: 23.06/23.52, 1.54: 23.62/23.89, 1.91: 26.78/24.58
+  t_v2_idle (pre-freeze ref) top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.778 K; top sensor error -2.364 K (its share of the rack-5 mean error -0.591 of -0.438); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/23.03, 0.89: 23.06/23.30, 1.54: 23.62/23.64, 1.91: 26.78/24.42
+  t_v2b_idle (pre-freeze ref) top pair (z 1.54 -> 1.91 m): measured +3.158, model +0.814 K; top sensor error -2.214 K (its share of the rack-5 mean error -0.554 of -0.357); mapping confidence medium
+              front profile bottom-up, z m: measured/model C: 0.36: 22.67/22.96, 0.89: 23.06/23.43, 1.54: 23.62/23.75, 1.91: 26.78/24.57
+  Measured only, every load period in data/:
+  idle  rack 5 power (channel 3)    398 W; front 3 23.62 C, front 4 (top) 26.78 C, top minus front 3 +3.16 K
+  p25   rack 5 power (channel 3)    702 W; front 3 23.83 C, front 4 (top) 28.21 C, top minus front 3 +4.37 K
+  p50   rack 5 power (channel 3)    925 W; front 3 23.97 C, front 4 (top) 28.91 C, top minus front 3 +4.94 K
+  p75   rack 5 power (channel 3)   1082 W; front 3 24.12 C, front 4 (top) 29.46 C, top minus front 3 +5.34 K
+  p100  rack 5 power (channel 3)   1269 W; front 3 24.34 C, front 4 (top) 30.37 C, top minus front 3 +6.03 K
+
+6. Convergence flags (rule 2 as worded needs both tau flags true; they exclude each other)
+  aau_idle    start-up test pass (settled from 5300); averaged 11100-15000; tau T 513.0 (lower bound, n_eff 4.5); tau U 438.0 (lower bound, n_eff 5.1); tau must be <= 133 to count as measured; half-window change 0.003 K
+  d1_ff_eb    start-up test pass (settled from 3000); averaged 6100-10000; tau T 73.0 (measured, n_eff 24.1); tau U 63.0 (measured, n_eff 26.8); tau must be <= 133 to count as measured; half-window change 0.0 K
+  s1_tm       start-up test pass (settled from 2400); averaged 6100-10000; tau T 92.0 (measured, n_eff 20.3); tau U 71.0 (measured, n_eff 24.5); tau must be <= 133 to count as measured; half-window change 0.005 K
+  s2_ff       start-up test pass (settled from 1500); averaged 6100-10000; tau T 50.0 (measured, n_eff 30.7); tau U 50.0 (measured, n_eff 30.7); tau must be <= 133 to count as measured; half-window change 0.106 K
+  s2_q075     start-up test pass (settled from 4200); averaged 6100-10000; tau T 79.0 (measured, n_eff 22.8); tau U 77.0 (measured, n_eff 23.2); tau must be <= 133 to count as measured; half-window change 0.006 K
+  s2_q125     start-up test pass (settled from 3000); averaged 6100-10000; tau T 50.0 (measured, n_eff 30.7); tau U 50.0 (measured, n_eff 30.7); tau must be <= 133 to count as measured; half-window change 0.008 K
+  s3_face     start-up test pass (settled from 1800); averaged 6100-10000; tau T 50.0 (measured, n_eff 30.7); tau U 65.0 (measured, n_eff 26.3); tau must be <= 133 to count as measured; half-window change 0.0 K
+  s3_umean    start-up test pass (settled from 3000); averaged 6100-10000; tau T 117.0 (measured, n_eff 16.5); tau U 124.0 (measured, n_eff 15.7); tau must be <= 133 to count as measured; half-window change 0.008 K
+  s5_blank    start-up test pass (settled from 2400); averaged 6100-10000; tau T 101.0 (measured, n_eff 18.7); tau U 212.0 (lower bound, n_eff 9.8); tau must be <= 133 to count as measured; half-window change 0.012 K
+  s6_tab1     start-up test pass (settled from 5400); averaged 6100-10000; tau T 605.0 (lower bound, n_eff 3.9); tau U 231.0 (lower bound, n_eff 9.0); tau must be <= 133 to count as measured; half-window change 0.017 K
+  s9_bke      start-up test pass (settled from 3600); averaged 6100-10000; tau T 208.0 (lower bound, n_eff 9.9); tau U 91.0 (measured, n_eff 20.3); tau must be <= 133 to count as measured; half-window change 0.003 K
+  t_v2_idle (pre-freeze ref) start-up test pass (settled from 1600); averaged 4100-8000; tau T 92.0 (measured, n_eff 20.1); tau U 96.0 (measured, n_eff 19.6); tau must be <= 133 to count as measured; half-window change 0.026 K
+  t_v2b_idle (pre-freeze ref) start-up test FAIL (settled from 4000); averaged 4100-8000; tau T 561.0 (lower bound, n_eff 4.1); tau U 186.0 (lower bound, n_eff 11.0); tau must be <= 133 to count as measured; half-window change 0.031 K
+
+7. Fan coils: slots, and the model's return temperatures against both measured averages
+  aau_idle    wall   slot 75 mm x 1.475 m, 2.4499 m/s (measured 2.4343), 0.7902 N; supply 19.594 C
+                     flux-mean return 24.545 C: +0.046 vs time mean 24.499, +0.236 vs speed-weighted 24.309; point sample 23.814 vs 24.500 (-0.686); CFD heat 1605.2 W, m cp (speed-weighted return - supply) 1528.6 W
+  aau_idle    window slot 75 mm x 1.750 m, 1.4412 m/s (measured 1.4462), 0.3232 N; supply 20.782 C
+                     flux-mean return 23.864 C: -0.417 vs time mean 24.280, -0.343 vs speed-weighted 24.207; point sample 23.801 vs 24.280 (-0.479); CFD heat 694.5 W, m cp (speed-weighted return - supply) 771.8 W
+              mixed return: CFD 24.2657 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2300.5 W vs IT 2300.4 W
+  d1_ff_eb    wall   slot 225 mm x 1.625 m, 2.4453 m/s (measured 2.4343), 2.572 N; supply 23.025 C
+                     flux-mean return 24.648 C: +0.148 vs time mean 24.499, +0.339 vs speed-weighted 24.309; point sample 24.639 vs 24.500 (+0.139); CFD heat 1714.8 W, m cp (speed-weighted return - supply) 1356.9 W
+  d1_ff_eb    window slot 250 mm x 1.725 m, 1.4412 m/s (measured 1.4462), 1.0541 N; supply 22.923 C
+                     flux-mean return 23.715 C: -0.565 vs time mean 24.280, -0.492 vs speed-weighted 24.207; point sample 23.778 vs 24.280 (-0.502); CFD heat 582.1 W, m cp (speed-weighted return - supply) 943.5 W
+              mixed return: CFD 24.2651 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2299.3 W vs IT 2300.4 W
+  s1_tm       wall   slot 100 mm x 1.400 m, 2.4515 m/s (measured 2.4343), 0.997 N; supply 20.901 C
+                     flux-mean return 24.801 C: +0.302 vs time mean 24.499, +0.492 vs speed-weighted 24.309; point sample 24.511 vs 24.500 (+0.011); CFD heat 1594.1 W, m cp (speed-weighted return - supply) 1393.0 W
+  s1_tm       window slot 100 mm x 1.650 m, 1.4482 m/s (measured 1.4462), 0.4094 N; supply 21.360 C
+                     flux-mean return 23.844 C: -0.437 vs time mean 24.280, -0.363 vs speed-weighted 24.207; point sample 23.768 vs 24.280 (-0.512); CFD heat 705.5 W, m cp (speed-weighted return - supply) 808.7 W
+              mixed return: CFD 24.4084 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2301.1 W vs IT 2300.4 W
+  s2_ff       wall   slot 225 mm x 1.625 m, 2.4453 m/s (measured 2.4343), 2.6022 N; supply 19.594 C
+                     flux-mean return 21.594 C: -2.905 vs time mean 24.499, -2.715 vs speed-weighted 24.309; point sample 21.216 vs 24.500 (-3.284); CFD heat 2139.6 W, m cp (speed-weighted return - supply) 5042.9 W
+  s2_ff       window slot 250 mm x 1.725 m, 1.4412 m/s (measured 1.4462), 1.0617 N; supply 20.782 C
+                     flux-mean return 21.005 C: -3.276 vs time mean 24.280, -3.202 vs speed-weighted 24.207; point sample 21.061 vs 24.280 (-3.219); CFD heat 164.9 W, m cp (speed-weighted return - supply) 2535.7 W
+              mixed return: CFD 21.3531 C; measured, mass-weighted with this run's flows: speed-weighted 24.2671, time mean 24.4097; heat out 2300.4 W vs IT 2300.4 W
+  s2_q075     wall   slot 75 mm x 1.125 m, 2.409 m/s (measured 2.4343), 0.5828 N; supply 19.594 C
+                     flux-mean return 25.892 C: +1.392 vs time mean 24.499, +1.583 vs speed-weighted 24.309; point sample 25.213 vs 24.500 (+0.713); CFD heat 1531.2 W, m cp (speed-weighted return - supply) 1146.5 W
+  s2_q075     window slot 75 mm x 1.300 m, 1.4551 m/s (measured 1.4462), 0.2447 N; supply 20.782 C
+                     flux-mean return 25.309 C: +1.028 vs time mean 24.280, +1.102 vs speed-weighted 24.207; point sample 25.213 vs 24.280 (+0.933); CFD heat 765.1 W, m cp (speed-weighted return - supply) 578.8 W
+              mixed return: CFD 25.6525 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2298.3 W vs IT 2300.4 W
+  s2_q125     wall   slot 100 mm x 1.400 m, 2.4198 m/s (measured 2.4343), 0.9757 N; supply 19.594 C
+                     flux-mean return 23.801 C: -0.698 vs time mean 24.499, -0.508 vs speed-weighted 24.309; point sample 23.542 vs 24.500 (-0.958); CFD heat 1705.1 W, m cp (speed-weighted return - supply) 1910.8 W
+  s2_q125     window slot 100 mm x 1.625 m, 1.4551 m/s (measured 1.4462), 0.4078 N; supply 20.782 C
+                     flux-mean return 22.897 C: -1.383 vs time mean 24.280, -1.310 vs speed-weighted 24.207; point sample 22.761 vs 24.280 (-1.519); CFD heat 595.8 W, m cp (speed-weighted return - supply) 964.7 W
+              mixed return: CFD 23.4305 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2301.1 W vs IT 2300.4 W
+  s3_face     wall   slot 275 mm x 1.825 m, 0.54 m/s (measured 2.4343), 0.1742 N; supply 19.594 C
+                     flux-mean return 24.352 C: -0.147 vs time mean 24.499, +0.043 vs speed-weighted 24.309; point sample 24.311 vs 24.500 (-0.189); CFD heat 1542.6 W, m cp (speed-weighted return - supply) 1528.6 W
+  s3_face     window slot 275 mm x 1.825 m, 0.3769 m/s (measured 1.4462), 0.0845 N; supply 20.782 C
+                     flux-mean return 24.149 C: -0.132 vs time mean 24.280, -0.058 vs speed-weighted 24.207; point sample 24.181 vs 24.280 (-0.099); CFD heat 758.7 W, m cp (speed-weighted return - supply) 771.8 W
+              mixed return: CFD 24.2686 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2300.4 W vs IT 2300.4 W
+  s3_umean    wall   slot 100 mm x 1.450 m, 1.8691 m/s (measured 1.8677), 0.6029 N; supply 19.594 C
+                     flux-mean return 24.663 C: +0.163 vs time mean 24.499, +0.354 vs speed-weighted 24.309; point sample 24.043 vs 24.500 (-0.457); CFD heat 1643.3 W, m cp (speed-weighted return - supply) 1528.6 W
+  s3_umean    window slot 100 mm x 1.450 m, 1.3045 m/s (measured 1.2983), 0.2925 N; supply 20.782 C
+                     flux-mean return 23.697 C: -0.583 vs time mean 24.280, -0.510 vs speed-weighted 24.207; point sample 23.642 vs 24.280 (-0.638); CFD heat 656.9 W, m cp (speed-weighted return - supply) 771.8 W
+              mixed return: CFD 24.2666 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2301.1 W vs IT 2300.4 W
+  s5_blank    wall   slot 75 mm x 1.475 m, 2.4499 m/s (measured 2.4343), 0.7902 N; supply 19.594 C
+                     flux-mean return 24.544 C: +0.045 vs time mean 24.499, +0.235 vs speed-weighted 24.309; point sample 24.159 vs 24.500 (-0.341); CFD heat 1604.8 W, m cp (speed-weighted return - supply) 1528.6 W
+  s5_blank    window slot 75 mm x 1.750 m, 1.4412 m/s (measured 1.4462), 0.3232 N; supply 20.782 C
+                     flux-mean return 23.866 C: -0.414 vs time mean 24.280, -0.341 vs speed-weighted 24.207; point sample 23.775 vs 24.280 (-0.505); CFD heat 695.0 W, m cp (speed-weighted return - supply) 771.8 W
+              mixed return: CFD 24.2660 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2300.1 W vs IT 2300.4 W
+  s6_tab1     wall   slot 75 mm x 1.475 m, 2.4499 m/s (measured 2.4343), 0.7902 N; supply 19.594 C
+                     flux-mean return 24.422 C: -0.078 vs time mean 24.499, +0.113 vs speed-weighted 24.309; point sample 23.794 vs 24.500 (-0.706); CFD heat 1565.2 W, m cp (speed-weighted return - supply) 1528.6 W
+  s6_tab1     window slot 75 mm x 1.750 m, 1.4412 m/s (measured 1.4462), 0.3232 N; supply 20.782 C
+                     flux-mean return 23.755 C: -0.525 vs time mean 24.280, -0.451 vs speed-weighted 24.207; point sample 23.682 vs 24.280 (-0.598); CFD heat 670.1 W, m cp (speed-weighted return - supply) 771.8 W
+              mixed return: CFD 24.1486 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2236.2 W vs IT 2241.0 W
+  s9_bke      wall   slot 75 mm x 1.475 m, 2.4499 m/s (measured 2.4343), 0.7902 N; supply 19.594 C
+                     flux-mean return 24.464 C: -0.035 vs time mean 24.499, +0.155 vs speed-weighted 24.309; point sample 24.087 vs 24.500 (-0.413); CFD heat 1578.9 W, m cp (speed-weighted return - supply) 1528.6 W
+  s9_bke      window slot 75 mm x 1.750 m, 1.4412 m/s (measured 1.4462), 0.3232 N; supply 20.782 C
+                     flux-mean return 23.974 C: -0.306 vs time mean 24.280, -0.233 vs speed-weighted 24.207; point sample 23.936 vs 24.280 (-0.344); CFD heat 719.3 W, m cp (speed-weighted return - supply) 771.8 W
+              mixed return: CFD 24.2631 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2299.2 W vs IT 2300.4 W
+  t_v2_idle (pre-freeze ref) wall   slot 75 mm x 1.475 m, 2.4499 m/s (measured 2.4343), 0.7902 N; supply 19.594 C
+                     flux-mean return 24.521 C: +0.022 vs time mean 24.499, +0.212 vs speed-weighted 24.309; point sample 24.115 vs 24.500 (-0.385); CFD heat 1597.5 W, m cp (speed-weighted return - supply) 1528.6 W
+  t_v2_idle (pre-freeze ref) window slot 75 mm x 1.750 m, 1.4412 m/s (measured 1.4462), 0.3232 N; supply 20.782 C
+                     flux-mean return 23.895 C: -0.385 vs time mean 24.280, -0.312 vs speed-weighted 24.207; point sample 23.919 vs 24.280 (-0.361); CFD heat 701.5 W, m cp (speed-weighted return - supply) 771.8 W
+              mixed return: CFD 24.2646 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2299.8 W vs IT 2300.4 W
+  t_v2b_idle (pre-freeze ref) wall   slot 75 mm x 1.475 m, 2.4499 m/s (measured 2.4343), 0.7902 N; supply 19.594 C
+                     flux-mean return 24.460 C: -0.040 vs time mean 24.499, +0.151 vs speed-weighted 24.309; point sample 24.004 vs 24.500 (-0.496); CFD heat 1577.5 W, m cp (speed-weighted return - supply) 1528.6 W
+  t_v2b_idle (pre-freeze ref) window slot 75 mm x 1.750 m, 1.4412 m/s (measured 1.4462), 0.3232 N; supply 20.782 C
+                     flux-mean return 23.951 C: -0.329 vs time mean 24.280, -0.256 vs speed-weighted 24.207; point sample 23.889 vs 24.280 (-0.391); CFD heat 714.1 W, m cp (speed-weighted return - supply) 771.8 W
+              mixed return: CFD 24.2512 C; measured, mass-weighted with this run's flows: speed-weighted 24.2670, time mean 24.4095; heat out 2292.6 W vs IT 2300.4 W
+
+8. The paper's Fig. 7c and 7d profiles against the dataset (values read off before the freeze; file added after it)
+  fig7d_speed_m_s: the paper's plotted measured values minus the dataset (paper order) -0.006 to +0.015 m/s; the paper's CFD against the dataset: MAE 0.038 (paper order), 0.146 (labelled order)
+  aau_idle    fig7d_speed_m_s: this model MAE 0.803 m/s (labelled order)
+  fig7c_temperature_C: the paper's plotted measured values minus the dataset (paper order) -1.024 to -0.960 K; the paper's CFD against the dataset: MAE 1.980 (paper order), 1.980 (labelled order)
+  aau_idle    fig7c_temperature_C: this model MAE 0.658 K (labelled order)
+  d1_ff_eb    fig7d_speed_m_s: this model MAE 0.731 m/s (labelled order)
+  d1_ff_eb    fig7c_temperature_C: this model MAE 0.448 K (labelled order)
+  s1_tm       fig7d_speed_m_s: this model MAE 0.800 m/s (labelled order)
+  s1_tm       fig7c_temperature_C: this model MAE 0.571 K (labelled order)
+  s2_ff       fig7d_speed_m_s: this model MAE 0.706 m/s (labelled order)
+  s2_ff       fig7c_temperature_C: this model MAE 2.992 K (labelled order)
+  s2_q075     fig7d_speed_m_s: this model MAE 0.859 m/s (labelled order)
+  s2_q075     fig7c_temperature_C: this model MAE 0.565 K (labelled order)
+  s2_q125     fig7d_speed_m_s: this model MAE 0.811 m/s (labelled order)
+  s2_q125     fig7c_temperature_C: this model MAE 1.487 K (labelled order)
+  s3_face     fig7d_speed_m_s: this model MAE 0.868 m/s (labelled order)
+  s3_face     fig7c_temperature_C: this model MAE 0.862 K (labelled order)
+  s3_umean    fig7d_speed_m_s: this model MAE 0.847 m/s (labelled order)
+  s3_umean    fig7c_temperature_C: this model MAE 0.883 K (labelled order)
+  s5_blank    fig7d_speed_m_s: this model MAE 0.829 m/s (labelled order)
+  s5_blank    fig7c_temperature_C: this model MAE 1.075 K (labelled order)
+  s6_tab1     fig7d_speed_m_s: this model MAE 0.810 m/s (labelled order)
+  s6_tab1     fig7c_temperature_C: this model MAE 0.386 K (labelled order)
+  s9_bke      fig7d_speed_m_s: this model MAE 0.814 m/s (labelled order)
+  s9_bke      fig7c_temperature_C: this model MAE 0.308 K (labelled order)

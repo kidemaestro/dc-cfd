@@ -1,0 +1,17 @@
+{
+ "source": "Sarikaya et al., Scientific Reports 15:24952 (2025), doi 10.1038/s41598-025-11048-0, Fig. 7c (temperature profile behind the racks) and Fig. 7d (air-speed profile in front of the racks), AAU room. Values read from the figure pixels during the case set-up; not used by any scored run.",
+ "status": "Post-freeze addition (13 December 2026), not in the PREREG.md hash table. Kept for posthoc/review_checks.py only.",
+ "note": "The paper places both poles at rack 6; the dataset's drawing, labelled images and sensor coordinates place them at rack 5. The paper plots the sensors in channel/port order: z rises with the channel number.",
+ "fig7c_temperature_C": {
+  "z_m": [0.30, 0.84, 1.33, 1.84, 2.30],
+  "measured": [22.13, 22.43, 22.70, 23.15, 23.00],
+  "cfd": [21.24, 21.41, 21.82, 21.95, 22.08],
+  "channels_bottom_up": ["Temperature mod 4 ch 1", "Temperature mod 4 ch 2", "Temperature mod 4 ch 3", "Temperature mod 4 ch 4", "Temperature mod 4 ch 5"]
+ },
+ "fig7d_speed_m_s": {
+  "z_m": [0.45, 0.58, 0.81, 1.12, 1.56],
+  "measured": [0.722, 0.961, 1.117, 1.105, 0.838],
+  "cfd": [0.811, 0.926, 1.070, 1.082, 0.814],
+  "channels_bottom_up": ["velocity 8", "velocity 9", "velocity 10", "velocity 11", "velocity 16"]
+ }
+}

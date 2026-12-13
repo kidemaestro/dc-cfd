@@ -9,14 +9,15 @@ file and one command that returns images and numbers.
 | 1. Hot aisle / cold aisle room with an AI rack dropped into a legacy row | `01_hot_cold_aisle/` | working, version 2, reviewed six times |
 | 2. GPU cold plate, liquid microchannels, parameter sweep | – | next |
 | 3. Chiller-free hours and water use for Gulf climates | `03_gulf_free_cooling/` | working, first version |
-| 4. The same rack model and solver checked against a measured server room (Aalborg University open data) | `04_aau_validation/` | idle state scored; load cases and mesh check running |
+| 4. The same server block and solver, at given airflows, checked against a measured server room (Aalborg University open data) | `04_aau_validation/` | idle scored as a measurement-conditioned benchmark: rack inlets 0.67 K off before the mesh check, air speeds far too low; load cases and mesh check running |
 | 3D / 2D explorer page for the results | `viewer/` | working |
 
 **Read this first.** These are model results, not measurements. The step-1 room
 model passes its own consistency checks (listed below) but has not been compared
-with a measured room. Step 4 tests the same rack model and solver in a small,
-measured server room that has no raised floor, so the floor-tile model is still
-untested; see `04_aau_validation/README.md` for what that comparison shows and
+with a measured room. Step 4 tests the same server block (fan push and resistance) and solver in a
+small, measured server room at idle. Its server airflows are given, not sized
+from a temperature rise. That room has no raised floor, so the floor-tile model
+is still untested; see `04_aau_validation/README.md` for what that comparison shows and
 what it does not. Use the models to see how air moves and how the answer changes
 when an input changes. Do not use them to size equipment.
 
@@ -232,15 +233,22 @@ to rebuild with the runs you have.
   `factor x rho x w^2 x (1/open_fraction - 1) / jet_height`. A momentum budget
   after publication showed what it does: the tile flow is fixed, so about 97 % of
   the force (40 % tiles) becomes a pressure step across the layer, and the air
-  above it moves only a few per cent faster. The low pressure at the floor draws
-  room air in at the open row ends. That pressure equals the static pressure of
-  real jets before they merge, but the model has no fast jets.
+  above it moves only a few per cent faster. This comes from one long run. The
+  step is in the pressure with the air's weight removed (`p_rgh`). The static
+  pressure itself rises only about 0.5 Pa, because the air's weight takes 1.7 Pa
+  over the layer.
+  In the legacy room the low pressure at the floor draws room air in at the open
+  row ends. Simple momentum theory gives real jets a similar pressure before
+  they merge, but this is not measured, and the model has no fast jets. The
+  scripts and their output are in `01_hot_cold_aisle/verification/tile_budget/`.
 - **Racks.** Each rack is a closed cabinet (walls on top and sides) containing a
   heat source (its air-side power), a fan force and a flow resistance. Force and
   resistance balance at the design airflow `power / (cp x delta_t)`, sized with
   the density of the warmed air inside the cabinet. The printed table compares
   achieved and design flow for every rack; a rack that breathes warm air moves
-  slightly less mass, as a fixed-speed fan does.
+  slightly less mass, as a fixed-speed fan does. The resistance is the same in
+  every direction. The legacy racks use a 12 K rise (an assumption); the AI
+  servers 16 K, close to their listed 1,550 CFM.
 - **What is reported.** The inlet temperature compared with the limits is the
   hottest 0.4 m band of each rack's intake, not the average, because servers at
   the top of a rack breathe the top air.
@@ -277,7 +285,8 @@ to rebuild with the runs you have.
   baseline a hottest-band value scatters by about 0.4 K rms from snapshot to
   snapshot, and by up to about 3.5 K peak to peak at one rack), with
   a memory of about 160 iterations and a pattern that nearly repeats every 1,500
-  iterations (both measured on a 10,000-iteration run of the baseline). Each
+  iterations (both measured on a 10,000-iteration run of the baseline; the memory
+  is 89 to 186 iterations on the three long runs with more supply air). Each
   hottest-band value is printed with two standard errors of its average, which
   allow for that memory, and the number of racks over a limit is given with the
   range those errors allow, for example "8 (range 7 to 8)". Differences smaller
@@ -323,9 +332,10 @@ Once, as studies (run by `studies.sh`, results on the viewer page):
   most, run for 10,000 iterations and their 6,000-iteration results compared
   with the average of iterations 6,100 to 10,000;
 - mesh size 0.15, 0.1 and 0.075 m (the last with 8,000 iterations);
-- a time-accurate run of the same model continued from a steady result
-  (`verification/transient_check.py`). It is a weak test: the same model, one
-  starting state, and an 80 s average that holds about one slow swing;
+- a time-accurate run of the 15 cm baseline continued from a steady result
+  (`verification/transient_check.py`). It is a weak test: the same mesh and
+  model, one starting state, and an 80 s average that holds about one slow
+  swing. The 10 cm mesh used for the results was not run this way;
 - another turbulence model; turbulent Prandtl number 1.0 against 0.85; rack fan
   stiffness halved and doubled; a faster set of solver relaxation factors;
 - the return pressure condition used before an independent review
@@ -356,11 +366,13 @@ iteration 3,000 of an earlier 0.15 m run and compared with the present
 `studies.sh` skips this check while `verification/transient_m15.csv` exists and
 says so; delete that file and `runs/m15` to repeat it.
 
-Not done: comparison with measurements. Three open sets of measurements for
-small server rooms were found: Wibron et al. 2018 (tables and plots in the paper),
-Kuzay et al. 2022 and Aalborg University (datasets, the latter first released in
-October 2025). Rebuilding one of them with this rack model is the next
-verification step.
+Not done: comparison of this room with measurements. Three open sets of
+measurements for small server rooms were found: Wibron et al. 2018 (tables and
+plots in the paper), Kuzay et al. 2022 and Aalborg University (datasets, the
+latter first released in October 2025). Step 4 rebuilt the Aalborg room with the
+same solver and server blocks, at given airflows (`04_aau_validation/`). At idle
+its rack inlets are 0.67 K off before the mesh check, with the fan-coil airflow
+set from measured temperatures. Its room air speeds are far too low.
 
 ## What the model leaves out
 
@@ -369,6 +381,10 @@ leaks), no cooling units (supply temperature and flow are inputs, not results),
 no controls or failures, uniform heat over the rack height, no gaps inside
 cabinets, adiabatic walls, no radiation, no liquid loop. Rack fans are a fixed
 force, not a fan curve, so a rack that is starved of air does not speed up.
+Containment is perfectly sealed, the best case. The AI rack's three servers
+would fill only two-thirds of its height; where they sit was not modelled. The
+legacy racks' 12 K rise is an assumption, and the room's supply was sized from
+it.
 
 ## Step 3: chiller-free hours for Gulf climates
 
@@ -393,10 +409,12 @@ if it still stops, run it again later: files already downloaded are kept. That s
 so the files are not part of the project archive and `.gitignore` keeps them
 (and `runs/`) out of a repository. `gulf_hours.py` then counts, hour by hour,
 how often a dry cooler, an adiabatic cooler or a cooling tower can hold coolant
-at 30, 35, 40 or 45 °C without a chiller. For each case it also reports:
+at 30, 35, 40 or 45 °C without a chiller. This covers the liquid loop only; the
+heat that liquid-cooled racks still put into room air is not in these counts.
+For each case it also reports:
 
 - the chiller size still needed, four ways: the largest shortfall in any hour
-  of the typical year, the shortfall exceeded in 35 hours of that year (not
+  of the typical year, the shortfall in the 35th-worst hour of that year (not
   moved by one odd reading), at the ASHRAE 0.4 % design points, and at the
   20-year extreme temperatures from the weather file header. Where a file's most
   humid hour is above the station's own 20-year extreme wet bulb the city is
@@ -407,10 +425,13 @@ at 30, 35, 40 or 45 °C without a chiller. For each case it also reports:
   only as much as needed to pads fully wet whenever they are on; pads are off in
   hours when they could not take any load off the chiller. The tower figure
   treats all heat as evaporated: somewhat high on the humid coast, low in hot
-  dry air, where the tower also cools the air and evaporates more;
+  dry air, where the tower also cools the air and evaporates more. It is also
+  charged for the whole load in every hour, while the pad figures leave the
+  chiller's share to air;
 - the coolant temperature needed for 99.5 % of hours;
 - the hours in which outside air is inside the ASHRAE recommended envelope
-  (temperature, dew point and relative humidity);
+  (temperature, dew point and relative humidity; air colder than 18 °C is
+  assumed mixed with room air up to 18 °C);
 - how the dry-cooler count moves when the total temperature step is varied
   from 6 to 15 K, and how the tower count moves with a 7 K approach or with
   the approach from tower theory (Merkel method: a tower of fixed size that
@@ -418,12 +439,21 @@ at 30, 35, 40 or 45 °C without a chiller. For each case it also reports:
   and a water-to-air ratio of 1.2 to 1.6; a combination whose design Merkel
   number is above 3 needs more fill than towers are built with and is left
   out, which happens only for Riyadh). Theory matters at cool coolant:
-  Dubai at 30 °C drops from 43 % to between 5 and 16 % of hours;
+  Dubai at 30 °C drops from 43 % to between 5 and 16 % of hours. Sized on the
+  file's own 0.4 % wet bulb (32.1 °C), the tower gives 2 to 10 %;
 - how much the count changes with whole-degree rounding of the airport readings;
 - three checks of each file's humidity record against the design values in its
   own header. Five of the nine files fail one of them; the output marks which.
   All nine are more humid in their hottest hours than their header says (by
   1.6 to 11 K wet bulb), so the unmarked ones lean the same way in smaller measure.
+
+Airport records. `isd_check.py` compares the Dubai, Abu Dhabi, Riyadh and
+Dammam typical years with the airports' hourly records (NOAA ISD-Lite,
+2011-2024). Dubai's file is more humid than any recorded year, so its
+adiabatic and tower figures are likely pessimistic. Abu Dhabi's typical year
+is milder than its worst recorded year (2020). The airport files are not
+included; the script says where to get them and where to put them, and
+`isd_check.py --download` fetches them.
 
 Results and figures land in `results/`. A one-city run
 (`gulf_hours.py --city dubai`) writes to `results/dubai/`. Any other EPW file
@@ -480,12 +510,14 @@ folder under `runs/` when it is no longer needed.
   comparisons.sh   redraws the comparison images in comparisons/
   verification/    run-length and sampling study, paired comparison of two long runs, transient
                    cross-check, the results as first published (1,500 iterations), earlier mesh study,
-                   review_rounds.py (draws examples/review_rounds.png, findings per review round)
+                   review_rounds.py (draws examples/review_rounds.png, findings per review round),
+                   tile_budget/ (momentum budget of the floor-tile force)
   comparisons/     comparison images and their CSV tables
   runs/<name>/     one folder per run (results/<name>/ in the archive holds the numbers of the runs shown)
 03_gulf_free_cooling/
   get_weather.py   downloads the weather files
   gulf_hours.py    the hour count and its figures
+  isd_check.py     checks four typical years against the airports' hourly records
 viewer/
   index.html       the explorer page
   build_data.py    collects run results into viewer/data and viewer/img
@@ -507,4 +539,5 @@ Dockerfile         the same environment as a container
   airflows and the rack power split come from Table 1 of Sarikaya et al.,
   Scientific Reports 15:24952 (2025). See `04_aau_validation/README.md`.
 - The weather files are not included; `03_gulf_free_cooling/get_weather.py`
-  downloads them from their source.
+  downloads them from their source. Nor are the airport records;
+  `03_gulf_free_cooling/isd_check.py --download` fetches them from NOAA.

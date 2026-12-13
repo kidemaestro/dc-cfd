@@ -30,6 +30,11 @@
  "cities": {
   "Riyadh": {
    "station": "Riyadh-Khalid.Intl.AP",
+   "source": {
+    "file": "SAU_RI_Riyadh-Khalid.Intl.AP.404370_TMYx.2011-2025.epw",
+    "sha256": "127142e7c67a034ab9b281f880e8b2c3b5a23d546ac4da5a47ba1b7730322640",
+    "design_edition": "2025 ASHRAE Handbook -- Fundamentals - Chapter 14 Climatic Design Information"
+   },
    "design": {
     "db_04": 45.0,
     "mcwb_04": 19.2,
@@ -168,7 +173,7 @@
      "p100": 56.0
     },
     "adiabatic": {
-     "p995": 35.31,
+     "p995": 35.34,
      "p100": 36.19
     },
     "tower": {
@@ -318,6 +323,11 @@
   },
   "Kuwait City": {
    "station": "Kuwait.Intl.AP",
+   "source": {
+    "file": "KWT_FA_Kuwait.Intl.AP.405820_TMYx.2011-2025.epw",
+    "sha256": "e3d5d352ee303995b91df357e633494fd69f9c635014c4a2d543820aded0f8f1",
+    "design_edition": "2025 ASHRAE Handbook -- Fundamentals - Chapter 14 Climatic Design Information"
+   },
    "design": {
     "db_04": 48.3,
     "mcwb_04": 21.6,
@@ -456,7 +466,7 @@
      "p100": 60.0
     },
     "adiabatic": {
-     "p995": 42.34,
+     "p995": 42.37,
      "p100": 43.72
     },
     "tower": {
@@ -600,6 +610,11 @@
   },
   "Dammam": {
    "station": "Dammam-Fahad.Intl.AP",
+   "source": {
+    "file": "SAU_SH_Dammam-Fahad.Intl.AP.404150_TMYx.2011-2025.epw",
+    "sha256": "edf7556ef3cff502ff0cacc4178aa27ed58f53a10651badbd46ef6dd6fa5eda0",
+    "design_edition": "2025 ASHRAE Handbook -- Fundamentals - Chapter 14 Climatic Design Information"
+   },
    "design": {
     "db_04": 46.8,
     "mcwb_04": 21.4,
@@ -738,7 +753,7 @@
      "p100": 59.0
     },
     "adiabatic": {
-     "p995": 40.46,
+     "p995": 40.49,
      "p100": 42.89
     },
     "tower": {
@@ -882,6 +897,11 @@
   },
   "Abu Dhabi": {
    "station": "Abu.Dhabi.Intl.AP",
+   "source": {
+    "file": "ARE_AZ_Abu.Dhabi.Intl.AP.412170_TMYx.2011-2025.epw",
+    "sha256": "3a6cf5e9958594ded80aaeb680116863cb859255874480bf3b9b5c57223d9a70",
+    "design_edition": "2025 ASHRAE Handbook -- Fundamentals - Chapter 14 Climatic Design Information"
+   },
    "design": {
     "db_04": 45.2,
     "mcwb_04": 23.0,
@@ -1020,11 +1040,11 @@
      "p100": 58.0
     },
     "adiabatic": {
-     "p995": 41.64,
+     "p995": 41.65,
      "p100": 43.03
     },
     "tower": {
-     "p995": 39.47,
+     "p995": 39.49,
      "p100": 40.79
     }
    },
@@ -1164,6 +1184,11 @@
   },
   "Dubai": {
    "station": "Dubai.Intl.AP",
+   "source": {
+    "file": "ARE_DU_Dubai.Intl.AP.411940_TMYx.2011-2025.epw",
+    "sha256": "3fcf76c41969177cf01b03d2c617688bae08fbfadca72b2592ca8792ec825960",
+    "design_edition": "2025 ASHRAE Handbook -- Fundamentals - Chapter 14 Climatic Design Information"
+   },
    "design": {
     "db_04": 43.5,
     "mcwb_04": 23.6,
@@ -1302,11 +1327,11 @@
      "p100": 57.0
     },
     "adiabatic": {
-     "p995": 43.03,
+     "p995": 43.06,
      "p100": 44.92
     },
     "tower": {
-     "p995": 40.95,
+     "p995": 40.98,
      "p100": 42.79
     }
    },
@@ -1446,6 +1471,11 @@
   },
   "Doha": {
    "station": "Doha.Intl.AP",
+   "source": {
+    "file": "QAT_DA_Doha.Intl.AP.411700_TMYx.2011-2025.epw",
+    "sha256": "520757237e5000aa4dc205e39b7dfbf657e0f08d0a71ebf04842160ac39238eb",
+    "design_edition": "2025 ASHRAE Handbook -- Fundamentals - Chapter 14 Climatic Design Information"
+   },
    "design": {
     "db_04": 44.7,
     "mcwb_04": 22.5,
@@ -1584,11 +1614,11 @@
      "p100": 58.0
     },
     "adiabatic": {
-     "p995": 42.65,
+     "p995": 42.66,
      "p100": 44.35
     },
     "tower": {
-     "p995": 40.17,
+     "p995": 40.2,
      "p100": 42.47
     }
    },
@@ -1728,6 +1758,11 @@
   },
   "Manama": {
    "station": "Bahrain.Intl.AP",
+   "source": {
+    "file": "BHR_MU_Bahrain.Intl.AP.411500_TMYx.2011-2025.epw",
+    "sha256": "507ffb23cf8d00e77f88355a8ddc0f87d7d1fc8249f6f4897096f7350d6d9eda",
+    "design_edition": "2025 ASHRAE Handbook -- Fundamentals - Chapter 14 Climatic Design Information"
+   },
    "design": {
     "db_04": 41.7,
     "mcwb_04": 23.6,
@@ -1870,7 +1905,7 @@
      "p100": 48.68
     },
     "tower": {
-     "p995": 44.45,
+     "p995": 44.48,
      "p100": 46.6
     }
    },
@@ -2010,6 +2045,11 @@
   },
   "Muscat": {
    "station": "Muscat.Intl.AP",
+   "source": {
+    "file": "OMN_MA_Muscat.Intl.AP.412560_TMYx.2011-2025.epw",
+    "sha256": "7d8016570c31b51b8ccbcd5669e6cdf136780ba4e5dc770523cf6b17b9bb8954",
+    "design_edition": "2025 ASHRAE Handbook -- Fundamentals - Chapter 14 Climatic Design Information"
+   },
    "design": {
     "db_04": 42.5,
     "mcwb_04": 22.4,
@@ -2292,6 +2332,11 @@
   },
   "Jeddah": {
    "station": "Jeddah-Abdulaziz.Intl.AP",
+   "source": {
+    "file": "SAU_MK_Jeddah-Abdulaziz.Intl.AP.410240_TMYx.2011-2025.epw",
+    "sha256": "bb1afd72ea9a42f260d21dd8f674ca375de64f3212e2d170bb411de2b7b7f14f",
+    "design_edition": "2025 ASHRAE Handbook -- Fundamentals - Chapter 14 Climatic Design Information"
+   },
    "design": {
     "db_04": 41.1,
     "mcwb_04": 23.5,
