@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+01_hot_cold_aisle/runs/
+03_gulf_free_cooling/weather/
+04_aau_validation/runs/
+*.vtu

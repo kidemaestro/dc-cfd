@@ -1,0 +1,117 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : topoSet
+Date   : Dec 12 2026
+Time   : 20:54:50
+Host   : vm
+PID    : 4292
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+I/O    : uncollated
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+Case   : /home/user/dc-cfd/04_aau_validation/runs/x01_idle_ff
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create polyMesh for time = 0
+
+Reading topoSetDict
+
+Time = 0
+    mesh not changed.
+Created faceSet baffleFaces
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((0.875 0.95 2.149) (1.925 1.55 2.151))
+    faceSet baffleFaces now size 84
+Read set faceSet baffleFaces with size 84
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((0.875 0.949 0.1) (1.925 0.951 2.15))
+    faceSet baffleFaces now size 348
+Read set faceSet baffleFaces with size 348
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((0.875 1.549 0.1) (1.925 1.551 2.15))
+    faceSet baffleFaces now size 612
+Read set faceSet baffleFaces with size 612
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 1.55 2.099) (1.925 2.15 2.101))
+    faceSet baffleFaces now size 666
+Read set faceSet baffleFaces with size 666
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 1.549 0.1) (1.925 1.551 2.1))
+    faceSet baffleFaces now size 666
+Read set faceSet baffleFaces with size 666
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 2.149 0.1) (1.925 2.151 2.1))
+    faceSet baffleFaces now size 855
+Read set faceSet baffleFaces with size 855
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 2.15 2.099) (1.925 2.75 2.101))
+    faceSet baffleFaces now size 909
+Read set faceSet baffleFaces with size 909
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 2.149 0.1) (1.925 2.151 2.1))
+    faceSet baffleFaces now size 909
+Read set faceSet baffleFaces with size 909
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 2.749 0.1) (1.925 2.751 2.1))
+    faceSet baffleFaces now size 1098
+Read set faceSet baffleFaces with size 1098
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 2.75 2.099) (1.925 3.35 2.101))
+    faceSet baffleFaces now size 1152
+Read set faceSet baffleFaces with size 1152
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 2.749 0.1) (1.925 2.751 2.1))
+    faceSet baffleFaces now size 1152
+Read set faceSet baffleFaces with size 1152
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 3.349 0.1) (1.925 3.351 2.1))
+    faceSet baffleFaces now size 1341
+Read set faceSet baffleFaces with size 1341
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 3.35 2.099) (1.925 3.95 2.101))
+    faceSet baffleFaces now size 1395
+Read set faceSet baffleFaces with size 1395
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 3.349 0.1) (1.925 3.351 2.1))
+    faceSet baffleFaces now size 1395
+Read set faceSet baffleFaces with size 1395
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 3.949 0.1) (1.925 3.951 2.1))
+    faceSet baffleFaces now size 1584
+Read set faceSet baffleFaces with size 1584
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 3.95 2.099) (1.925 4.55 2.101))
+    faceSet baffleFaces now size 1638
+Read set faceSet baffleFaces with size 1638
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 3.949 0.1) (1.925 3.951 2.1))
+    faceSet baffleFaces now size 1638
+Read set faceSet baffleFaces with size 1638
+    Applying source boxToFace
+    Adding faces with centre within boxes 1((1.125 4.549 0.1) (1.925 4.551 2.1))
+    faceSet baffleFaces now size 1827
+Created faceZoneSet baffleZone
+    Applying source setToFaceZone
+    Adding all faces from faceSet baffleFaces ...
+    faceZoneSet baffleZone now size 1827
+
+End
+

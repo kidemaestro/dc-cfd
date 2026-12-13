@@ -1,0 +1,22 @@
+Records with no real difference; first record's memory 160 iterations, 400 trials per line.
+  memory of the second record   160 iterations:  13.2 % of racks outside the interval (5 % would be right); batches of the second record: median 20
+  memory of the second record   775 iterations:  18.5 % of racks outside the interval (5 % would be right); batches of the second record: median 6
+  memory of the second record  1500 iterations:  22.8 % of racks outside the interval (5 % would be right); batches of the second record: median 5
+  memory of the second record  3000 iterations:  31.2 % of racks outside the interval (5 % would be right); batches of the second record: median 4
+The memory as pair() estimates it from 61 snapshots: on a record this short the estimate runs low and
+levels off, so the slower real run's estimate (775 iterations) fits true memories of several thousand:
+  true memory   160 iterations: estimated  136 (middle half 128 to 147)
+  true memory   775 iterations: estimated  423 (middle half 382 to 462)
+  true memory  1500 iterations: estimated  572 (middle half 515 to 621)
+  true memory  3000 iterations: estimated  682 (middle half 619 to 746)
+  true memory  5000 iterations: estimated  735 (middle half 673 to 798)
+  true memory 10000 iterations: estimated  787 (middle half 716 to 843)
+  true memory 20000 iterations: estimated  803 (middle half 741 to 857)
+The interval with the second record cut into three batches (the real comparison had three for the slower run):
+  memory of the second record   160 iterations:   8.5 % of racks outside the interval
+  memory of the second record   775 iterations:  12.7 % of racks outside the interval
+  memory of the second record  1500 iterations:  17.2 % of racks outside the interval
+  memory of the second record  3000 iterations:  25.3 % of racks outside the interval
+  memory of the second record  5000 iterations:  34.5 % of racks outside the interval
+  memory of the second record 10000 iterations:  46.6 % of racks outside the interval
+  memory of the second record 20000 iterations:  56.5 % of racks outside the interval

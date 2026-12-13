@@ -1,0 +1,70 @@
+# ---------------------------------------------------------------------------
+# Hot-aisle / cold-aisle room model  --  change numbers here, then:
+#     python3 run.py
+# Results land in runs/<name>/figures/ and runs/<name>/result.json
+# ---------------------------------------------------------------------------
+name: baseline
+
+room:                        # all lengths in metres
+  hot_aisle_width: 1.2       # rack rear face to side wall
+  cold_aisle_width: 1.2      # between the two rack rows (2 floor tiles)
+  end_clearance: 1.2         # open floor at each end of the rows
+  ceiling_height: 3.0        # raised floor to ceiling
+
+racks:                       # the "standard" rack used everywhere by default
+  per_row: 8                 # two rows (A and B) face each other across the cold aisle
+  width: 0.6
+  depth: 1.2
+  height: 2.0
+  power_kw: 5.0              # legacy enterprise density
+  delta_t: 12.0              # air temperature rise through the rack, K
+  cabinet_walls: true        # closed top and sides; air can only pass front to back
+
+special_racks:               # any rack listed here overrides the standard one
+  - row: A                   # A or B
+    position: 4              # 1 .. per_row, counted along the row
+    power_kw: 43.0           # three air-cooled 8-GPU servers of about 14.3 kW each
+    delta_t: 16.0            # their nameplate airflow gives about 16 K air temperature rise
+    label: AI rack
+    # liquid_fraction: 0.9   # share of the power that leaves in water (direct liquid cooling)
+    # rear_door_fraction: 0.8  # share of the air-side heat removed by a rear-door heat exchanger
+
+cooling:
+  supply_temp_c: 22.0        # air temperature leaving the perforated floor tiles
+  supply_airflow_m3s: 6.6    # total through the cold-aisle tiles.
+                             # 6.6 = 16 standard racks x 0.35 m3/s x about 1.17 margin,
+                             # i.e. a room that was sized for the legacy load.
+
+tiles:
+  open_fraction: 0.4         # open area of the perforated tiles: 0.25 = standard tile, 0.56 = grate.
+                             # run.py prints the under-floor pressure this implies; 0.4 gives about
+                             # 12 Pa at this airflow (typical rooms run 8-25 Pa), 0.25 would need 33 Pa.
+  jet_height: 0.15           # m, thickness of the layer where the tile force is applied
+  momentum_factor: 1.0       # 1 = uniform jets; about 1.6 has been reported for distorted outflow
+
+containment: none            # none | cold_aisle | hot_aisle
+
+limits:
+  class: A1                  # ASHRAE class for the allowable limit: A1 (32 C), A2 (35 C), H1 (25 C)
+
+mesh:
+  cell_size: 0.1             # m. 0.15 = coarse (about 3 min), 0.1 = default (11 to 25 min), 0.075 = fine (about 50 min
+                             # with solver.iterations=8000)
+
+solver:
+  iterations: 6000           # the room needs 3,000 to 3,500 to settle; the run tests itself for a start-up drift (see README)
+  # snapshots: 12            # saved states averaged for the result (the last ones)
+  # snapshot_every: 200      # iterations between saved states (default: iterations / 30)
+  # relaxation: [0.7, 0.3, 0.5, 0.5]   # pressure, velocity, energy, turbulence
+  cores: 4                   # 1 = serial
+  rack_pressure_drop_pa: 300 # stiffness of the rack fan/impedance model (see README)
+  turbulence_model: kEpsilon # kEpsilon | RNGkEpsilon | realizableKE
+  turbulent_prandtl: 0.85    # turbulent Prandtl number (heat mixing); OpenFOAM's own default is 1.0
+  pressure_datum: ceiling    # ceiling = uniform static pressure on the return grilles; floor = old behaviour, kept for comparison
+
+plots:
+  plan_height: 1.7           # m above floor for the plan-view slice
+  inlet_band_m: 0.4          # height of the band used for the "hottest inlet" number
+  t_min_c: 20                # colour scale limits
+  t_max_c: 50
+  credit: ""                 # e.g. your name or X handle, printed in the footer

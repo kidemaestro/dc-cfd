@@ -1,0 +1,145 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      topoSetDict;
+}
+
+actions
+(
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  new;
+        source  boxToFace;
+        sourceInfo { box (0.875 0.95 2.149) (1.925 1.55 2.151); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (0.875 0.949 0.1) (1.925 0.951 2.15); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (0.875 1.549 0.1) (1.925 1.551 2.15); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 1.55 2.099) (1.925 2.15 2.101); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 1.549 0.1) (1.925 1.551 2.1); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 2.149 0.1) (1.925 2.151 2.1); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 2.15 2.099) (1.925 2.75 2.101); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 2.149 0.1) (1.925 2.151 2.1); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 2.749 0.1) (1.925 2.751 2.1); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 2.75 2.099) (1.925 3.35 2.101); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 2.749 0.1) (1.925 2.751 2.1); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 3.349 0.1) (1.925 3.351 2.1); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 3.35 2.099) (1.925 3.95 2.101); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 3.349 0.1) (1.925 3.351 2.1); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 3.949 0.1) (1.925 3.951 2.1); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 3.95 2.099) (1.925 4.55 2.101); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 3.949 0.1) (1.925 3.951 2.1); }
+    }
+    {
+        name    baffleFaces;
+        type    faceSet;
+        action  add;
+        source  boxToFace;
+        sourceInfo { box (1.125 4.549 0.1) (1.925 4.551 2.1); }
+    }
+    {
+        name    baffleZone;
+        type    faceZoneSet;
+        action  new;
+        source  setToFaceZone;
+        sourceInfo { faceSet baffleFaces; }
+    }
+);

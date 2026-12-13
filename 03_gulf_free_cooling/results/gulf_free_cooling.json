@@ -1,0 +1,2576 @@
+{
+ "assumptions": {
+  "dry_approach": 6.0,
+  "tower_approach": 5.0,
+  "tower_approach_alt": 7.0,
+  "tower_hx": 1.5,
+  "cdu_approach": 4.0,
+  "pad_efficiency": 0.8,
+  "loop_dt": 10.0,
+  "bleed": 1.3333,
+  "tower_cycles": 4.0,
+  "pad_cycles": 4.0,
+  "coil_air_dt": 10.0,
+  "h_fg": 2430000.0,
+  "tower_ranges": [
+   6.0,
+   10.0
+  ],
+  "tower_lg": [
+   1.2,
+   1.6
+  ],
+  "classes": [
+   30,
+   35,
+   40,
+   45
+  ]
+ },
+ "cities": {
+  "Riyadh": {
+   "station": "Riyadh-Khalid.Intl.AP",
+   "design": {
+    "db_04": 45.0,
+    "mcwb_04": 19.2,
+    "wb_04": 21.8,
+    "mcdb_04": 39.4,
+    "db_n20": 48.9,
+    "wb_n20": 25.7
+   },
+   "tdb_max": 46.0,
+   "twb_max": 25.3,
+   "air_loop_free_pct": 38.5,
+   "air_loop_free_theory_pct": [
+    8.9,
+    14.7
+   ],
+   "tower_sensitivity": {
+    "fixed": {
+     "30": 99.57,
+     "35": 100.0,
+     "40": 100.0,
+     "45": 100.0
+    },
+    "fixed_alt": {
+     "30": 90.65,
+     "35": 99.97,
+     "40": 100.0,
+     "45": 100.0
+    },
+    "theory_low": {
+     "30": 98.96,
+     "35": 100.0,
+     "40": 100.0,
+     "45": 100.0
+    },
+    "theory_high": {
+     "30": 99.35,
+     "35": 100.0,
+     "40": 100.0,
+     "45": 100.0
+    },
+    "approach_at_wb_low": {
+     "15": 6.9,
+     "20": 5.46,
+     "25": 4.1,
+     "30": 2.97
+    },
+    "approach_at_wb_high": {
+     "15": 7.34,
+     "20": 5.57,
+     "25": 4.24,
+     "30": 3.25
+    }
+   },
+   "humid_tail_inconsistent": false,
+   "humid_peak_above_extreme": false,
+   "coincidence_inconsistent": false,
+   "air_economiser_pct": 46.54,
+   "air_economiser_simple_pct": 48.1,
+   "air_economiser_rh50_pct": 41.4,
+   "approach_sensitivity": {
+    "6": {
+     "30": 40.17,
+     "35": 56.95,
+     "40": 74.59,
+     "45": 88.38
+    },
+    "8": {
+     "30": 34.06,
+     "35": 49.47,
+     "40": 68.37,
+     "45": 83.24
+    },
+    "10": {
+     "30": 28.37,
+     "35": 43.26,
+     "40": 60.96,
+     "45": 77.71
+    },
+    "12": {
+     "30": 22.72,
+     "35": 37.09,
+     "40": 53.07,
+     "45": 71.48
+    },
+    "15": {
+     "30": 13.74,
+     "35": 28.37,
+     "40": 43.26,
+     "45": 60.96
+    }
+   },
+   "rounding": {
+    "whole_degree_pct": 69.3,
+    "dry": {
+     "30": {
+      "counted": 28.4,
+      "not_counted": 26.4
+     },
+     "35": {
+      "counted": 43.3,
+      "not_counted": 41.1
+     },
+     "40": {
+      "counted": 61.0,
+      "not_counted": 58.0
+     },
+     "45": {
+      "counted": 77.7,
+      "not_counted": 75.4
+     }
+    }
+   },
+   "coincidence": {
+    "hottest_1pct_db": 44.6,
+    "hottest_1pct_wb": 20.5,
+    "humid_1pct_db": 38.2,
+    "humid_1pct_wb": 21.3,
+    "hours_db40_wb30": 0,
+    "hours_db42_wb27": 0
+   },
+   "quality": {
+    "max_dew_point": 24.4,
+    "pct_hours_above_design_wb": 0.21,
+    "hours_above_design_wb": 18,
+    "wb_p996_minus_design": -0.75,
+    "mcwb_hours": 35,
+    "mcwb_file": 20.79,
+    "mcwb_file_minus_header": 1.59,
+    "wb_max_minus_extreme": -0.42,
+    "hours_above_extreme_wb": 0
+   },
+   "suspect_humidity": false,
+   "threshold": {
+    "dry": {
+     "p995": 54.4,
+     "p100": 56.0
+    },
+    "adiabatic": {
+     "p995": 35.31,
+     "p100": 36.19
+    },
+    "tower": {
+     "p995": 29.94,
+     "p100": 34.28
+    }
+   },
+   "outdoor_p995": {
+    "db": 44.4,
+    "wb": 20.94
+   },
+   "tower_corners_dropped": [
+    {
+     "range_k": 10.0,
+     "water_air_ratio": 1.6,
+     "merkel": 6.63
+    }
+   ],
+   "tech": {
+    "dry": {
+     "30": {
+      "free_hours_pct": 28.37,
+      "chiller_hours": 6275,
+      "chiller_heat_pct": 57.54,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 43.26,
+      "chiller_hours": 4970,
+      "chiller_heat_pct": 40.55,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "40": {
+      "free_hours_pct": 60.96,
+      "chiller_hours": 3420,
+      "chiller_heat_pct": 23.91,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "45": {
+      "free_hours_pct": 77.71,
+      "chiller_hours": 1953,
+      "chiller_heat_pct": 10.35,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     }
+    },
+    "adiabatic": {
+     "30": {
+      "free_hours_pct": 73.36,
+      "chiller_hours": 2334,
+      "chiller_heat_pct": 6.46,
+      "chiller_size_pct": 61.88,
+      "chiller_size_p996_pct": 55.57,
+      "chiller_size_design04_pct": 53.2,
+      "water_l_per_kwh": 1.52,
+      "water_on_off_l_per_kwh": 1.81
+     },
+     "35": {
+      "free_hours_pct": 99.2,
+      "chiller_hours": 70,
+      "chiller_heat_pct": 0.04,
+      "chiller_size_pct": 11.88,
+      "chiller_size_p996_pct": 5.57,
+      "chiller_size_design04_pct": 3.2,
+      "water_l_per_kwh": 1.0,
+      "water_on_off_l_per_kwh": 1.57
+     },
+     "40": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 0.51,
+      "water_on_off_l_per_kwh": 1.19
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 0.2,
+      "water_on_off_l_per_kwh": 0.75
+     }
+    },
+    "tower": {
+     "30": {
+      "free_hours_pct": 99.57,
+      "chiller_hours": 38,
+      "chiller_heat_pct": 0.05,
+      "chiller_size_pct": 42.82,
+      "chiller_size_p996_pct": 0.48,
+      "chiller_size_design04_pct": 8.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 47.0
+     },
+     "35": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 0.0
+     },
+     "40": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 0.0
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 0.0
+     }
+    }
+   }
+  },
+  "Kuwait City": {
+   "station": "Kuwait.Intl.AP",
+   "design": {
+    "db_04": 48.3,
+    "mcwb_04": 21.6,
+    "wb_04": 29.0,
+    "mcdb_04": 35.5,
+    "db_n20": 51.6,
+    "wb_n20": 32.9
+   },
+   "tdb_max": 50.0,
+   "twb_max": 30.2,
+   "air_loop_free_pct": 21.5,
+   "air_loop_free_theory_pct": [
+    0.0,
+    0.7
+   ],
+   "tower_sensitivity": {
+    "fixed": {
+     "30": 66.88,
+     "35": 94.67,
+     "40": 100.0,
+     "45": 100.0
+    },
+    "fixed_alt": {
+     "30": 53.92,
+     "35": 86.92,
+     "40": 99.47,
+     "45": 100.0
+    },
+    "theory_low": {
+     "30": 33.26,
+     "35": 88.61,
+     "40": 100.0,
+     "45": 100.0
+    },
+    "theory_high": {
+     "30": 44.2,
+     "35": 90.61,
+     "40": 100.0,
+     "45": 100.0
+    },
+    "approach_at_wb_low": {
+     "15": 9.31,
+     "20": 7.58,
+     "25": 6.06,
+     "30": 4.69
+    },
+    "approach_at_wb_high": {
+     "15": 10.63,
+     "20": 8.36,
+     "25": 6.37,
+     "30": 4.76
+    }
+   },
+   "humid_tail_inconsistent": false,
+   "humid_peak_above_extreme": false,
+   "coincidence_inconsistent": true,
+   "air_economiser_pct": 39.45,
+   "air_economiser_simple_pct": 42.2,
+   "air_economiser_rh50_pct": 25.4,
+   "approach_sensitivity": {
+    "6": {
+     "30": 41.36,
+     "35": 53.77,
+     "40": 68.9,
+     "45": 83.8
+    },
+    "8": {
+     "30": 35.32,
+     "35": 48.8,
+     "40": 62.52,
+     "45": 78.38
+    },
+    "10": {
+     "30": 28.7,
+     "35": 43.87,
+     "40": 56.63,
+     "45": 72.09
+    },
+    "12": {
+     "30": 21.52,
+     "35": 38.6,
+     "40": 51.14,
+     "45": 65.63
+    },
+    "15": {
+     "30": 12.25,
+     "35": 28.7,
+     "40": 43.87,
+     "45": 56.63
+    }
+   },
+   "rounding": {
+    "whole_degree_pct": 67.8,
+    "dry": {
+     "30": {
+      "counted": 28.7,
+      "not_counted": 26.3
+     },
+     "35": {
+      "counted": 43.9,
+      "not_counted": 42.1
+     },
+     "40": {
+      "counted": 56.6,
+      "not_counted": 54.7
+     },
+     "45": {
+      "counted": 72.1,
+      "not_counted": 70.0
+     }
+    }
+   },
+   "coincidence": {
+    "hottest_1pct_db": 48.3,
+    "hottest_1pct_wb": 27.0,
+    "humid_1pct_db": 45.0,
+    "humid_1pct_wb": 29.1,
+    "hours_db40_wb30": 2,
+    "hours_db42_wb27": 219
+   },
+   "quality": {
+    "max_dew_point": 27.1,
+    "pct_hours_above_design_wb": 0.53,
+    "hours_above_design_wb": 46,
+    "wb_p996_minus_design": 0.06,
+    "mcwb_hours": 71,
+    "mcwb_file": 26.98,
+    "mcwb_file_minus_header": 5.38,
+    "wb_max_minus_extreme": -2.73,
+    "hours_above_extreme_wb": 0
+   },
+   "suspect_humidity": false,
+   "threshold": {
+    "dry": {
+     "p995": 58.0,
+     "p100": 60.0
+    },
+    "adiabatic": {
+     "p995": 42.34,
+     "p100": 43.72
+    },
+    "tower": {
+     "p995": 38.04,
+     "p100": 39.17
+    }
+   },
+   "outdoor_p995": {
+    "db": 48.0,
+    "wb": 29.04
+   },
+   "tower_corners_dropped": [],
+   "tech": {
+    "dry": {
+     "30": {
+      "free_hours_pct": 28.7,
+      "chiller_hours": 6246,
+      "chiller_heat_pct": 57.55,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 43.87,
+      "chiller_hours": 4917,
+      "chiller_heat_pct": 43.83,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "40": {
+      "free_hours_pct": 56.63,
+      "chiller_hours": 3799,
+      "chiller_heat_pct": 29.13,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "45": {
+      "free_hours_pct": 72.09,
+      "chiller_hours": 2445,
+      "chiller_heat_pct": 15.38,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     }
+    },
+    "adiabatic": {
+     "30": {
+      "free_hours_pct": 48.63,
+      "chiller_hours": 4500,
+      "chiller_heat_pct": 25.76,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 1.19,
+      "water_on_off_l_per_kwh": 1.28
+     },
+     "35": {
+      "free_hours_pct": 75.31,
+      "chiller_hours": 2163,
+      "chiller_heat_pct": 7.02,
+      "chiller_size_pct": 87.22,
+      "chiller_size_p996_pct": 74.9,
+      "chiller_size_design04_pct": 53.0,
+      "water_l_per_kwh": 1.04,
+      "water_on_off_l_per_kwh": 1.23
+     },
+     "40": {
+      "free_hours_pct": 96.03,
+      "chiller_hours": 348,
+      "chiller_heat_pct": 0.48,
+      "chiller_size_pct": 37.22,
+      "chiller_size_p996_pct": 24.9,
+      "chiller_size_design04_pct": 3.0,
+      "water_l_per_kwh": 0.67,
+      "water_on_off_l_per_kwh": 1.04
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 0.32,
+      "water_on_off_l_per_kwh": 0.74
+     }
+    },
+    "tower": {
+     "30": {
+      "free_hours_pct": 66.88,
+      "chiller_hours": 2901,
+      "chiller_heat_pct": 9.41,
+      "chiller_size_pct": 91.69,
+      "chiller_size_p996_pct": 80.75,
+      "chiller_size_design04_pct": 80.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 94.67,
+      "chiller_hours": 467,
+      "chiller_heat_pct": 0.77,
+      "chiller_size_pct": 41.69,
+      "chiller_size_p996_pct": 30.75,
+      "chiller_size_design04_pct": 30.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 69.0
+     },
+     "40": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 19.0
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 0.0
+     }
+    }
+   }
+  },
+  "Dammam": {
+   "station": "Dammam-Fahad.Intl.AP",
+   "design": {
+    "db_04": 46.8,
+    "mcwb_04": 21.4,
+    "wb_04": 29.3,
+    "mcdb_04": 35.0,
+    "db_n20": 50.2,
+    "wb_n20": 32.7
+   },
+   "tdb_max": 49.0,
+   "twb_max": 31.3,
+   "air_loop_free_pct": 19.6,
+   "air_loop_free_theory_pct": [
+    0.0,
+    0.8
+   ],
+   "tower_sensitivity": {
+    "fixed": {
+     "30": 70.4,
+     "35": 94.03,
+     "40": 99.99,
+     "45": 100.0
+    },
+    "fixed_alt": {
+     "30": 56.8,
+     "35": 86.77,
+     "40": 99.69,
+     "45": 100.0
+    },
+    "theory_low": {
+     "30": 33.78,
+     "35": 87.66,
+     "40": 100.0,
+     "45": 100.0
+    },
+    "theory_high": {
+     "30": 46.93,
+     "35": 90.06,
+     "40": 100.0,
+     "45": 100.0
+    },
+    "approach_at_wb_low": {
+     "15": 9.42,
+     "20": 7.68,
+     "25": 6.14,
+     "30": 4.78
+    },
+    "approach_at_wb_high": {
+     "15": 10.75,
+     "20": 8.47,
+     "25": 6.47,
+     "30": 4.83
+    }
+   },
+   "humid_tail_inconsistent": false,
+   "humid_peak_above_extreme": false,
+   "coincidence_inconsistent": false,
+   "air_economiser_pct": 38.41,
+   "air_economiser_simple_pct": 41.4,
+   "air_economiser_rh50_pct": 23.9,
+   "approach_sensitivity": {
+    "6": {
+     "30": 38.85,
+     "35": 56.04,
+     "40": 74.67,
+     "45": 87.51
+    },
+    "8": {
+     "30": 32.68,
+     "35": 48.62,
+     "40": 67.8,
+     "45": 83.25
+    },
+    "10": {
+     "30": 25.66,
+     "35": 42.16,
+     "40": 59.81,
+     "45": 78.06
+    },
+    "12": {
+     "30": 19.22,
+     "35": 35.67,
+     "40": 52.2,
+     "45": 71.43
+    },
+    "15": {
+     "30": 11.36,
+     "35": 25.66,
+     "40": 42.16,
+     "45": 59.81
+    }
+   },
+   "rounding": {
+    "whole_degree_pct": 65.6,
+    "dry": {
+     "30": {
+      "counted": 25.7,
+      "not_counted": 23.4
+     },
+     "35": {
+      "counted": 42.2,
+      "not_counted": 39.9
+     },
+     "40": {
+      "counted": 59.8,
+      "not_counted": 57.5
+     },
+     "45": {
+      "counted": 78.1,
+      "not_counted": 75.8
+     }
+    }
+   },
+   "coincidence": {
+    "hottest_1pct_db": 47.1,
+    "hottest_1pct_wb": 23.6,
+    "humid_1pct_db": 35.8,
+    "humid_1pct_wb": 28.9,
+    "hours_db40_wb30": 1,
+    "hours_db42_wb27": 23
+   },
+   "quality": {
+    "max_dew_point": 30.1,
+    "pct_hours_above_design_wb": 0.15,
+    "hours_above_design_wb": 13,
+    "wb_p996_minus_design": -0.46,
+    "mcwb_hours": 62,
+    "mcwb_file": 23.48,
+    "mcwb_file_minus_header": 2.08,
+    "wb_max_minus_extreme": -1.39,
+    "hours_above_extreme_wb": 0
+   },
+   "suspect_humidity": false,
+   "threshold": {
+    "dry": {
+     "p995": 57.0,
+     "p100": 59.0
+    },
+    "adiabatic": {
+     "p995": 40.46,
+     "p100": 42.89
+    },
+    "tower": {
+     "p995": 37.75,
+     "p100": 40.31
+    }
+   },
+   "outdoor_p995": {
+    "db": 47.0,
+    "wb": 28.75
+   },
+   "tower_corners_dropped": [],
+   "tech": {
+    "dry": {
+     "30": {
+      "free_hours_pct": 25.66,
+      "chiller_hours": 6512,
+      "chiller_heat_pct": 58.81,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 42.16,
+      "chiller_hours": 5067,
+      "chiller_heat_pct": 41.11,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "40": {
+      "free_hours_pct": 59.81,
+      "chiller_hours": 3521,
+      "chiller_heat_pct": 24.13,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "45": {
+      "free_hours_pct": 78.06,
+      "chiller_hours": 1922,
+      "chiller_heat_pct": 11.41,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     }
+    },
+    "adiabatic": {
+     "30": {
+      "free_hours_pct": 49.94,
+      "chiller_hours": 4385,
+      "chiller_heat_pct": 23.16,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 1.23,
+      "water_on_off_l_per_kwh": 1.35
+     },
+     "35": {
+      "free_hours_pct": 77.19,
+      "chiller_hours": 1998,
+      "chiller_heat_pct": 5.01,
+      "chiller_size_pct": 78.93,
+      "chiller_size_p996_pct": 56.59,
+      "chiller_size_design04_pct": 54.4,
+      "water_l_per_kwh": 0.94,
+      "water_on_off_l_per_kwh": 1.19
+     },
+     "40": {
+      "free_hours_pct": 99.17,
+      "chiller_hours": 73,
+      "chiller_heat_pct": 0.06,
+      "chiller_size_pct": 28.93,
+      "chiller_size_p996_pct": 6.59,
+      "chiller_size_design04_pct": 4.4,
+      "water_l_per_kwh": 0.54,
+      "water_on_off_l_per_kwh": 0.95
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 0.23,
+      "water_on_off_l_per_kwh": 0.62
+     }
+    },
+    "tower": {
+     "30": {
+      "free_hours_pct": 70.4,
+      "chiller_hours": 2593,
+      "chiller_heat_pct": 8.85,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 78.63,
+      "chiller_size_design04_pct": 83.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 94.03,
+      "chiller_hours": 523,
+      "chiller_heat_pct": 0.77,
+      "chiller_size_pct": 53.06,
+      "chiller_size_p996_pct": 28.63,
+      "chiller_size_design04_pct": 33.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 67.0
+     },
+     "40": {
+      "free_hours_pct": 99.99,
+      "chiller_hours": 1,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 3.06,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 17.0
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 0.0
+     }
+    }
+   }
+  },
+  "Abu Dhabi": {
+   "station": "Abu.Dhabi.Intl.AP",
+   "design": {
+    "db_04": 45.2,
+    "mcwb_04": 23.0,
+    "wb_04": 31.0,
+    "mcdb_04": 35.5,
+    "db_n20": 49.3,
+    "wb_n20": 33.2
+   },
+   "tdb_max": 48.0,
+   "twb_max": 31.8,
+   "air_loop_free_pct": 2.9,
+   "air_loop_free_theory_pct": [
+    0.0,
+    0.0
+   ],
+   "tower_sensitivity": {
+    "fixed": {
+     "30": 50.47,
+     "35": 80.13,
+     "40": 99.85,
+     "45": 100.0
+    },
+    "fixed_alt": {
+     "30": 36.82,
+     "35": 69.22,
+     "40": 96.19,
+     "45": 100.0
+    },
+    "theory_low": {
+     "30": 6.07,
+     "35": 64.17,
+     "40": 99.85,
+     "45": 100.0
+    },
+    "theory_high": {
+     "30": 20.26,
+     "35": 69.55,
+     "40": 99.85,
+     "45": 100.0
+    },
+    "approach_at_wb_low": {
+     "15": 10.08,
+     "20": 8.26,
+     "25": 6.64,
+     "30": 5.25
+    },
+    "approach_at_wb_high": {
+     "15": 11.49,
+     "20": 9.15,
+     "25": 7.08,
+     "30": 5.31
+    }
+   },
+   "humid_tail_inconsistent": false,
+   "humid_peak_above_extreme": false,
+   "coincidence_inconsistent": false,
+   "air_economiser_pct": 22.99,
+   "air_economiser_simple_pct": 26.5,
+   "air_economiser_rh50_pct": 8.4,
+   "approach_sensitivity": {
+    "6": {
+     "30": 29.03,
+     "35": 48.54,
+     "40": 74.93,
+     "45": 92.89
+    },
+    "8": {
+     "30": 20.97,
+     "35": 40.76,
+     "40": 64.63,
+     "45": 86.77
+    },
+    "10": {
+     "30": 13.31,
+     "35": 33.14,
+     "40": 53.41,
+     "45": 79.44
+    },
+    "12": {
+     "30": 7.27,
+     "35": 25.01,
+     "40": 44.42,
+     "45": 70.06
+    },
+    "15": {
+     "30": 1.86,
+     "35": 13.31,
+     "40": 33.14,
+     "45": 53.41
+    }
+   },
+   "rounding": {
+    "whole_degree_pct": 70.3,
+    "dry": {
+     "30": {
+      "counted": 13.3,
+      "not_counted": 10.9
+     },
+     "35": {
+      "counted": 33.1,
+      "not_counted": 30.3
+     },
+     "40": {
+      "counted": 53.4,
+      "not_counted": 49.9
+     },
+     "45": {
+      "counted": 79.4,
+      "not_counted": 76.4
+     }
+    }
+   },
+   "coincidence": {
+    "hottest_1pct_db": 44.6,
+    "hottest_1pct_wb": 25.2,
+    "humid_1pct_db": 35.2,
+    "humid_1pct_wb": 30.6,
+    "hours_db40_wb30": 4,
+    "hours_db42_wb27": 30
+   },
+   "quality": {
+    "max_dew_point": 31.0,
+    "pct_hours_above_design_wb": 0.15,
+    "hours_above_design_wb": 13,
+    "wb_p996_minus_design": -0.41,
+    "mcwb_hours": 36,
+    "mcwb_file": 24.97,
+    "mcwb_file_minus_header": 1.97,
+    "wb_max_minus_extreme": -1.41,
+    "hours_above_extreme_wb": 0
+   },
+   "suspect_humidity": false,
+   "threshold": {
+    "dry": {
+     "p995": 54.0,
+     "p100": 58.0
+    },
+    "adiabatic": {
+     "p995": 41.64,
+     "p100": 43.03
+    },
+    "tower": {
+     "p995": 39.47,
+     "p100": 40.79
+    }
+   },
+   "outdoor_p995": {
+    "db": 44.0,
+    "wb": 30.47
+   },
+   "tower_corners_dropped": [],
+   "tech": {
+    "dry": {
+     "30": {
+      "free_hours_pct": 13.31,
+      "chiller_hours": 7594,
+      "chiller_heat_pct": 68.52,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 33.14,
+      "chiller_hours": 5857,
+      "chiller_heat_pct": 46.77,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "40": {
+      "free_hours_pct": 53.41,
+      "chiller_hours": 4081,
+      "chiller_heat_pct": 23.94,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "45": {
+      "free_hours_pct": 79.44,
+      "chiller_hours": 1801,
+      "chiller_heat_pct": 7.58,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     }
+    },
+    "adiabatic": {
+     "30": {
+      "free_hours_pct": 33.82,
+      "chiller_hours": 5797,
+      "chiller_heat_pct": 36.86,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 1.05,
+      "water_on_off_l_per_kwh": 1.13
+     },
+     "35": {
+      "free_hours_pct": 62.57,
+      "chiller_hours": 3279,
+      "chiller_heat_pct": 11.35,
+      "chiller_size_pct": 80.35,
+      "chiller_size_p996_pct": 67.42,
+      "chiller_size_design04_pct": 69.0,
+      "water_l_per_kwh": 0.85,
+      "water_on_off_l_per_kwh": 1.02
+     },
+     "40": {
+      "free_hours_pct": 94.87,
+      "chiller_hours": 449,
+      "chiller_heat_pct": 0.39,
+      "chiller_size_pct": 30.35,
+      "chiller_size_p996_pct": 17.42,
+      "chiller_size_design04_pct": 19.0,
+      "water_l_per_kwh": 0.49,
+      "water_on_off_l_per_kwh": 0.79
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 0.15,
+      "water_on_off_l_per_kwh": 0.45
+     }
+    },
+    "tower": {
+     "30": {
+      "free_hours_pct": 50.47,
+      "chiller_hours": 4339,
+      "chiller_heat_pct": 20.79,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 96.22,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 80.13,
+      "chiller_hours": 1741,
+      "chiller_heat_pct": 3.66,
+      "chiller_size_pct": 57.94,
+      "chiller_size_p996_pct": 46.22,
+      "chiller_size_design04_pct": 50.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 72.0
+     },
+     "40": {
+      "free_hours_pct": 99.85,
+      "chiller_hours": 13,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 7.94,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 22.0
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 0.0
+     }
+    }
+   }
+  },
+  "Dubai": {
+   "station": "Dubai.Intl.AP",
+   "design": {
+    "db_04": 43.5,
+    "mcwb_04": 23.6,
+    "wb_04": 30.5,
+    "mcdb_04": 35.9,
+    "db_n20": 47.8,
+    "wb_n20": 32.7
+   },
+   "tdb_max": 47.0,
+   "twb_max": 33.8,
+   "air_loop_free_pct": 1.5,
+   "air_loop_free_theory_pct": [
+    0.0,
+    0.0
+   ],
+   "tower_sensitivity": {
+    "fixed": {
+     "30": 43.03,
+     "35": 74.27,
+     "40": 98.48,
+     "45": 100.0
+    },
+    "fixed_alt": {
+     "30": 30.96,
+     "35": 60.59,
+     "40": 92.53,
+     "45": 100.0
+    },
+    "theory_low": {
+     "30": 5.1,
+     "35": 57.64,
+     "40": 98.65,
+     "45": 100.0
+    },
+    "theory_high": {
+     "30": 15.56,
+     "35": 62.25,
+     "40": 98.72,
+     "45": 100.0
+    },
+    "approach_at_wb_low": {
+     "15": 9.88,
+     "20": 8.08,
+     "25": 6.49,
+     "30": 5.12
+    },
+    "approach_at_wb_high": {
+     "15": 11.27,
+     "20": 8.95,
+     "25": 6.9,
+     "30": 5.16
+    }
+   },
+   "humid_tail_inconsistent": true,
+   "humid_peak_above_extreme": true,
+   "coincidence_inconsistent": false,
+   "air_economiser_pct": 20.56,
+   "air_economiser_simple_pct": 22.5,
+   "air_economiser_rh50_pct": 8.4,
+   "approach_sensitivity": {
+    "6": {
+     "30": 25.51,
+     "35": 46.22,
+     "40": 71.59,
+     "45": 93.95
+    },
+    "8": {
+     "30": 15.79,
+     "35": 37.98,
+     "40": 60.53,
+     "45": 86.77
+    },
+    "10": {
+     "30": 8.41,
+     "35": 29.58,
+     "40": 50.59,
+     "45": 77.44
+    },
+    "12": {
+     "30": 3.44,
+     "35": 20.81,
+     "40": 42.27,
+     "45": 66.12
+    },
+    "15": {
+     "30": 0.68,
+     "35": 8.41,
+     "40": 29.58,
+     "45": 50.59
+    }
+   },
+   "rounding": {
+    "whole_degree_pct": 75.0,
+    "dry": {
+     "30": {
+      "counted": 8.4,
+      "not_counted": 6.1
+     },
+     "35": {
+      "counted": 29.6,
+      "not_counted": 26.7
+     },
+     "40": {
+      "counted": 50.6,
+      "not_counted": 47.0
+     },
+     "45": {
+      "counted": 77.4,
+      "not_counted": 73.0
+     }
+    }
+   },
+   "coincidence": {
+    "hottest_1pct_db": 44.0,
+    "hottest_1pct_wb": 26.2,
+    "humid_1pct_db": 36.4,
+    "humid_1pct_wb": 32.2,
+    "hours_db40_wb30": 20,
+    "hours_db42_wb27": 46
+   },
+   "quality": {
+    "max_dew_point": 33.3,
+    "pct_hours_above_design_wb": 2.49,
+    "hours_above_design_wb": 218,
+    "wb_p996_minus_design": 1.61,
+    "mcwb_hours": 55,
+    "mcwb_file": 26.43,
+    "mcwb_file_minus_header": 2.83,
+    "wb_max_minus_extreme": 1.09,
+    "hours_above_extreme_wb": 18
+   },
+   "suspect_humidity": false,
+   "threshold": {
+    "dry": {
+     "p995": 54.0,
+     "p100": 57.0
+    },
+    "adiabatic": {
+     "p995": 43.03,
+     "p100": 44.92
+    },
+    "tower": {
+     "p995": 40.95,
+     "p100": 42.79
+    }
+   },
+   "outdoor_p995": {
+    "db": 44.0,
+    "wb": 31.95
+   },
+   "tower_corners_dropped": [],
+   "tech": {
+    "dry": {
+     "30": {
+      "free_hours_pct": 8.41,
+      "chiller_hours": 8023,
+      "chiller_heat_pct": 72.23,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 29.58,
+      "chiller_hours": 6169,
+      "chiller_heat_pct": 50.08,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "40": {
+      "free_hours_pct": 50.59,
+      "chiller_hours": 4328,
+      "chiller_heat_pct": 25.93,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "45": {
+      "free_hours_pct": 77.44,
+      "chiller_hours": 1976,
+      "chiller_heat_pct": 7.38,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 90.0,
+      "chiller_size_design04_pct": 85.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     }
+    },
+    "adiabatic": {
+     "30": {
+      "free_hours_pct": 28.86,
+      "chiller_hours": 6232,
+      "chiller_heat_pct": 42.84,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.98,
+      "water_on_off_l_per_kwh": 1.05
+     },
+     "35": {
+      "free_hours_pct": 55.19,
+      "chiller_hours": 3925,
+      "chiller_heat_pct": 15.04,
+      "chiller_size_pct": 99.24,
+      "chiller_size_p996_pct": 81.23,
+      "chiller_size_design04_pct": 65.8,
+      "water_l_per_kwh": 0.84,
+      "water_on_off_l_per_kwh": 0.98
+     },
+     "40": {
+      "free_hours_pct": 90.74,
+      "chiller_hours": 811,
+      "chiller_heat_pct": 1.12,
+      "chiller_size_pct": 49.24,
+      "chiller_size_p996_pct": 31.23,
+      "chiller_size_design04_pct": 15.8,
+      "water_l_per_kwh": 0.5,
+      "water_on_off_l_per_kwh": 0.76
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 0.15,
+      "water_on_off_l_per_kwh": 0.43
+     }
+    },
+    "tower": {
+     "30": {
+      "free_hours_pct": 43.03,
+      "chiller_hours": 4991,
+      "chiller_heat_pct": 26.64,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 95.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 74.27,
+      "chiller_hours": 2254,
+      "chiller_heat_pct": 5.7,
+      "chiller_size_pct": 77.91,
+      "chiller_size_p996_pct": 61.08,
+      "chiller_size_design04_pct": 45.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 67.0
+     },
+     "40": {
+      "free_hours_pct": 98.48,
+      "chiller_hours": 133,
+      "chiller_heat_pct": 0.13,
+      "chiller_size_pct": 27.91,
+      "chiller_size_p996_pct": 11.08,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 17.0
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 0.0
+     }
+    }
+   }
+  },
+  "Doha": {
+   "station": "Doha.Intl.AP",
+   "design": {
+    "db_04": 44.7,
+    "mcwb_04": 22.5,
+    "wb_04": 31.3,
+    "mcdb_04": 35.4,
+    "db_n20": 49.2,
+    "wb_n20": 32.9
+   },
+   "tdb_max": 48.0,
+   "twb_max": 33.5,
+   "air_loop_free_pct": 4.3,
+   "air_loop_free_theory_pct": [
+    0.0,
+    0.0
+   ],
+   "tower_sensitivity": {
+    "fixed": {
+     "30": 44.21,
+     "35": 73.26,
+     "40": 99.34,
+     "45": 100.0
+    },
+    "fixed_alt": {
+     "30": 34.44,
+     "35": 58.8,
+     "40": 93.15,
+     "45": 100.0
+    },
+    "theory_low": {
+     "30": 6.43,
+     "35": 53.11,
+     "40": 99.26,
+     "45": 100.0
+    },
+    "theory_high": {
+     "30": 17.65,
+     "35": 58.18,
+     "40": 99.32,
+     "45": 100.0
+    },
+    "approach_at_wb_low": {
+     "15": 10.2,
+     "20": 8.36,
+     "25": 6.73,
+     "30": 5.33
+    },
+    "approach_at_wb_high": {
+     "15": 11.62,
+     "20": 9.27,
+     "25": 7.19,
+     "30": 5.41
+    }
+   },
+   "humid_tail_inconsistent": false,
+   "humid_peak_above_extreme": true,
+   "coincidence_inconsistent": true,
+   "air_economiser_pct": 23.52,
+   "air_economiser_simple_pct": 26.6,
+   "air_economiser_rh50_pct": 8.9,
+   "approach_sensitivity": {
+    "6": {
+     "30": 31.44,
+     "35": 48.61,
+     "40": 71.75,
+     "45": 93.26
+    },
+    "8": {
+     "30": 23.47,
+     "35": 41.94,
+     "40": 60.59,
+     "45": 86.18
+    },
+    "10": {
+     "30": 14.73,
+     "35": 35.53,
+     "40": 52.05,
+     "45": 77.44
+    },
+    "12": {
+     "30": 6.79,
+     "35": 27.49,
+     "40": 45.34,
+     "45": 66.13
+    },
+    "15": {
+     "30": 1.12,
+     "35": 14.73,
+     "40": 35.53,
+     "45": 52.05
+    }
+   },
+   "rounding": {
+    "whole_degree_pct": 70.8,
+    "dry": {
+     "30": {
+      "counted": 14.7,
+      "not_counted": 12.2
+     },
+     "35": {
+      "counted": 35.5,
+      "not_counted": 32.5
+     },
+     "40": {
+      "counted": 52.1,
+      "not_counted": 49.4
+     },
+     "45": {
+      "counted": 77.4,
+      "not_counted": 73.4
+     }
+    }
+   },
+   "coincidence": {
+    "hottest_1pct_db": 44.9,
+    "hottest_1pct_wb": 28.2,
+    "humid_1pct_db": 35.9,
+    "humid_1pct_wb": 31.3,
+    "hours_db40_wb30": 27,
+    "hours_db42_wb27": 177
+   },
+   "quality": {
+    "max_dew_point": 32.9,
+    "pct_hours_above_design_wb": 0.41,
+    "hours_above_design_wb": 36,
+    "wb_p996_minus_design": 0.01,
+    "mcwb_hours": 49,
+    "mcwb_file": 28.28,
+    "mcwb_file_minus_header": 5.78,
+    "wb_max_minus_extreme": 0.57,
+    "hours_above_extreme_wb": 1
+   },
+   "suspect_humidity": false,
+   "threshold": {
+    "dry": {
+     "p995": 55.0,
+     "p100": 58.0
+    },
+    "adiabatic": {
+     "p995": 42.65,
+     "p100": 44.35
+    },
+    "tower": {
+     "p995": 40.17,
+     "p100": 42.47
+    }
+   },
+   "outdoor_p995": {
+    "db": 45.0,
+    "wb": 31.17
+   },
+   "tower_corners_dropped": [],
+   "tech": {
+    "dry": {
+     "30": {
+      "free_hours_pct": 14.73,
+      "chiller_hours": 7470,
+      "chiller_heat_pct": 66.84,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 35.53,
+      "chiller_hours": 5648,
+      "chiller_heat_pct": 47.87,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "40": {
+      "free_hours_pct": 52.05,
+      "chiller_hours": 4200,
+      "chiller_heat_pct": 25.87,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "45": {
+      "free_hours_pct": 77.44,
+      "chiller_hours": 1976,
+      "chiller_heat_pct": 7.94,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 97.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     }
+    },
+    "adiabatic": {
+     "30": {
+      "free_hours_pct": 33.45,
+      "chiller_hours": 5830,
+      "chiller_heat_pct": 42.61,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.85,
+      "water_on_off_l_per_kwh": 0.92
+     },
+     "35": {
+      "free_hours_pct": 54.25,
+      "chiller_hours": 4008,
+      "chiller_heat_pct": 15.73,
+      "chiller_size_pct": 93.53,
+      "chiller_size_p996_pct": 77.6,
+      "chiller_size_design04_pct": 71.2,
+      "water_l_per_kwh": 0.79,
+      "water_on_off_l_per_kwh": 0.89
+     },
+     "40": {
+      "free_hours_pct": 89.3,
+      "chiller_hours": 937,
+      "chiller_heat_pct": 1.05,
+      "chiller_size_pct": 43.53,
+      "chiller_size_p996_pct": 27.6,
+      "chiller_size_design04_pct": 21.2,
+      "water_l_per_kwh": 0.51,
+      "water_on_off_l_per_kwh": 0.71
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 0.16,
+      "water_on_off_l_per_kwh": 0.42
+     }
+    },
+    "tower": {
+     "30": {
+      "free_hours_pct": 44.21,
+      "chiller_hours": 4887,
+      "chiller_heat_pct": 27.1,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 73.26,
+      "chiller_hours": 2342,
+      "chiller_heat_pct": 5.55,
+      "chiller_size_pct": 74.73,
+      "chiller_size_p996_pct": 53.22,
+      "chiller_size_design04_pct": 53.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 69.0
+     },
+     "40": {
+      "free_hours_pct": 99.34,
+      "chiller_hours": 58,
+      "chiller_heat_pct": 0.04,
+      "chiller_size_pct": 24.73,
+      "chiller_size_p996_pct": 3.22,
+      "chiller_size_design04_pct": 3.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 19.0
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 0.0
+     }
+    }
+   }
+  },
+  "Manama": {
+   "station": "Bahrain.Intl.AP",
+   "design": {
+    "db_04": 41.7,
+    "mcwb_04": 23.6,
+    "wb_04": 31.3,
+    "mcdb_04": 35.5,
+    "db_n20": 46.6,
+    "wb_n20": 33.8
+   },
+   "tdb_max": 44.0,
+   "twb_max": 37.6,
+   "air_loop_free_pct": 3.4,
+   "air_loop_free_theory_pct": [
+    0.0,
+    0.0
+   ],
+   "tower_sensitivity": {
+    "fixed": {
+     "30": 40.63,
+     "35": 62.33,
+     "40": 92.08,
+     "45": 99.74
+    },
+    "fixed_alt": {
+     "30": 31.23,
+     "35": 52.44,
+     "40": 80.62,
+     "45": 98.29
+    },
+    "theory_low": {
+     "30": 5.18,
+     "35": 48.76,
+     "40": 91.63,
+     "45": 99.99
+    },
+    "theory_high": {
+     "30": 17.63,
+     "35": 52.02,
+     "40": 91.74,
+     "45": 100.0
+    },
+    "approach_at_wb_low": {
+     "15": 10.2,
+     "20": 8.36,
+     "25": 6.73,
+     "30": 5.33
+    },
+    "approach_at_wb_high": {
+     "15": 11.62,
+     "20": 9.27,
+     "25": 7.19,
+     "30": 5.41
+    }
+   },
+   "humid_tail_inconsistent": false,
+   "humid_peak_above_extreme": true,
+   "coincidence_inconsistent": true,
+   "air_economiser_pct": 18.96,
+   "air_economiser_simple_pct": 23.7,
+   "air_economiser_rh50_pct": 3.4,
+   "approach_sensitivity": {
+    "6": {
+     "30": 35.64,
+     "35": 51.79,
+     "40": 78.06,
+     "45": 97.63
+    },
+    "8": {
+     "30": 27.72,
+     "35": 45.09,
+     "40": 65.35,
+     "45": 92.66
+    },
+    "10": {
+     "30": 19.11,
+     "35": 38.88,
+     "40": 55.45,
+     "45": 83.85
+    },
+    "12": {
+     "30": 8.73,
+     "35": 31.72,
+     "40": 48.33,
+     "45": 71.72
+    },
+    "15": {
+     "30": 1.27,
+     "35": 19.11,
+     "40": 38.88,
+     "45": 55.45
+    }
+   },
+   "rounding": {
+    "whole_degree_pct": 71.8,
+    "dry": {
+     "30": {
+      "counted": 19.1,
+      "not_counted": 15.2
+     },
+     "35": {
+      "counted": 38.9,
+      "not_counted": 36.6
+     },
+     "40": {
+      "counted": 55.4,
+      "not_counted": 52.8
+     },
+     "45": {
+      "counted": 83.8,
+      "not_counted": 79.8
+     }
+    }
+   },
+   "coincidence": {
+    "hottest_1pct_db": 41.5,
+    "hottest_1pct_wb": 34.8,
+    "humid_1pct_db": 40.7,
+    "humid_1pct_wb": 35.6,
+    "hours_db40_wb30": 176,
+    "hours_db42_wb27": 30
+   },
+   "quality": {
+    "max_dew_point": 36.6,
+    "pct_hours_above_design_wb": 6.75,
+    "hours_above_design_wb": 591,
+    "wb_p996_minus_design": 4.32,
+    "mcwb_hours": 35,
+    "mcwb_file": 34.66,
+    "mcwb_file_minus_header": 11.06,
+    "wb_max_minus_extreme": 3.8,
+    "hours_above_extreme_wb": 168
+   },
+   "suspect_humidity": true,
+   "threshold": {
+    "dry": {
+     "p995": 51.0,
+     "p100": 54.0
+    },
+    "adiabatic": {
+     "p995": 46.5,
+     "p100": 48.68
+    },
+    "tower": {
+     "p995": 44.45,
+     "p100": 46.6
+    }
+   },
+   "outdoor_p995": {
+    "db": 41.0,
+    "wb": 35.45
+   },
+   "tower_corners_dropped": [],
+   "tech": {
+    "dry": {
+     "30": {
+      "free_hours_pct": 19.11,
+      "chiller_hours": 7086,
+      "chiller_heat_pct": 63.04,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 38.88,
+      "chiller_hours": 5354,
+      "chiller_heat_pct": 43.66,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "40": {
+      "free_hours_pct": 55.45,
+      "chiller_hours": 3903,
+      "chiller_heat_pct": 20.42,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "45": {
+      "free_hours_pct": 83.85,
+      "chiller_hours": 1415,
+      "chiller_heat_pct": 4.03,
+      "chiller_size_pct": 90.0,
+      "chiller_size_p996_pct": 65.0,
+      "chiller_size_design04_pct": 67.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     }
+    },
+    "adiabatic": {
+     "30": {
+      "free_hours_pct": 31.84,
+      "chiller_hours": 5971,
+      "chiller_heat_pct": 46.46,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.47,
+      "water_on_off_l_per_kwh": 0.52
+     },
+     "35": {
+      "free_hours_pct": 51.86,
+      "chiller_hours": 4217,
+      "chiller_heat_pct": 21.66,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 71.4,
+      "water_l_per_kwh": 0.49,
+      "water_on_off_l_per_kwh": 0.55
+     },
+     "40": {
+      "free_hours_pct": 80.02,
+      "chiller_hours": 1750,
+      "chiller_heat_pct": 4.23,
+      "chiller_size_pct": 86.84,
+      "chiller_size_p996_pct": 67.68,
+      "chiller_size_design04_pct": 21.4,
+      "water_l_per_kwh": 0.32,
+      "water_on_off_l_per_kwh": 0.43
+     },
+     "45": {
+      "free_hours_pct": 98.11,
+      "chiller_hours": 166,
+      "chiller_heat_pct": 0.2,
+      "chiller_size_pct": 36.84,
+      "chiller_size_p996_pct": 17.68,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 0.08,
+      "water_on_off_l_per_kwh": 0.17
+     }
+    },
+    "tower": {
+     "30": {
+      "free_hours_pct": 40.63,
+      "chiller_hours": 5201,
+      "chiller_heat_pct": 35.67,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 62.33,
+      "chiller_hours": 3300,
+      "chiller_heat_pct": 12.62,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 96.33,
+      "chiller_size_design04_pct": 53.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 78.0
+     },
+     "40": {
+      "free_hours_pct": 92.08,
+      "chiller_hours": 694,
+      "chiller_heat_pct": 1.43,
+      "chiller_size_pct": 66.05,
+      "chiller_size_p996_pct": 46.33,
+      "chiller_size_design04_pct": 3.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 28.0
+     },
+     "45": {
+      "free_hours_pct": 99.74,
+      "chiller_hours": 23,
+      "chiller_heat_pct": 0.02,
+      "chiller_size_pct": 16.05,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 0.0
+     }
+    }
+   }
+  },
+  "Muscat": {
+   "station": "Muscat.Intl.AP",
+   "design": {
+    "db_04": 42.5,
+    "mcwb_04": 22.4,
+    "wb_04": 30.9,
+    "mcdb_04": 34.1,
+    "db_n20": 48.5,
+    "wb_n20": 32.7
+   },
+   "tdb_max": 46.0,
+   "twb_max": 35.0,
+   "air_loop_free_pct": 0.9,
+   "air_loop_free_theory_pct": [
+    0.0,
+    0.0
+   ],
+   "tower_sensitivity": {
+    "fixed": {
+     "30": 43.3,
+     "35": 79.49,
+     "40": 99.61,
+     "45": 100.0
+    },
+    "fixed_alt": {
+     "30": 26.44,
+     "35": 64.05,
+     "40": 95.8,
+     "45": 99.99
+    },
+    "theory_low": {
+     "30": 2.85,
+     "35": 58.87,
+     "40": 99.63,
+     "45": 100.0
+    },
+    "theory_high": {
+     "30": 10.96,
+     "35": 64.97,
+     "40": 99.63,
+     "45": 100.0
+    },
+    "approach_at_wb_low": {
+     "15": 10.04,
+     "20": 8.22,
+     "25": 6.61,
+     "30": 5.23
+    },
+    "approach_at_wb_high": {
+     "15": 11.44,
+     "20": 9.11,
+     "25": 7.05,
+     "30": 5.28
+    }
+   },
+   "humid_tail_inconsistent": false,
+   "humid_peak_above_extreme": true,
+   "coincidence_inconsistent": true,
+   "air_economiser_pct": 18.57,
+   "air_economiser_simple_pct": 19.9,
+   "air_economiser_rh50_pct": 7.5,
+   "approach_sensitivity": {
+    "6": {
+     "30": 24.01,
+     "35": 50.57,
+     "40": 86.44,
+     "45": 97.89
+    },
+    "8": {
+     "30": 13.15,
+     "35": 39.76,
+     "40": 72.49,
+     "45": 95.15
+    },
+    "10": {
+     "30": 6.51,
+     "35": 29.67,
+     "40": 57.44,
+     "45": 90.32
+    },
+    "12": {
+     "30": 2.39,
+     "35": 18.33,
+     "40": 44.83,
+     "45": 80.23
+    },
+    "15": {
+     "30": 0.06,
+     "35": 6.51,
+     "40": 29.67,
+     "45": 57.44
+    }
+   },
+   "rounding": {
+    "whole_degree_pct": 67.4,
+    "dry": {
+     "30": {
+      "counted": 6.5,
+      "not_counted": 4.6
+     },
+     "35": {
+      "counted": 29.7,
+      "not_counted": 26.2
+     },
+     "40": {
+      "counted": 57.4,
+      "not_counted": 52.6
+     },
+     "45": {
+      "counted": 90.3,
+      "not_counted": 87.8
+     }
+    }
+   },
+   "coincidence": {
+    "hottest_1pct_db": 42.2,
+    "hottest_1pct_wb": 29.0,
+    "humid_1pct_db": 38.2,
+    "humid_1pct_wb": 31.0,
+    "hours_db40_wb30": 44,
+    "hours_db42_wb27": 44
+   },
+   "quality": {
+    "max_dew_point": 32.8,
+    "pct_hours_above_design_wb": 0.43,
+    "hours_above_design_wb": 38,
+    "wb_p996_minus_design": 0.03,
+    "mcwb_hours": 51,
+    "mcwb_file": 29.07,
+    "mcwb_file_minus_header": 6.67,
+    "wb_max_minus_extreme": 2.28,
+    "hours_above_extreme_wb": 3
+   },
+   "suspect_humidity": false,
+   "threshold": {
+    "dry": {
+     "p995": 52.0,
+     "p100": 56.0
+    },
+    "adiabatic": {
+     "p995": 42.55,
+     "p100": 46.99
+    },
+    "tower": {
+     "p995": 39.83,
+     "p100": 43.98
+    }
+   },
+   "outdoor_p995": {
+    "db": 42.0,
+    "wb": 30.83
+   },
+   "tower_corners_dropped": [],
+   "tech": {
+    "dry": {
+     "30": {
+      "free_hours_pct": 6.51,
+      "chiller_hours": 8190,
+      "chiller_heat_pct": 72.03,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 29.67,
+      "chiller_hours": 6161,
+      "chiller_heat_pct": 42.92,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "40": {
+      "free_hours_pct": 57.44,
+      "chiller_hours": 3728,
+      "chiller_heat_pct": 15.84,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "45": {
+      "free_hours_pct": 90.32,
+      "chiller_hours": 848,
+      "chiller_heat_pct": 2.73,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 70.0,
+      "chiller_size_design04_pct": 75.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     }
+    },
+    "adiabatic": {
+     "30": {
+      "free_hours_pct": 25.45,
+      "chiller_hours": 6531,
+      "chiller_heat_pct": 38.95,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.91,
+      "water_on_off_l_per_kwh": 0.97
+     },
+     "35": {
+      "free_hours_pct": 59.46,
+      "chiller_hours": 3551,
+      "chiller_heat_pct": 10.98,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 77.65,
+      "chiller_size_design04_pct": 65.4,
+      "water_l_per_kwh": 0.68,
+      "water_on_off_l_per_kwh": 0.83
+     },
+     "40": {
+      "free_hours_pct": 95.41,
+      "chiller_hours": 402,
+      "chiller_heat_pct": 0.49,
+      "chiller_size_pct": 69.87,
+      "chiller_size_p996_pct": 27.65,
+      "chiller_size_design04_pct": 15.4,
+      "water_l_per_kwh": 0.31,
+      "water_on_off_l_per_kwh": 0.55
+     },
+     "45": {
+      "free_hours_pct": 99.98,
+      "chiller_hours": 2,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 19.87,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 0.05,
+      "water_on_off_l_per_kwh": 0.17
+     }
+    },
+    "tower": {
+     "30": {
+      "free_hours_pct": 43.3,
+      "chiller_hours": 4967,
+      "chiller_heat_pct": 23.38,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 99.98,
+      "chiller_size_design04_pct": 99.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 79.49,
+      "chiller_hours": 1797,
+      "chiller_heat_pct": 3.79,
+      "chiller_size_pct": 89.84,
+      "chiller_size_p996_pct": 49.98,
+      "chiller_size_design04_pct": 49.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 67.0
+     },
+     "40": {
+      "free_hours_pct": 99.61,
+      "chiller_hours": 34,
+      "chiller_heat_pct": 0.03,
+      "chiller_size_pct": 39.84,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 17.0
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 0.0
+     }
+    }
+   }
+  },
+  "Jeddah": {
+   "station": "Jeddah-Abdulaziz.Intl.AP",
+   "design": {
+    "db_04": 41.1,
+    "mcwb_04": 23.5,
+    "wb_04": 30.0,
+    "mcdb_04": 35.3,
+    "db_n20": 50.3,
+    "wb_n20": 34.6
+   },
+   "tdb_max": 43.0,
+   "twb_max": 31.9,
+   "air_loop_free_pct": 0.7,
+   "air_loop_free_theory_pct": [
+    0.0,
+    0.0
+   ],
+   "tower_sensitivity": {
+    "fixed": {
+     "30": 27.69,
+     "35": 79.47,
+     "40": 99.98,
+     "45": 100.0
+    },
+    "fixed_alt": {
+     "30": 14.97,
+     "35": 55.8,
+     "40": 99.57,
+     "45": 100.0
+    },
+    "theory_low": {
+     "30": 2.55,
+     "35": 53.65,
+     "40": 99.98,
+     "45": 100.0
+    },
+    "theory_high": {
+     "30": 6.99,
+     "35": 61.24,
+     "40": 99.98,
+     "45": 100.0
+    },
+    "approach_at_wb_low": {
+     "15": 9.69,
+     "20": 7.91,
+     "25": 6.34,
+     "30": 5.0
+    },
+    "approach_at_wb_high": {
+     "15": 11.05,
+     "20": 8.75,
+     "25": 6.72,
+     "30": 5.0
+    }
+   },
+   "humid_tail_inconsistent": false,
+   "humid_peak_above_extreme": false,
+   "coincidence_inconsistent": false,
+   "air_economiser_pct": 11.34,
+   "air_economiser_simple_pct": 11.6,
+   "air_economiser_rh50_pct": 5.3,
+   "approach_sensitivity": {
+    "6": {
+     "30": 13.47,
+     "35": 44.39,
+     "40": 83.5,
+     "45": 99.09
+    },
+    "8": {
+     "30": 6.08,
+     "35": 30.15,
+     "40": 70.34,
+     "45": 96.46
+    },
+    "10": {
+     "30": 2.21,
+     "35": 18.26,
+     "40": 53.37,
+     "45": 89.0
+    },
+    "12": {
+     "30": 0.61,
+     "35": 9.27,
+     "40": 36.8,
+     "45": 76.97
+    },
+    "15": {
+     "30": 0.05,
+     "35": 2.21,
+     "40": 18.26,
+     "45": 53.37
+    }
+   },
+   "rounding": {
+    "whole_degree_pct": 68.8,
+    "dry": {
+     "30": {
+      "counted": 2.2,
+      "not_counted": 1.4
+     },
+     "35": {
+      "counted": 18.3,
+      "not_counted": 14.8
+     },
+     "40": {
+      "counted": 53.4,
+      "not_counted": 47.3
+     },
+     "45": {
+      "counted": 89.0,
+      "not_counted": 85.5
+     }
+    }
+   },
+   "coincidence": {
+    "hottest_1pct_db": 40.4,
+    "hottest_1pct_wb": 26.2,
+    "humid_1pct_db": 35.6,
+    "humid_1pct_wb": 29.2,
+    "hours_db40_wb30": 2,
+    "hours_db42_wb27": 6
+   },
+   "quality": {
+    "max_dew_point": 30.9,
+    "pct_hours_above_design_wb": 0.09,
+    "hours_above_design_wb": 8,
+    "wb_p996_minus_design": -0.93,
+    "mcwb_hours": 35,
+    "mcwb_file": 26.39,
+    "mcwb_file_minus_header": 2.89,
+    "wb_max_minus_extreme": -2.69,
+    "hours_above_extreme_wb": 0
+   },
+   "suspect_humidity": false,
+   "threshold": {
+    "dry": {
+     "p995": 50.0,
+     "p100": 53.0
+    },
+    "adiabatic": {
+     "p995": 40.53,
+     "p100": 43.32
+    },
+    "tower": {
+     "p995": 37.92,
+     "p100": 40.91
+    }
+   },
+   "outdoor_p995": {
+    "db": 40.0,
+    "wb": 28.92
+   },
+   "tower_corners_dropped": [],
+   "tech": {
+    "dry": {
+     "30": {
+      "free_hours_pct": 2.21,
+      "chiller_hours": 8566,
+      "chiller_heat_pct": 80.48,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 18.26,
+      "chiller_hours": 7160,
+      "chiller_heat_pct": 48.89,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "40": {
+      "free_hours_pct": 53.37,
+      "chiller_hours": 4085,
+      "chiller_heat_pct": 16.89,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "45": {
+      "free_hours_pct": 89.0,
+      "chiller_hours": 964,
+      "chiller_heat_pct": 2.24,
+      "chiller_size_pct": 80.0,
+      "chiller_size_p996_pct": 56.0,
+      "chiller_size_design04_pct": 61.0,
+      "water_l_per_kwh": 0.0,
+      "chiller_size_extreme_pct": 100.0
+     }
+    },
+    "adiabatic": {
+     "30": {
+      "free_hours_pct": 13.95,
+      "chiller_hours": 7538,
+      "chiller_heat_pct": 45.46,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 100.0,
+      "chiller_size_design04_pct": 100.0,
+      "water_l_per_kwh": 1.01,
+      "water_on_off_l_per_kwh": 1.05
+     },
+     "35": {
+      "free_hours_pct": 51.51,
+      "chiller_hours": 4248,
+      "chiller_heat_pct": 10.75,
+      "chiller_size_pct": 83.23,
+      "chiller_size_p996_pct": 56.38,
+      "chiller_size_design04_pct": 60.6,
+      "water_l_per_kwh": 0.8,
+      "water_on_off_l_per_kwh": 0.94
+     },
+     "40": {
+      "free_hours_pct": 99.01,
+      "chiller_hours": 87,
+      "chiller_heat_pct": 0.07,
+      "chiller_size_pct": 33.23,
+      "chiller_size_p996_pct": 6.38,
+      "chiller_size_design04_pct": 10.6,
+      "water_l_per_kwh": 0.33,
+      "water_on_off_l_per_kwh": 0.61
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 0.04,
+      "water_on_off_l_per_kwh": 0.19
+     }
+    },
+    "tower": {
+     "30": {
+      "free_hours_pct": 27.69,
+      "chiller_hours": 6334,
+      "chiller_heat_pct": 26.36,
+      "chiller_size_pct": 100.0,
+      "chiller_size_p996_pct": 80.69,
+      "chiller_size_design04_pct": 90.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 100.0
+     },
+     "35": {
+      "free_hours_pct": 79.47,
+      "chiller_hours": 1798,
+      "chiller_heat_pct": 2.1,
+      "chiller_size_pct": 59.13,
+      "chiller_size_p996_pct": 30.69,
+      "chiller_size_design04_pct": 40.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 86.0
+     },
+     "40": {
+      "free_hours_pct": 99.98,
+      "chiller_hours": 2,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 9.13,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 36.0
+     },
+     "45": {
+      "free_hours_pct": 100.0,
+      "chiller_hours": 0,
+      "chiller_heat_pct": 0.0,
+      "chiller_size_pct": 0.0,
+      "chiller_size_p996_pct": 0.0,
+      "chiller_size_design04_pct": 0.0,
+      "water_l_per_kwh": 1.98,
+      "chiller_size_extreme_pct": 0.0
+     }
+    }
+   }
+  }
+ }
+}

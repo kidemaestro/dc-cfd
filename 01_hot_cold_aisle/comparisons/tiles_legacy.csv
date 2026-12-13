@@ -1,0 +1,5 @@
+run,x,hottest_inlet_c,mean_inlet_c,racks_above_recommended,racks_above_allowable,rci_hi_A1,rci_hi_H1,shi,rti,return_temp_c,bypass_fraction,heat_out_kw,heat_in_kw,heat_expected_at_return_kw
+leg25,25,25.92,22.95,0,0,100.0,68.4,0.074,85.857,32.13,0.204,79.36,80.00,79.37
+legacy,40,24.64,22.61,0,0,100.0,79.6,0.049,86.238,32.22,0.183,80.06,80.00,79.65
+leg56,56,24.04,22.45,0,0,100.0,85.1,0.036,86.120,32.24,0.172,80.18,80.00,79.73
+leg100,100,23.35,22.26,0,0,100.0,91.5,0.021,85.650,32.22,0.164,80.08,80.00,79.77

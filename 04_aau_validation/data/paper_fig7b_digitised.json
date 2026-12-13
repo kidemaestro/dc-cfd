@@ -1,0 +1,5 @@
+{
+ "source": "Sarikaya et al., Scientific Reports 15:24952 (2025), doi 10.1038/s41598-025-11048-0, Fig. 7b (AAU mean inlet temperature per rack). Values read from the figure pixels (about +/-0.02 K); the paper gives only the average absolute difference, 1.6 C.",
+ "measured_C": {"R2": 23.38, "R3": 23.32, "R4": 23.34, "R5": 24.18, "R6": 23.25},
+ "cfd_C": {"R2": 21.69, "R3": 22.08, "R4": 21.84, "R5": 21.90, "R6": 21.89}
+}

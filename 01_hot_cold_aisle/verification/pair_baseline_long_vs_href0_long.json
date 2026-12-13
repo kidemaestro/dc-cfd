@@ -1,0 +1,139 @@
+{
+ "inlet_hot": {
+  "rms": 1.822789327448314,
+  "expected_rms": 0.565647990812563,
+  "max": 4.450016393442628,
+  "max_rack": "B8",
+  "max_se": 1.3540274913315682,
+  "max_half_width_95": 5.715236483778443,
+  "max_first_half": 6.336966666666665,
+  "max_second_half": 2.6239354838709765,
+  "rms_first_half": 2.299274734487547,
+  "rms_second_half": 1.5599131735872724,
+  "batches": [
+   15,
+   3
+  ],
+  "memory_iterations": [
+   162,
+   775
+  ],
+  "degrees_of_freedom": [
+   2.0,
+   3.5
+  ],
+  "outside_95": 5,
+  "outside_95_racks": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "never_overlap": 5,
+  "never_overlap_racks": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "never_overlap_min": 0.629311475409839,
+  "never_overlap_max": 3.206852459016396,
+  "never_overlap_gap_min": 0.02400000000000091,
+  "never_overlap_gap_max": 0.8560000000000016,
+  "steady_thirds": 5,
+  "steady_thirds_racks": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "steady_and_apart_racks": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "max_thirds": [
+   6.535809523809526,
+   4.785450000000008,
+   1.9245000000000019
+  ],
+  "direction": "href0_long minus baseline_long",
+  "interval": "Student-t on batch means; rough with so few batches, real coverage below 95 %",
+  "mean_shift": 0.4474825819672139,
+  "racks": 16
+ },
+ "inlet_mean": {
+  "rms": 0.7279152523494249,
+  "expected_rms": 0.15700718186384674,
+  "max": 2.0501803278688513,
+  "max_rack": "B8",
+  "max_se": 0.5030450020095965,
+  "max_half_width_95": 1.5876808937817999,
+  "max_first_half": 2.9072666666666684,
+  "max_second_half": 1.2207419354838684,
+  "rms_first_half": 0.9264233701520547,
+  "rms_second_half": 0.5797787965367763,
+  "batches": [
+   15,
+   4
+  ],
+  "memory_iterations": [
+   153,
+   687
+  ],
+  "degrees_of_freedom": [
+   3.0,
+   5.9
+  ],
+  "outside_95": 8,
+  "outside_95_racks": [
+   "A1",
+   "A2",
+   "A3",
+   "A8",
+   "B1",
+   "B2",
+   "B3",
+   "B8"
+  ],
+  "never_overlap": 4,
+  "never_overlap_racks": [
+   "A2",
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "never_overlap_min": 0.16852459016392274,
+  "never_overlap_max": 1.4745245901639343,
+  "never_overlap_gap_min": 0.05699999999999861,
+  "never_overlap_gap_max": 0.42900000000000205,
+  "steady_thirds": 5,
+  "steady_thirds_racks": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "steady_and_apart_racks": [
+   "A2",
+   "B1",
+   "B2",
+   "B3"
+  ],
+  "max_thirds": [
+   2.9874761904761904,
+   2.227999999999998,
+   0.8882000000000012
+  ],
+  "direction": "href0_long minus baseline_long",
+  "interval": "Student-t on batch means; rough with so few batches, real coverage below 95 %",
+  "mean_shift": 0.18719364754098544,
+  "racks": 16
+ }
+}

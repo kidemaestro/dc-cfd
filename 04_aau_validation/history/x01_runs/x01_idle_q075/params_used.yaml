@@ -1,0 +1,237 @@
+name: x01_idle_q075
+period: idle
+geometry:
+  fluid:
+  - - 0.1
+    - 0.875
+    - 0.1
+    - 4.3
+    - 5.825
+    - 2.9
+  - - 1.925
+    - 0.1
+    - 0.1
+    - 4.3
+    - 0.875
+    - 2.9
+  - - 1.125
+    - 5.825
+    - 0.575
+    - 3.05
+    - 6.05
+    - 2.9
+  solids:
+    lockers:
+    - 3.575
+    - 1.45
+    - 0.1
+    - 4.3
+    - 5.525
+    - 2.025
+    low_box:
+    - 0.1
+    - 5.525
+    - 0.175
+    - 4.3
+    - 5.725
+    - 0.575
+cabinets:
+  R1:
+  - 0.875
+  - 0.95
+  - 0.1
+  - 1.925
+  - 1.55
+  - 2.15
+  R2:
+  - 1.125
+  - 1.55
+  - 0.1
+  - 1.925
+  - 2.15
+  - 2.1
+  R3:
+  - 1.125
+  - 2.15
+  - 0.1
+  - 1.925
+  - 2.75
+  - 2.1
+  R4:
+  - 1.125
+  - 2.75
+  - 0.1
+  - 1.925
+  - 3.35
+  - 2.1
+  R5:
+  - 1.125
+  - 3.35
+  - 0.1
+  - 1.925
+  - 3.95
+  - 2.1
+  R6:
+  - 1.125
+  - 3.95
+  - 0.1
+  - 1.925
+  - 4.55
+  - 2.1
+servers:
+  depth: 0.5
+  slots_z:
+    1:
+    - 0.175
+    - 0.575
+    10:
+    - 0.575
+    - 0.975
+    19:
+    - 0.975
+    - 1.375
+    28:
+    - 1.375
+    - 1.775
+    37:
+    - 1.775
+    - 1.95
+  power_per: entry
+  pressure_drop_pa: 300
+  intake_temp_for_sizing_c: 23.0
+  list:
+  - cabinet: R2
+    slot: 1
+    towers: 2
+    flow_m3s: 0.075
+  - cabinet: R2
+    slot: 10
+    towers: 2
+    flow_m3s: 0.075
+  - cabinet: R2
+    slot: 19
+    towers: 2
+    flow_m3s: 0.075
+  - cabinet: R2
+    slot: 28
+    towers: 2
+    flow_m3s: 0.075
+  - cabinet: R3
+    slot: 1
+    towers: 2
+    flow_m3s: 0.01275
+  - cabinet: R3
+    slot: 10
+    towers: 2
+    flow_m3s: 0.01275
+  - cabinet: R3
+    slot: 19
+    towers: 2
+    flow_m3s: 0.01275
+  - cabinet: R3
+    slot: 28
+    towers: 2
+    flow_m3s: 0.01275
+  - cabinet: R4
+    slot: 1
+    towers: 2
+    flow_m3s: 0.01425
+  - cabinet: R4
+    slot: 10
+    towers: 2
+    flow_m3s: 0.01425
+  - cabinet: R4
+    slot: 19
+    towers: 2
+    flow_m3s: 0.01425
+  - cabinet: R4
+    slot: 28
+    towers: 2
+    flow_m3s: 0.01425
+  - cabinet: R4
+    slot: 37
+    towers: 1
+    flow_m3s: 0.01425
+  - cabinet: R5
+    slot: 1
+    towers: 2
+    flow_m3s: 0.0165
+  - cabinet: R5
+    slot: 10
+    towers: 2
+    flow_m3s: 0.0165
+  - cabinet: R5
+    slot: 19
+    towers: 2
+    flow_m3s: 0.0165
+  - cabinet: R5
+    slot: 28
+    towers: 2
+    flow_m3s: 0.0165
+  - cabinet: R5
+    slot: 37
+    towers: 1
+    flow_m3s: 0.0165
+  - cabinet: R6
+    slot: 19
+    towers: 2
+    flow_m3s: 0.01125
+  - cabinet: R6
+    slot: 28
+    towers: 2
+    flow_m3s: 0.01125
+  - cabinet: R6
+    slot: 37
+    towers: 1
+    flow_m3s: 0.01125
+power_split:
+  '1':
+    R2: 1000
+    R3: 292
+  '2':
+    R4: 365
+    R6: 219
+  '3':
+    R5: 1
+fan_coils:
+  units:
+    wall:
+      box:
+      - 0.55
+      - 1.125
+      - 2.625
+      - 1.175
+      - 2.95
+      - 2.9
+    window:
+      box:
+      - 0.55
+      - 3.75
+      - 2.625
+      - 1.175
+      - 5.575
+      - 2.9
+  airflow: speed_weighted
+  airflow_scale: 0.75
+  supply_temperature: speed_weighted
+  jet_momentum: true
+  jet_layer: 0.05
+  turbulence_intensity: 0.1
+opening:
+  box:
+  - 3.05
+  - 0.1
+  - 0.1
+  - 3.575
+  - 0.1
+  - 0.175
+  temp_c: 22.0
+mesh:
+  cell_size: 0.1
+solver:
+  iterations: 8000
+  snapshot_every: 100
+  snapshots: 40
+  cores: 4
+  turbulence_model: kEpsilon
+  turbulent_prandtl: 0.85

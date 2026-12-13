@@ -1,0 +1,49 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      epsilon;
+}
+
+dimensions      [0 2 -3 0 0 0 0];
+
+internalField   uniform 0.0001;
+
+boundaryField
+{
+    wall_supply
+    {
+        type            fixedValue;
+        value           uniform 0.130148;
+    }
+    wall_return
+    {
+        type            inletOutlet;
+        inletValue      uniform 0.130148;
+        value           uniform 0.130148;
+    }
+    window_supply
+    {
+        type            fixedValue;
+        value           uniform 0.0272897;
+    }
+    window_return
+    {
+        type            inletOutlet;
+        inletValue      uniform 0.0272897;
+        value           uniform 0.0272897;
+    }
+    opening
+    {
+        type            inletOutlet;
+        inletValue      uniform 0.0001;
+        value           uniform 0.0001;
+    }
+    "(walls|baffles_.*)"
+    {
+        type            epsilonWallFunction;
+        value           uniform 0.0001;
+    }
+}

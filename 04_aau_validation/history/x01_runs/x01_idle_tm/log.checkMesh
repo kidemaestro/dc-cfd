@@ -1,0 +1,130 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:                                        |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : OPENFOAM=1912 patch=200626
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh
+Date   : Dec 12 2026
+Time   : 20:27:50
+Host   : vm
+PID    : 3123
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+I/O    : uncollated
+--> FOAM Warning : 
+    From function Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 494
+    PWD is not the cwd() - reverting to physical description
+Case   : /home/user/dc-cfd/04_aau_validation/runs/x01_idle_tm
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From function static Foam::instantList Foam::timeSelector::select0(Foam::Time&, const Foam::argList&)
+    in file db/Time/timeSelector.C at line 258
+    No time specified or available, selecting 'constant'
+Create mesh for time = constant
+
+Time = constant
+
+Mesh stats
+    points:           79808
+    faces:            227731
+    internal faces:   210863
+    cells:            73099
+    faces per cell:   6
+    boundary patches: 8
+    point zones:      0
+    face zones:       2
+    cell zones:       23
+
+Overall number of cells of each type:
+    hexahedra:     73099
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points   Surface topology                  
+    wall_supply         57       80       ok (non-closed singly connected)  
+    wall_return         57       80       ok (non-closed singly connected)  
+    window_supply       57       80       ok (non-closed singly connected)  
+    window_return       57       80       ok (non-closed singly connected)  
+    opening             6        14       ok (non-closed singly connected)  
+    walls               12980    13070    ok (non-closed singly connected)  
+    baffles_master      1827     2026     multiply connected (shared edge)  
+    baffles_slave       1827     2026     multiply connected (shared edge)  
+
+Checking faceZone topology for multiply connected surfaces...
+    FaceZone            Faces    Points   Surface topology                  
+    baffleZone          0        0        ok (empty)                        
+    baffles             3654     2026     multiply connected (shared edge)  
+  <<Writing 2012 conflicting points to set nonManifoldPoints
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    R2_u01              120          210          0.12         (1.425 1.55 0.175) (1.925 2.15 0.575)
+    R3_u01              120          210          0.12         (1.425 2.15 0.175) (1.925 2.75 0.575)
+    R4_u01              120          210          0.12         (1.425 2.75 0.175) (1.925 3.35 0.575)
+    R5_u01              120          210          0.12         (1.425 3.35 0.175) (1.925 3.95 0.575)
+    R2_u10              120          210          0.12         (1.425 1.55 0.575) (1.925 2.15 0.975)
+    R3_u10              120          210          0.12         (1.425 2.15 0.575) (1.925 2.75 0.975)
+    R4_u10              120          210          0.12         (1.425 2.75 0.575) (1.925 3.35 0.975)
+    R5_u10              120          210          0.12         (1.425 3.35 0.575) (1.925 3.95 0.975)
+    R2_u19              120          210          0.12         (1.425 1.55 0.975) (1.925 2.15 1.375)
+    R3_u19              120          210          0.12         (1.425 2.15 0.975) (1.925 2.75 1.375)
+    R4_u19              120          210          0.12         (1.425 2.75 0.975) (1.925 3.35 1.375)
+    R5_u19              120          210          0.12         (1.425 3.35 0.975) (1.925 3.95 1.375)
+    R6_u19              120          210          0.12         (1.425 3.95 0.975) (1.925 4.55 1.375)
+    R2_u28              120          210          0.12         (1.425 1.55 1.375) (1.925 2.15 1.775)
+    R3_u28              120          210          0.12         (1.425 2.15 1.375) (1.925 2.75 1.775)
+    R4_u28              120          210          0.12         (1.425 2.75 1.375) (1.925 3.35 1.775)
+    R5_u28              120          210          0.12         (1.425 3.35 1.375) (1.925 3.95 1.775)
+    R6_u28              120          210          0.12         (1.425 3.95 1.375) (1.925 4.55 1.775)
+    R4_u37              60           126          0.0525       (1.425 2.75 1.775) (1.925 3.35 1.95)
+    R5_u37              60           126          0.0525       (1.425 3.35 1.775) (1.925 3.95 1.95)
+    R6_u37              60           126          0.0525       (1.425 3.95 1.775) (1.925 4.55 1.95)
+    jet_wall            57           160          0.02509375   (1.175 1.125 2.625) (1.225 2.95 2.9)
+    jet_window          57           160          0.02509375   (1.175 3.75 2.625) (1.225 5.575 2.9)
+
+Checking geometry...
+    Overall domain bounding box (0.1 0.1 0.1) (4.3 6.05 2.9)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-5.596273e-18 -7.608993e-16 1.86861e-15) OK.
+    Max cell openness = 1.927471e-16 OK.
+    Max aspect ratio = 2 OK.
+    Minimum face area = 0.0025. Maximum face area = 0.01.  Face area magnitudes OK.
+    Min volume = 0.000125. Max volume = 0.001.  Total volume = 57.72225.  Cell volumes OK.
+    Mesh non-orthogonality Max: 0 average: 0
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 9.999589e-14 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+End
+

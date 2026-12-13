@@ -1,0 +1,13 @@
+Run 'smoke' (period idle)  ->  /home/user/dc-cfd/04_aau_validation/runs/smoke
+  mesh: 73,099 cells in 1618 blocks; IT load 2300 W; server airflow 0.538 m3/s; fan coils 0.463 m3/s
+  fan coil wall: 0.273 m3/s at 19.59 C, jet 2.43 m/s
+  fan coil window: 0.190 m3/s at 20.78 C, jet 1.45 m/s
+  solving on 4 cores (1500 iterations) ...
+  solver finished in 96 s
+  rack inlet means (racks 2-6): MAE 0.74 K, bias -0.70 K
+  all validation PT100 (42): MAE 1.90 K, bias -1.90 K; anemometers (14): MAE 0.78 m/s, bias -0.78 m/s
+  heat out through the fan coils 2221 W vs IT 2300 W; settled: False; half-window change 0.57 K
+
+real	1m39.411s
+user	5m50.233s
+sys	0m14.308s

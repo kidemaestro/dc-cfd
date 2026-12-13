@@ -1,0 +1,5 @@
+run,x,hottest_inlet_c,mean_inlet_c,racks_above_recommended,racks_above_allowable,rci_hi_A1,rci_hi_H1,shi,rti,return_temp_c,bypass_fraction,heat_out_kw,heat_in_kw,heat_expected_at_return_kw
+leg25,"Reference (0.15 m layer, factor 1.0)",25.92,22.95,0,0,100.0,68.4,0.074,85.857,32.13,0.204,79.36,80.00,79.37
+leg25_h10,Thinner layer (0.10 m),25.00,22.79,0,0,100.0,73.6,0.063,86.072,32.14,0.194,79.44,80.00,79.35
+leg25_h30,Thicker layer (0.30 m),31.77,24.04,4,0,87.4,32.0,0.146,85.899,32.14,0.274,79.41,80.00,79.41
+leg25_c16,Momentum factor 1.6,29.33,23.60,4,0,94.7,46.6,0.119,85.708,32.11,0.248,79.17,80.00,79.16

@@ -1,0 +1,35 @@
+# The exact package versions the published results were made with (Python 3.13.18, Linux).
+# requirements.txt is the short list to install; use this file to reproduce the same environment.
+attrs==26.1.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+contourpy==1.4.0
+cycler==0.12.1
+cyclopts==5.7.3
+docstring_parser==0.18.0
+fonttools==4.69.1
+idna==3.21
+kiwisolver==1.5.1
+markdown-it-py==4.3.0
+matplotlib==3.11.2
+mdurl==0.1.2
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+platformdirs==4.14.10
+pooch==1.9.0
+Pygments==2.21.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+pyvista==0.49.3
+pyvista-validation==0.2.2
+PyYAML==6.0.4
+requests==2.34.2
+rich==15.0.0
+rich-rst==2.2.0
+scipy==1.18.1
+scooby==0.12.1
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+vtk==9.7.2

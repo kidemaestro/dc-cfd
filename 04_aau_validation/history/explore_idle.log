@@ -1,0 +1,51 @@
+=== x01_idle 20:18:58
+Run 'x01_idle' (period idle)  ->  /home/user/dc-cfd/04_aau_validation/runs/x01_idle
+  mesh: 73,099 cells in 1618 blocks; IT load 2300 W; server airflow 0.538 m3/s; fan coils 0.460 m3/s
+  fan coil wall: 0.271 m3/s at 19.59 C, jet 2.43 m/s
+  fan coil window: 0.189 m3/s at 20.78 C, jet 1.45 m/s
+  solving on 4 cores (8000 iterations) ...
+  solver finished in 524 s
+  rack inlet means (racks 2-6): MAE 0.86 K, bias -0.86 K
+  all validation PT100 (42): MAE 2.11 K, bias -2.11 K; anemometers (14): MAE 0.79 m/s, bias -0.79 m/s
+  heat out through the fan coils 2198 W vs IT 2300 W; settled: True; half-window change 0.00 K
+=== x01_idle_tm 20:27:49
+Run 'x01_idle_tm' (period idle)  ->  /home/user/dc-cfd/04_aau_validation/runs/x01_idle_tm
+  mesh: 73,099 cells in 1618 blocks; IT load 2300 W; server airflow 0.538 m3/s; fan coils 0.582 m3/s
+  fan coil wall: 0.343 m3/s at 20.90 C, jet 2.43 m/s
+  fan coil window: 0.239 m3/s at 21.36 C, jet 1.45 m/s
+  solving on 4 cores (8000 iterations) ...
+  solver finished in 520 s
+  rack inlet means (racks 2-6): MAE 0.51 K, bias -0.34 K
+  all validation PT100 (42): MAE 1.46 K, bias -1.42 K; anemometers (14): MAE 0.75 m/s, bias -0.75 m/s
+  heat out through the fan coils 2223 W vs IT 2300 W; settled: True; half-window change 0.01 K
+=== x01_idle_q125 20:36:35
+Run 'x01_idle_q125' (period idle)  ->  /home/user/dc-cfd/04_aau_validation/runs/x01_idle_q125
+  mesh: 73,099 cells in 1618 blocks; IT load 2300 W; server airflow 0.538 m3/s; fan coils 0.575 m3/s
+  fan coil wall: 0.339 m3/s at 19.59 C, jet 2.43 m/s
+  fan coil window: 0.236 m3/s at 20.78 C, jet 1.45 m/s
+  solving on 4 cores (8000 iterations) ...
+  solver finished in 517 s
+  rack inlet means (racks 2-6): MAE 1.38 K, bias -1.38 K
+  all validation PT100 (42): MAE 2.38 K, bias -2.38 K; anemometers (14): MAE 0.78 m/s, bias -0.78 m/s
+  heat out through the fan coils 2224 W vs IT 2300 W; settled: True; half-window change 0.01 K
+=== x01_idle_q075 20:45:18
+Run 'x01_idle_q075' (period idle)  ->  /home/user/dc-cfd/04_aau_validation/runs/x01_idle_q075
+  mesh: 73,099 cells in 1618 blocks; IT load 2300 W; server airflow 0.538 m3/s; fan coils 0.345 m3/s
+  fan coil wall: 0.203 m3/s at 19.59 C, jet 2.43 m/s
+  fan coil window: 0.142 m3/s at 20.78 C, jet 1.45 m/s
+  solving on 4 cores (8000 iterations) ...
+  solver finished in 565 s
+  rack inlet means (racks 2-6): MAE 0.51 K, bias +0.28 K
+  all validation PT100 (42): MAE 1.23 K, bias -1.01 K; anemometers (14): MAE 0.76 m/s, bias -0.76 m/s
+  heat out through the fan coils 2150 W vs IT 2300 W; settled: True; half-window change 0.09 K
+=== x01_idle_ff 20:54:49
+Run 'x01_idle_ff' (period idle)  ->  /home/user/dc-cfd/04_aau_validation/runs/x01_idle_ff
+  mesh: 73,099 cells in 1618 blocks; IT load 2300 W; server airflow 0.538 m3/s; fan coils 1.589 m3/s
+  fan coil wall: 0.937 m3/s at 19.59 C, jet 2.43 m/s
+  fan coil window: 0.652 m3/s at 20.78 C, jet 1.45 m/s
+  solving on 4 cores (8000 iterations) ...
+  solver finished in 512 s
+  rack inlet means (racks 2-6): MAE 2.69 K, bias -2.69 K
+  all validation PT100 (42): MAE 3.23 K, bias -3.23 K; anemometers (14): MAE 0.49 m/s, bias -0.49 m/s
+  heat out through the fan coils 2254 W vs IT 2300 W; settled: True; half-window change 0.02 K
+=== done 21:03:27

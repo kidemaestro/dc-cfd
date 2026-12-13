@@ -1,0 +1,23 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      createBafflesDict;
+}
+
+internalFacesOnly true;
+
+baffles
+{
+    baffles
+    {
+        type        faceZone;
+        zoneName    baffleZone;
+        patchPairs
+        {
+            type    wall;
+        }
+    }
+}

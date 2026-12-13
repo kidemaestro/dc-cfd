@@ -1,0 +1,57 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    wall_supply
+    {
+        type            flowRateInletVelocity;
+        massFlowRate    constant 0.40668;
+        rho             rho;
+        rhoInlet        1.18494;
+        value           uniform (0 0 0);
+    }
+    wall_return
+    {
+        type            flowRateOutletVelocity;
+        massFlowRate    constant 0.40668;
+        rho             rho;
+        rhoOutlet       1.17061;
+        value           uniform (0 0 0);
+    }
+    window_supply
+    {
+        type            flowRateInletVelocity;
+        massFlowRate    constant 0.2827;
+        rho             rho;
+        rhoInlet        1.18309;
+        value           uniform (0 0 0);
+    }
+    window_return
+    {
+        type            flowRateOutletVelocity;
+        massFlowRate    constant 0.2827;
+        rho             rho;
+        rhoOutlet       1.17148;
+        value           uniform (0 0 0);
+    }
+    opening
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+    "(walls|baffles_.*)"
+    {
+        type            noSlip;
+    }
+}

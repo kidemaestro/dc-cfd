@@ -1,0 +1,982 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      fvOptions;
+}
+
+
+R2_u01_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u01;
+        type            DarcyForchheimer;
+        d               (1.06176e+08 1.06176e+08 1.06176e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R2_u01_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u01;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R2_u01_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u01;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (242.878 0); }
+    }
+}
+
+R2_u10_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u10;
+        type            DarcyForchheimer;
+        d               (1.06176e+08 1.06176e+08 1.06176e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R2_u10_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u10;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R2_u10_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u10;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (242.878 0); }
+    }
+}
+
+R2_u19_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u19;
+        type            DarcyForchheimer;
+        d               (1.06176e+08 1.06176e+08 1.06176e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R2_u19_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u19;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R2_u19_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u19;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (242.878 0); }
+    }
+}
+
+R2_u28_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u28;
+        type            DarcyForchheimer;
+        d               (1.06176e+08 1.06176e+08 1.06176e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R2_u28_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u28;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R2_u28_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R2_u28;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (242.878 0); }
+    }
+}
+
+R3_u01_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u01;
+        type            DarcyForchheimer;
+        d               (6.22507e+08 6.22507e+08 6.22507e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R3_u01_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u01;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R3_u01_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u01;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (70.9204 0); }
+    }
+}
+
+R3_u10_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u10;
+        type            DarcyForchheimer;
+        d               (6.22507e+08 6.22507e+08 6.22507e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R3_u10_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u10;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R3_u10_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u10;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (70.9204 0); }
+    }
+}
+
+R3_u19_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u19;
+        type            DarcyForchheimer;
+        d               (6.22507e+08 6.22507e+08 6.22507e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R3_u19_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u19;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R3_u19_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u19;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (70.9204 0); }
+    }
+}
+
+R3_u28_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u28;
+        type            DarcyForchheimer;
+        d               (6.22507e+08 6.22507e+08 6.22507e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R3_u28_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u28;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R3_u28_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R3_u28;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (70.9204 0); }
+    }
+}
+
+R4_u01_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u01;
+        type            DarcyForchheimer;
+        d               (5.5689e+08 5.5689e+08 5.5689e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R4_u01_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u01;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R4_u01_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u01;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (80.8812 0); }
+    }
+}
+
+R4_u10_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u10;
+        type            DarcyForchheimer;
+        d               (5.5689e+08 5.5689e+08 5.5689e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R4_u10_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u10;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R4_u10_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u10;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (80.8812 0); }
+    }
+}
+
+R4_u19_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u19;
+        type            DarcyForchheimer;
+        d               (5.5689e+08 5.5689e+08 5.5689e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R4_u19_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u19;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R4_u19_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u19;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (80.8812 0); }
+    }
+}
+
+R4_u28_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u28;
+        type            DarcyForchheimer;
+        d               (5.5689e+08 5.5689e+08 5.5689e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R4_u28_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u28;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R4_u28_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u28;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (80.8812 0); }
+    }
+}
+
+R4_u37_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u37;
+        type            DarcyForchheimer;
+        d               (2.43639e+08 2.43639e+08 2.43639e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R4_u37_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u37;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R4_u37_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R4_u37;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (80.8812 0); }
+    }
+}
+
+R5_u01_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u01;
+        type            DarcyForchheimer;
+        d               (4.8153e+08 4.8153e+08 4.8153e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R5_u01_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u01;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R5_u01_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u01;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (79.6323 0); }
+    }
+}
+
+R5_u10_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u10;
+        type            DarcyForchheimer;
+        d               (4.8153e+08 4.8153e+08 4.8153e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R5_u10_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u10;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R5_u10_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u10;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (79.6323 0); }
+    }
+}
+
+R5_u19_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u19;
+        type            DarcyForchheimer;
+        d               (4.8153e+08 4.8153e+08 4.8153e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R5_u19_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u19;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R5_u19_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u19;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (79.6323 0); }
+    }
+}
+
+R5_u28_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u28;
+        type            DarcyForchheimer;
+        d               (4.8153e+08 4.8153e+08 4.8153e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R5_u28_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u28;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R5_u28_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u28;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (79.6323 0); }
+    }
+}
+
+R5_u37_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u37;
+        type            DarcyForchheimer;
+        d               (2.10669e+08 2.10669e+08 2.10669e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R5_u37_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u37;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R5_u37_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R5_u37;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (79.6323 0); }
+    }
+}
+
+R6_u19_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R6_u19;
+        type            DarcyForchheimer;
+        d               (7.03885e+08 7.03885e+08 7.03885e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R6_u19_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R6_u19;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R6_u19_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R6_u19;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (80.8812 0); }
+    }
+}
+
+R6_u28_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R6_u28;
+        type            DarcyForchheimer;
+        d               (7.03885e+08 7.03885e+08 7.03885e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R6_u28_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R6_u28;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R6_u28_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R6_u28;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (80.8812 0); }
+    }
+}
+
+R6_u37_impedance
+{
+    type            explicitPorositySource;
+    active          true;
+    explicitPorositySourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R6_u37;
+        type            DarcyForchheimer;
+        d               (3.0795e+08 3.0795e+08 3.0795e+08);
+        f               (0 0 0);
+        coordinateSystem
+        {
+            origin      (0 0 0);
+            rotation    { type axesRotation; e1 (1 0 0); e2 (0 1 0); }
+        }
+    }
+}
+
+R6_u37_fans
+{
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R6_u37;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((-600 0 0) 0); }
+    }
+}
+
+R6_u37_heat
+{
+    type            scalarSemiImplicitSource;
+    active          true;
+    scalarSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        R6_u37;
+        volumeMode      absolute;      // W for the whole server block
+        injectionRateSuSp { h (80.8812 0); }
+    }
+}
+
+jet_wall
+{
+    // momentum of the discharge jet at the measured speed (2.43 m/s; mean face speed 0.41 m/s)
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        jet_wall;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((19.5643 0 0) 0); }
+    }
+}
+
+jet_window
+{
+    // momentum of the discharge jet at the measured speed (1.45 m/s; mean face speed 0.28 m/s)
+    type            vectorSemiImplicitSource;
+    active          true;
+    vectorSemiImplicitSourceCoeffs
+    {
+        selectionMode   cellZone;
+        cellZone        jet_window;
+        volumeMode      specific;      // N/m3
+        injectionRateSuSp { U ((7.79767 0 0) 0); }
+    }
+}

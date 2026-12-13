@@ -1,0 +1,110 @@
+# ---------------------------------------------------------------------------
+# Aalborg University (AAU) server room: validation case.
+#     python3 run_aau.py                    (idle period, these settings: the pre-registered primary case)
+#     python3 run_aau.py --name aau_p100 --set period=p100
+# Coordinates are metres in the frame of the dataset's drawing files (floor at z = 0.10). Every edge is
+# moved to a 0.025 m grid so that no two edges are closer than 0.025 m; the shifts are listed in README.md.
+# Geometry, sensors and measurements: Zenodo doi 10.5281/zenodo.21262042 (v5, CC BY 4.0).
+# Server positions, airflows and the rack power split: Table 1 of Sarikaya et al., Sci. Rep. 15:24952 (2025).
+# ---------------------------------------------------------------------------
+name: aau_idle
+period: idle                 # idle | p25 | p50 | p75 | p100  (data/measured_<period>.json)
+
+geometry:
+  grid: 0.025                # every edge lies on this grid
+  fluid:                     # the room: union of these boxes [x0, y0, z0, x1, y1, z1]
+    - [0.10, 0.875, 0.10, 4.30, 5.825, 2.90]     # main volume        (drawing y 0.88, 5.82)
+    - [1.925, 0.10, 0.10, 4.30, 0.875, 2.90]     # south-east part    (drawing x 1.935)
+    - [1.125, 5.825, 0.575, 3.05, 6.05, 2.90]    # window recess      (drawing x 1.11-3.06, z from 0.56)
+  solids:
+    lockers: [3.575, 1.45, 0.10, 4.30, 5.525, 2.025]    # drawing x 3.57, y 5.53, z 2.03
+    low_box: [0.10, 5.525, 0.175, 4.30, 5.725, 0.575]   # "cabletray" / "radiator inclosure": drawing y 5.53-5.72, z 0.20-0.56; no heat
+
+cabinets:                    # closed sides and top, open front (+x, x = 1.925) and rear; drawing front x 1.935
+  R1: [0.875, 0.95, 0.10, 1.925, 1.55, 2.15]     # 1.05 m deep, no server listed: no heat, no fans
+  R2: [1.125, 1.55, 0.10, 1.925, 2.15, 2.10]     # drawing rear x 1.135
+  R3: [1.125, 2.15, 0.10, 1.925, 2.75, 2.10]
+  R4: [1.125, 2.75, 0.10, 1.925, 3.35, 2.10]
+  R5: [1.125, 3.35, 0.10, 1.925, 3.95, 2.10]
+  R6: [1.125, 3.95, 0.10, 1.925, 4.55, 2.10]
+
+servers:
+  depth: 0.50                # tower depth (Dell Precision 5810/5820 are about 0.52 m), from the cabinet front
+  heated_depth: 0.35         # heat in the rear 0.35 m of each block only; the front 0.15 m is unheated
+  # 42U centred in the 2.0 m cabinet: slot 1 at z = 0.1665 (U = 0.04445 m). 8U blocks at U1, U10, U19, U28 with
+  # the 1U gaps U9, U18, U27, U36 left open (xlsx: emptyOpen); 4U at U37; rack 6 starts at U20 (Table 1).
+  # Snapped to the grid; the largest shift is 0.008 m.
+  slots_z: {1: [0.175, 0.525], 10: [0.575, 0.925], 19: [0.975, 1.325], 20: [1.025, 1.375], 28: [1.375, 1.725],
+            37: [1.775, 1.95]}
+  power_per: entry           # entry: equal power per Table 1 entry in a rack (as the paper); tower: per tower
+  pressure_drop_pa: 300      # stiffness of the fan / impedance pair: the flow stays close to the listed value
+  intake_temp_for_sizing_c: 23.0
+  list:                      # Table 1: towers per position (layout file), measured flow per position (m3/s)
+    - {cabinet: R2, slot: 1,  towers: 2, flow_m3s: 0.075}
+    - {cabinet: R2, slot: 10, towers: 2, flow_m3s: 0.075}
+    - {cabinet: R2, slot: 19, towers: 2, flow_m3s: 0.075}
+    - {cabinet: R2, slot: 28, towers: 2, flow_m3s: 0.075}
+    - {cabinet: R3, slot: 1,  towers: 2, flow_m3s: 0.01275}
+    - {cabinet: R3, slot: 10, towers: 2, flow_m3s: 0.01275}
+    - {cabinet: R3, slot: 19, towers: 2, flow_m3s: 0.01275}
+    - {cabinet: R3, slot: 28, towers: 2, flow_m3s: 0.01275}
+    - {cabinet: R4, slot: 1,  towers: 2, flow_m3s: 0.01425}
+    - {cabinet: R4, slot: 10, towers: 2, flow_m3s: 0.01425}
+    - {cabinet: R4, slot: 19, towers: 2, flow_m3s: 0.01425}
+    - {cabinet: R4, slot: 28, towers: 2, flow_m3s: 0.01425}
+    - {cabinet: R4, slot: 37, towers: 1, flow_m3s: 0.01425}
+    - {cabinet: R5, slot: 1,  towers: 2, flow_m3s: 0.0165}
+    - {cabinet: R5, slot: 10, towers: 2, flow_m3s: 0.0165}
+    - {cabinet: R5, slot: 19, towers: 2, flow_m3s: 0.0165}
+    - {cabinet: R5, slot: 28, towers: 2, flow_m3s: 0.0165}
+    - {cabinet: R5, slot: 37, towers: 1, flow_m3s: 0.0165}
+    - {cabinet: R6, slot: 20, towers: 2, flow_m3s: 0.01125}
+    - {cabinet: R6, slot: 28, towers: 2, flow_m3s: 0.01125}
+    - {cabinet: R6, slot: 37, towers: 1, flow_m3s: 0.01125}
+
+  # cabinet_power_W: {R2: 1000, R3: 292, R4: 365, R5: 365, R6: 219}   # uncomment for Table 1 heat exactly (2,241 W)
+
+blanks:                      # blanking plates on the cabinet fronts (xlsx: emptyBlocked)
+  - {cabinet: R6, z: [0.575, 0.625]}   # U10 (0.567-0.611)
+  - {cabinet: R6, z: [0.975, 1.025]}   # U19 (0.967-1.011)
+blank_empty_fronts: false    # sensitivity S5: true closes every cabinet front without a server behind it
+# Not modelled as geometry (open air; their heat is folded into the Table 1 entries of the same channel):
+# rack 1's devices and screen, the U37 storage units of racks 2 and 3, rack 6's NAS units and PC plate, switches.
+
+power_split:                 # measured channel -> cabinets, in proportion to Table 1 rack totals (W)
+  "1": {R2: 1000, R3: 292}   # channel 1 feeds racks 1-3; rack 1 is taken as zero
+  "2": {R4: 365, R6: 219}
+  "3": {R5: 1}
+
+fan_coils:
+  units:                     # ceiling units; draw in through the west face, blow out of the east face (+x)
+    wall:   {box: [0.55, 1.125, 2.625, 1.175, 2.95, 2.90]}    # drawing x 0.55-1.164, y 1.13-2.95, z 2.637-2.90
+    window: {box: [0.55, 3.75, 2.625, 1.175, 5.575, 2.90]}    # drawing y 3.75-5.57
+  airflow: speed_weighted    # speed_weighted | time_mean: energy-balance closure (data/measured_*.json);
+                             # full_face: whole drawing face at the measured mean jet speed (an upper bound)
+  airflow_scale: 1.0
+  supply_temperature: speed_weighted   # speed_weighted | time_mean | energy_balance (post-hoc diagnostic only)
+  discharge: slot            # slot: area = flow / measured discharge speed | face: the whole east face
+  jet_speed: momentum        # momentum: mean(u^2)/mean(u) of the 10 s jet record | mean: time-mean speed
+  slot_height: 0.075         # m; the length gives the area
+  discharge_instruments_z: [2.72, 2.76]   # m: discharge anemometer and face temperature sensors; the slot is centred on them
+  drawing_face_m2: 0.4787    # 1.82 x 0.263 m, for the full_face airflow
+  turbulence_intensity: 0.1  # of the slot speed
+
+opening:                     # door gap on the south wall: fixes the pressure level; carries no net flow
+  box: [3.05, 0.10, 0.10, 3.575, 0.10, 0.175]
+  temp_c: 22.0               # air entering through the gap (assumed; it exchanges about 1 W at idle)
+
+mesh:
+  cell_size: 0.05            # m (scored runs; 0.1 is for debugging and sensitivities)
+
+solver:
+  iterations: 15000         # the room temperature settles slowly (coarse tests drifted 0.06 K after 4,000)
+  snapshot_every: 100
+  snapshots: 40              # the last 40 saved states (4,000 iterations) are averaged
+  cores: 4
+  turbulence_model: kEpsilon
+  turbulent_prandtl: 0.85
+
+post:
+  nudge: 0.01                # m: a sensor on a face is read this far outside it (in the first cell)

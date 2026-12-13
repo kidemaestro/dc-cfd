@@ -1,0 +1,6 @@
+run,x,hottest_inlet_c,mean_inlet_c,racks_above_recommended,racks_above_allowable,rci_hi_A1,rci_hi_H1,shi,rti,return_temp_c,bypass_fraction,heat_out_kw,heat_in_kw,heat_expected_at_return_kw
+baseline,Do nothing,33.97,24.14,8,1,92.3,28.6,0.153,113.620,37.01,0.052,117.59,118.00,117.58
+air8p5,More air (8.5 m3/s),31.96,23.55,4,0,95.0,48.2,0.089,88.740,33.64,0.197,117.47,118.00,117.46
+cac,Cold-aisle containment,22.35,22.15,0,0,100.0,95.0,0.009,100.767,37.05,0.000,117.87,118.00,117.77
+hac,Hot-aisle containment,22.41,22.19,0,0,100.0,93.8,0.011,100.888,37.04,0.000,117.79,118.00,117.77
+rdhx,Rear-door cooler,30.55,23.56,5,0,96.5,48.1,0.130,114.784,32.63,0.069,83.28,83.60,83.28

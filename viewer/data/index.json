@@ -1,0 +1,62 @@
+[
+ {
+  "name": "baseline",
+  "title": "AI rack in a legacy row (baseline)",
+  "blurb": "Rack A4 holds three air-cooled 8-GPU servers, 43 kW in total. The other 15 racks stay at 5 kW and the room still gets the airflow it was sized for."
+ },
+ {
+  "name": "legacy",
+  "title": "Legacy room, 16 racks of 5 kW",
+  "blurb": "The room before the AI rack arrives. Supply air exceeds what the racks draw by 17 %."
+ },
+ {
+  "name": "hac",
+  "title": "Baseline with hot-aisle containment",
+  "blurb": "The hot aisles are boxed in up to the ceiling, where the return grilles sit. Supply air is unchanged."
+ },
+ {
+  "name": "cac",
+  "title": "Baseline with cold-aisle containment",
+  "blurb": "The cold aisle gets a roof and end doors. Supply air is unchanged, so the racks get less air than they ask for."
+ },
+ {
+  "name": "air8p5",
+  "title": "Baseline with 29 % more supply air",
+  "blurb": "Same room, supply raised from 6.6 to 8.5 m\u00b3/s (114 % of what the racks draw)."
+ },
+ {
+  "name": "air10",
+  "title": "Baseline with 52 % more supply air",
+  "blurb": "Supply raised from 6.6 to 10 m\u00b3/s, still without containment."
+ },
+ {
+  "name": "cac_air7p5",
+  "title": "Cold-aisle containment with matched supply air",
+  "blurb": "The cold aisle is closed and the supply is raised from 6.6 to 7.5 m\u00b3/s, about what the racks are designed to draw."
+ },
+ {
+  "name": "rdhx",
+  "title": "Baseline with a rear-door cooler on the AI rack",
+  "blurb": "A rear-door heat exchanger removes 80 % of the AI rack's heat before the air leaves the rack."
+ },
+ {
+  "name": "liq135",
+  "title": "135 kW liquid-cooled rack in the row",
+  "blurb": "Rack A4 is a 135 kW direct-liquid-cooled rack. 90 % of its heat leaves in water; 13.5 kW still goes to room air."
+ },
+ {
+  "name": "liq227",
+  "title": "227 kW liquid-cooled rack in the row",
+  "blurb": "Rack A4 is a 227 kW rack with 96 % of the heat in water; about 9 kW still goes to room air."
+ },
+ {
+  "name": "leg25",
+  "title": "Legacy room with standard 25 % open tiles",
+  "blurb": "Same legacy room, but the floor tiles are 25 % open instead of 40 %: the stronger tile force draws warm room air in at the row ends."
+ },
+ {
+  "name": "href0_long",
+  "title": "Baseline with the earlier return-grille setting",
+  "blurb": "Same room and inputs as the baseline, with the pressure setting on the return grilles that was used before the independent review, run for 10,000 iterations. Compare the racks at the row ends with the baseline."
+ }
+]

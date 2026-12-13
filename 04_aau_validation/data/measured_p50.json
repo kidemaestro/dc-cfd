@@ -1,0 +1,478 @@
+{
+ "source": "Zenodo doi 10.5281/zenodo.21262042 v5 (CC BY 4.0), Melgaard, Juul, Nielsen, Jensen",
+ "period": "50_percent_load_period",
+ "window": [
+  "2024-09-19 02:40:00",
+  "2024-09-19 08:40:00"
+ ],
+ "power_W": {
+  "1": 1248.1361,
+  "2": 677.9345,
+  "3": 924.8135
+ },
+ "power_total_W": 2850.88,
+ "fan_coils": {
+  "wall": {
+   "jet_speed_mean": 1.8917,
+   "jet_speed_momentum": 2.4984,
+   "supply_T_time_mean": 20.0228,
+   "supply_T_speed_weighted": 18.4085,
+   "return_T_time_mean": 24.7495,
+   "return_T_speed_weighted": 24.5527,
+   "n_10s_bins": 2160
+  },
+  "window": {
+   "jet_speed_mean": 1.3698,
+   "jet_speed_momentum": 1.5001,
+   "supply_T_time_mean": 22.6567,
+   "supply_T_speed_weighted": 21.9953,
+   "return_T_time_mean": 25.2062,
+   "return_T_speed_weighted": 25.0948,
+   "n_10s_bins": 2160
+  }
+ },
+ "jet_speed_share": {
+  "wall": 0.5800091982216772,
+  "window": 0.4199908017783229
+ },
+ "fan_coil_airflow_estimate": {
+  "speed_weighted": {
+   "delta_T_flow_weighted": 4.8655,
+   "total_kg_s": 0.58303,
+   "per_unit_kg_s": {
+    "wall": 0.33816,
+    "window": 0.24487
+   },
+   "per_unit_m3s": {
+    "wall": 0.28296,
+    "window": 0.20742
+   },
+   "supply_T": {
+    "wall": 18.4085,
+    "window": 21.9953
+   },
+   "total_m3s": 0.49038
+  },
+  "time_mean": {
+   "delta_T_flow_weighted": 3.8123,
+   "total_kg_s": 0.74409,
+   "per_unit_kg_s": {
+    "wall": 0.43158,
+    "window": 0.31251
+   },
+   "per_unit_m3s": {
+    "wall": 0.36313,
+    "window": 0.26531
+   },
+   "supply_T": {
+    "wall": 20.0228,
+    "window": 22.6567
+   },
+   "total_m3s": 0.62844
+  }
+ },
+ "channels": {
+  "Power Ch 1 (W)": {
+   "mean": 1248.1361,
+   "std": 57.1164,
+   "std_10min_means": 14.0115,
+   "n": 21600
+  },
+  "Power Ch 2 (W)": {
+   "mean": 677.9345,
+   "std": 9.7054,
+   "std_10min_means": 5.0595,
+   "n": 21600
+  },
+  "Power Ch 3 (W)": {
+   "mean": 924.8135,
+   "std": 16.2494,
+   "std_10min_means": 15.9308,
+   "n": 21600
+  },
+  "Temperature mod 1 ch 1": {
+   "mean": 23.4526,
+   "std": 0.6442,
+   "std_10min_means": 0.2038,
+   "n": 21600
+  },
+  "Temperature mod 1 ch 2": {
+   "mean": 23.3569,
+   "std": 0.2505,
+   "std_10min_means": 0.116,
+   "n": 21600
+  },
+  "Temperature mod 1 ch 3": {
+   "mean": 22.5492,
+   "std": 0.3694,
+   "std_10min_means": 0.1514,
+   "n": 21600
+  },
+  "Temperature mod 1 ch 4": {
+   "mean": 23.1638,
+   "std": 0.6874,
+   "std_10min_means": 0.2088,
+   "n": 21600
+  },
+  "Temperature mod 1 ch 5": {
+   "mean": 23.9711,
+   "std": 0.676,
+   "std_10min_means": 0.1802,
+   "n": 21600
+  },
+  "Temperature mod 1 ch 6": {
+   "mean": 23.379,
+   "std": 0.7405,
+   "std_10min_means": 0.2132,
+   "n": 21600
+  },
+  "Temperature mod 1 ch 7": {
+   "mean": 23.4103,
+   "std": 0.5671,
+   "std_10min_means": 0.1847,
+   "n": 21600
+  },
+  "Temperature mod 1 ch 8": {
+   "mean": 23.3712,
+   "std": 0.821,
+   "std_10min_means": 0.2344,
+   "n": 21600
+  },
+  "Temperature mod 2 ch 1": {
+   "mean": 30.8025,
+   "std": 0.3003,
+   "std_10min_means": 0.1426,
+   "n": 21600
+  },
+  "Temperature mod 2 ch 2": {
+   "mean": 27.8732,
+   "std": 0.7875,
+   "std_10min_means": 0.1845,
+   "n": 21600
+  },
+  "Temperature mod 2 ch 3": {
+   "mean": 27.6945,
+   "std": 0.1353,
+   "std_10min_means": 0.0855,
+   "n": 21600
+  },
+  "Temperature mod 2 ch 4": {
+   "mean": 31.5969,
+   "std": 0.2998,
+   "std_10min_means": 0.1435,
+   "n": 21600
+  },
+  "Temperature mod 2 ch 5": {
+   "mean": 30.8083,
+   "std": 0.2843,
+   "std_10min_means": 0.1485,
+   "n": 21600
+  },
+  "Temperature mod 2 ch 6": {
+   "mean": 30.7099,
+   "std": 0.2712,
+   "std_10min_means": 0.1431,
+   "n": 21600
+  },
+  "Temperature mod 2 ch 7": {
+   "mean": 23.5838,
+   "std": 0.5816,
+   "std_10min_means": 0.1882,
+   "n": 21600
+  },
+  "Temperature mod 2 ch 8": {
+   "mean": 24.3457,
+   "std": 0.3127,
+   "std_10min_means": 0.1335,
+   "n": 21600
+  },
+  "Temperature mod 3 ch 1": {
+   "mean": 25.2062,
+   "std": 0.5409,
+   "std_10min_means": 0.1978,
+   "n": 21600
+  },
+  "Temperature mod 3 ch 2": {
+   "mean": 24.7495,
+   "std": 0.6629,
+   "std_10min_means": 0.1489,
+   "n": 21600
+  },
+  "Temperature mod 3 ch 3": {
+   "mean": 32.1219,
+   "std": 0.4797,
+   "std_10min_means": 0.168,
+   "n": 21600
+  },
+  "Temperature mod 3 ch 4": {
+   "mean": 24.5261,
+   "std": 0.2476,
+   "std_10min_means": 0.1259,
+   "n": 21600
+  },
+  "Temperature mod 3 ch 5": {
+   "mean": 29.3203,
+   "std": 0.9946,
+   "std_10min_means": 0.2211,
+   "n": 21600
+  },
+  "Temperature mod 3 ch 6": {
+   "mean": 32.7669,
+   "std": 0.1936,
+   "std_10min_means": 0.1443,
+   "n": 21600
+  },
+  "Temperature mod 3 ch 7": {
+   "mean": 33.8716,
+   "std": 0.315,
+   "std_10min_means": 0.1552,
+   "n": 21600
+  },
+  "Temperature mod 3 ch 8": {
+   "mean": 25.8609,
+   "std": 0.3519,
+   "std_10min_means": 0.1329,
+   "n": 21600
+  },
+  "Temperature mod 4 ch 1": {
+   "mean": 23.0723,
+   "std": 0.2958,
+   "std_10min_means": 0.1204,
+   "n": 21600
+  },
+  "Temperature mod 4 ch 2": {
+   "mean": 23.5814,
+   "std": 0.5473,
+   "std_10min_means": 0.1836,
+   "n": 21600
+  },
+  "Temperature mod 4 ch 3": {
+   "mean": 24.2116,
+   "std": 0.5059,
+   "std_10min_means": 0.1646,
+   "n": 21600
+  },
+  "Temperature mod 4 ch 4": {
+   "mean": 25.1816,
+   "std": 0.4346,
+   "std_10min_means": 0.1244,
+   "n": 21600
+  },
+  "Temperature mod 4 ch 5": {
+   "mean": 24.8133,
+   "std": 0.3975,
+   "std_10min_means": 0.1033,
+   "n": 21600
+  },
+  "Temperature mod 4 ch 6": {
+   "mean": 28.4465,
+   "std": 0.7504,
+   "std_10min_means": 0.2247,
+   "n": 21600
+  },
+  "Temperature mod 4 ch 7": {
+   "mean": 31.1029,
+   "std": 0.3285,
+   "std_10min_means": 0.1904,
+   "n": 21600
+  },
+  "Temperature mod 4 ch 8": {
+   "mean": 30.8664,
+   "std": 0.2626,
+   "std_10min_means": 0.1534,
+   "n": 21600
+  },
+  "Temperature mod 5 ch 1": {
+   "mean": 31.6768,
+   "std": 0.4466,
+   "std_10min_means": 0.1699,
+   "n": 21600
+  },
+  "Temperature mod 5 ch 2": {
+   "mean": 32.1988,
+   "std": 0.4066,
+   "std_10min_means": 0.1696,
+   "n": 21600
+  },
+  "Temperature mod 5 ch 3": {
+   "mean": 33.3786,
+   "std": 0.2225,
+   "std_10min_means": 0.1608,
+   "n": 21600
+  },
+  "Temperature mod 5 ch 4": {
+   "mean": 26.3477,
+   "std": 0.1129,
+   "std_10min_means": 0.0836,
+   "n": 21600
+  },
+  "Temperature mod 6 ch 1": {
+   "mean": 25.0771,
+   "std": 0.4674,
+   "std_10min_means": 0.1521,
+   "n": 21600
+  },
+  "Temperature mod 6 ch 2": {
+   "mean": 27.4799,
+   "std": 0.2556,
+   "std_10min_means": 0.1274,
+   "n": 21600
+  },
+  "Temperature mod 6 ch 3": {
+   "mean": 25.3044,
+   "std": 0.3414,
+   "std_10min_means": 0.1468,
+   "n": 21600
+  },
+  "Temperature mod 6 ch 4": {
+   "mean": 27.7746,
+   "std": 0.1525,
+   "std_10min_means": 0.0987,
+   "n": 21600
+  },
+  "Temperature mod 7 ch 1": {
+   "mean": 28.9113,
+   "std": 0.8003,
+   "std_10min_means": 0.2369,
+   "n": 21600
+  },
+  "Temperature mod 7 ch 2": {
+   "mean": 25.9926,
+   "std": 0.2604,
+   "std_10min_means": 0.1098,
+   "n": 21600
+  },
+  "Temperature mod 7 ch 3": {
+   "mean": 24.0291,
+   "std": 0.4753,
+   "std_10min_means": 0.1818,
+   "n": 21600
+  },
+  "Temperature mod 7 ch 4": {
+   "mean": 28.175,
+   "std": 0.5191,
+   "std_10min_means": 0.1545,
+   "n": 21600
+  },
+  "Temperature mod 8 ch 1": {
+   "mean": 20.0063,
+   "std": 3.5159,
+   "std_10min_means": 0.6746,
+   "n": 21600
+  },
+  "Temperature mod 8 ch 2": {
+   "mean": 20.0393,
+   "std": 3.0201,
+   "std_10min_means": 0.6285,
+   "n": 21600
+  },
+  "Temperature mod 8 ch 3": {
+   "mean": 21.881,
+   "std": 2.6446,
+   "std_10min_means": 1.0206,
+   "n": 21600
+  },
+  "Temperature mod 8 ch 4": {
+   "mean": 23.4324,
+   "std": 2.7274,
+   "std_10min_means": 1.0228,
+   "n": 21600
+  },
+  "velocity 1": {
+   "mean": 1.8917,
+   "std": 1.0714,
+   "std_10min_means": 0.147,
+   "n": 2160
+  },
+  "velocity 2": {
+   "mean": 0.8467,
+   "std": 0.1243,
+   "std_10min_means": 0.0186,
+   "n": 2160
+  },
+  "velocity 3": {
+   "mean": 0.8724,
+   "std": 0.1145,
+   "std_10min_means": 0.0191,
+   "n": 2160
+  },
+  "velocity 4": {
+   "mean": 0.9676,
+   "std": 0.0972,
+   "std_10min_means": 0.0152,
+   "n": 2160
+  },
+  "velocity 5": {
+   "mean": 1.1327,
+   "std": 0.1745,
+   "std_10min_means": 0.0336,
+   "n": 2160
+  },
+  "velocity 6": {
+   "mean": 1.1051,
+   "std": 0.0904,
+   "std_10min_means": 0.018,
+   "n": 2160
+  },
+  "velocity 7": {
+   "mean": 0.9809,
+   "std": 0.1341,
+   "std_10min_means": 0.0353,
+   "n": 2160
+  },
+  "velocity 8": {
+   "mean": 0.6475,
+   "std": 0.1478,
+   "std_10min_means": 0.0372,
+   "n": 2160
+  },
+  "velocity 9": {
+   "mean": 0.9255,
+   "std": 0.1873,
+   "std_10min_means": 0.0448,
+   "n": 2160
+  },
+  "velocity 10": {
+   "mean": 1.0722,
+   "std": 0.1458,
+   "std_10min_means": 0.0352,
+   "n": 2160
+  },
+  "velocity 11": {
+   "mean": 1.0554,
+   "std": 0.1368,
+   "std_10min_means": 0.035,
+   "n": 2160
+  },
+  "velocity 12": {
+   "mean": 1.3698,
+   "std": 0.4225,
+   "std_10min_means": 0.1236,
+   "n": 2160
+  },
+  "velocity 13": {
+   "mean": 1.0465,
+   "std": 0.0784,
+   "std_10min_means": 0.0147,
+   "n": 2160
+  },
+  "velocity 14": {
+   "mean": 0.8606,
+   "std": 0.1598,
+   "std_10min_means": 0.0438,
+   "n": 2160
+  },
+  "velocity 15": {
+   "mean": 1.0813,
+   "std": 0.1399,
+   "std_10min_means": 0.0383,
+   "n": 2160
+  },
+  "velocity 16": {
+   "mean": 0.8223,
+   "std": 0.1152,
+   "std_10min_means": 0.0256,
+   "n": 2160
+  }
+ }
+}
