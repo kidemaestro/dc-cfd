@@ -435,7 +435,7 @@ def fig_matrix(results, path):
     if tight:
         notes.append(f"Adiabatic at {CLASSES[-1]} °C is not a margin: in the worst hour of the typical year the coolant is within "
                      + ", ".join(f"{v:.1f} K ({c})" for c, v in sorted(tight.items(), key=lambda kv: kv[1]))
-                     + " of the limit, and real years can be more humid.")
+                     + " of the limit; recorded years differ.")
     notes.append("Model result, not a measurement.")
     for i, note in enumerate(notes):
         fig.text(0.125, 0.012 + 0.024 * (len(notes) - 1 - i), note, fontsize=8.5, color=MUTED, va="center")
