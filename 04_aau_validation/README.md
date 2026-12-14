@@ -166,7 +166,7 @@ better.
 
 | Measure (racks 2 to 6, rack-mean inlet) | This model | Paper's model (Fig. 7b, digitised) |
 |---|---|---|
-| MAE | 0.67 K, before the mesh check | 1.62 K against this window (1.61 K against its own digitised measurements) |
+| MAE | 0.67 K (passes the grid check of rule 3 by 0.01 K; see below) | 1.62 K against this window (1.61 K against its own digitised measurements) |
 | Bias (model minus measured) | -0.63 K | -1.62 K |
 | RMSE | 0.74 K | |
 | Largest | 1.02 K (rack 5) | 2.1 K (rack 5) |
@@ -213,7 +213,8 @@ Reported with it:
   spot. Between the sensor below it and the top one, the measurements rise 3.16 K. The model rises 0.39 K there,
   and the ten runs 0.04 to 1.28 K.
   Measured, the top sensor warms 3.6 K from idle to full load as rack 5's power rises from 0.40 to 1.27 kW. The
-  sensor below warms 0.7 K. The planned load response in `summarise.py` tests this sensor.
+  sensor below warms 0.7 K. The planned load response in `summarise.py` tests this sensor: the model warms it by
+  4.6 K from idle to full load (see "Load cases" below).
 - **Rack 5 front, bottom to top (post hoc, not a score):** at z 0.36, 0.89, 1.54 and 1.91 m. Measured 22.7,
   23.1, 23.6 and 26.8 °C; model 22.7, 22.8, 23.1 and 23.5 °C. The order is inferred (medium confidence); the
   rack-5 mean does not depend on it.
@@ -270,8 +271,9 @@ What this does and does not show:
   0.67 K: the rack inlets came out about 0.55 K colder than in the second test (0.41 K colder than the first;
   the second did not pass its start-up test). The averaging window explains almost none of this (+0.05 K, the
   other way). Rule 3 decides with the grid check (0.075 m against 0.05 m): above 0.3 K apart, the result is
-  called grid dependent. The 0.075 m mesh again has a one-cell supply slot, as at 0.1 m, so the check may land
-  near that limit. The bias and the per-rack change will be reported for all three meshes.
+  called grid dependent. The 0.075 m run scores 0.381 K against 0.668 K, 0.287 K apart, so by the rule the
+  result is not grid dependent. It is a narrow pass, and the score has not settled with the mesh (see "Grid
+  check" below).
 - **Air speeds.** The room speeds are still about 0.8 m/s low, as in exploration, although the jets now carry
   their full momentum. On average the model gives 0.18 m/s against 0.98 m/s measured. Point by point the ratio
   runs from 2 to 44 %, and the model does not reproduce which sensors read faster (correlation -0.38). With 14
@@ -281,7 +283,70 @@ What this does and does not show:
   digitising error, so its window or averaging probably differs a little. The paper's 1.62 K above uses this
   window's measured values.
 
-### Sensitivities, diagnostic, load cases and grid check (not scores)
+### Load cases (scored, 0.05 m, 15,000 iterations)
+
+Scored on 13 and 14 December 2026 with the frozen settings; only `period` changes. The container running them was
+reclaimed at about 10:00 UTC on 13 December, during `aau_p25` (iteration 9,050). That run was started again from
+scratch with the same files; `runs_plan.log` records both starts. Every run passes the start-up test, and its heat
+balance closes within 0.4 %. Rule 2: as at idle, `aau_p25`, `aau_p50` and `aau_p100` do not meet it as worded,
+because their temperature correlation time is too long to measure (a lower bound only); `aau_p75` does. Among the
+grid-check runs, `g075_idle` measures it and `g10_idle` does not.
+
+| Run | IT power (W) | Fan-coil air (m³/s) | Rack MAE / bias (K) | Rack largest (K) | 28 rears MAE / bias (K) | All 42 PT100 MAE / bias (K) | Anemometer bias (m/s) |
+|---|---|---|---|---|---|---|---|
+| `aau_idle` | 2,300 | 0.460 | 0.67 / -0.63 | 1.02 | 1.46 / -1.46 | 1.22 / -1.22 | -0.79 |
+| `aau_p25` | 2,595 | 0.476 | 0.56 / -0.44 | 0.70 | 2.38 / -2.38 | 1.78 / -1.76 | -0.81 |
+| `aau_p50` | 2,851 | 0.490 | 0.54 / -0.54 | 0.89 | 3.23 / -3.23 | 2.38 / -2.38 | -0.80 |
+| `aau_p75` | 3,007 | 0.509 | 0.47 / -0.47 | 0.83 | 3.79 / -3.79 | 2.75 / -2.75 | -0.81 |
+| `aau_p100` | 3,169 | 0.501 | 0.53 / -0.53 | 0.95 | 4.30 / -4.30 | 3.11 / -3.10 | -0.83 |
+
+Load response (protocol 5.2, `summarise.py`): change from `aau_idle`, measured against model.
+
+| Run | Rack-5 front top sensor (K) | Rack-5 rear grid (K) | Other rack fronts (K) |
+|---|---|---|---|
+| `aau_p25` | +1.42 / +2.00 | +2.39 / +0.86 | +0.12 / +0.29 |
+| `aau_p50` | +2.13 / +2.66 | +3.65 / +0.92 | +0.04 / +0.12 |
+| `aau_p75` | +2.67 / +3.61 | +4.62 / +1.02 | +0.17 / +0.32 |
+| `aau_p100` | +3.59 / +4.56 | +5.82 / +1.47 | +0.30 / +0.41 |
+
+- **Rack inlets** stay 0.47 to 0.67 K off at every load, low on average at every load.
+- **Rack 5's top front sensor**, the warm spot the idle model misses, warms with load in the model too, and a
+  little more than measured. Its idle offset remains.
+- **Behind the racks** the gap grows with load: the rears read 1.5 K low at idle and 4.3 K low at full load,
+  and the mean over all 42 sensors follows. Rack 5's rear sensors warm by 5.8 K measured from idle to full load,
+  and by 1.5 K in the model. The server airflows are the same in every load case (A6), so in the model the rise
+  through a server grows only with its power. One possible reason, not tested: the real servers move less air
+  than Table 1 gives, so their exhaust warms more. A sensor that sees exhaust before it mixes is another.
+- **Air speeds** stay 0.79 to 0.83 m/s low at every load.
+
+### Grid check (rule 3)
+
+The idle case on three meshes, all with the frozen settings and 15,000 iterations, averaged over 11,100 to
+15,000. All pass the start-up test and close their heat balance.
+
+| Run | Cells | Rack MAE / bias (K) | Largest (K) | Rears MAE / bias (K) | All 42 PT100 MAE / bias (K) | Anemometer bias (m/s) |
+|---|---|---|---|---|---|---|
+| `g10_idle` (0.1 m) | 89,658 | 0.357 / -0.065 | 0.73 | 1.50 / -1.48 | 1.15 / -1.04 | -0.82 |
+| `g075_idle` (0.075 m) | 178,221 | 0.381 / -0.119 | 0.66 | 1.26 / -1.25 | 0.99 / -0.92 | -0.82 |
+| `aau_idle` (0.05 m) | 528,202 | 0.668 / -0.633 | 1.02 | 1.46 / -1.46 | 1.22 / -1.22 | -0.79 |
+
+Model minus measured per rack (K):
+
+| Mesh | R2 | R3 | R4 | R5 | R6 |
+|---|---|---|---|---|---|
+| 0.1 m | -0.10 | -0.46 | -0.15 | -0.34 | +0.73 |
+| 0.075 m | -0.08 | -0.39 | -0.33 | -0.46 | +0.66 |
+| 0.05 m | -0.79 | -0.75 | -0.69 | -1.02 | +0.09 |
+
+- **Rule 3:** the primary number moves by 0.287 K between 0.075 and 0.05 m, under the 0.3 K limit. By the rule
+  fixed in advance, the result is not called grid dependent.
+- **It is a narrow pass.** The two coarser meshes agree, and the finest is 0.29 to 0.31 K worse. The bias moves
+  by 0.51 K and single racks by up to 0.71 K (rack 2) between 0.075 and 0.05 m. So the score has not settled
+  with the mesh, and the 0.67 K is quoted with that caveat. No finer mesh was planned, and none was run.
+- **The rear gap is not a mesh effect.** The rears read 1.25 to 1.48 K low on all three meshes.
+- At 0.1 m and 0.075 m the supply slot is one cell tall, as noted before the check.
+
+### Sensitivities and diagnostic (not scores)
 
 They run one at a time in the order fixed by `runs_plan.sh` (hashed in `PREREG.md`). The sensitivities and the
 diagnostic use 0.1 m cells and 10,000 iterations, so compare them with each other first, not with the primary
@@ -378,7 +443,10 @@ others, which does not change the picture.
 - The walls are adiabatic.
 - The model's room air speeds are 2 to 44 % of the measured ones, with no match in which sensors read faster.
   It is not yet clear why.
-- The grid check is still to come. Until it is in, the 0.67 K is not final (rule 3).
+- The grid check passed rule 3 by 0.01 K. The score has not settled with the mesh: the bias moves by 0.51 K
+  and single racks by up to 0.7 K between 0.075 and 0.05 m.
+- The rack rears read further low as load rises (1.5 K at idle, 4.3 K at full load). The server airflows are
+  fixed from Table 1 in every load case (A6).
 - The idle data were explored before the freeze, and the freeze has no independent timestamp.
 - Two modelling choices are judgements, not measurements: the heated depth of the server blocks (0.35 m) and the
   slot height (0.075 m).
@@ -388,9 +456,10 @@ others, which does not change the picture.
 ## Judgement so far
 
 Step 4 is a documented, measurement-conditioned benchmark, not a validation of room airflow. The rack inlet
-score, 0.67 K before the mesh check, was recomputed independently, and its method was fixed in advance. It
+score, 0.67 K, was recomputed independently, and its method was fixed in advance. It passed the planned grid
+check only narrowly. It
 depends on a fan-coil airflow derived from the same measurements, which were explored while building the model.
 Rack to rack, it does no better than the paper's model, and neither beats a flat profile. Over the whole room
-the model reads low at 40 of 42 sensors. The air speeds are too low at all 14 sensors in every run. The load
-steps and the mesh check come next. A blind test on the set-aside retrofit files would be the first check on
+the model reads low at 40 of 42 sensors at idle (39 to 42 under load). The air speeds are too low at all 14 sensors in every run. From idle to
+full load the rack inlets stay within 0.47 to 0.67 K, but the rears fall further behind, to 4.3 K low. A blind test on the set-aside retrofit files would be the first check on
 data not used to build the model.

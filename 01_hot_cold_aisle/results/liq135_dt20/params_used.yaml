@@ -1,0 +1,46 @@
+name: liq135_dt20
+room:
+  hot_aisle_width: 1.2
+  cold_aisle_width: 1.2
+  end_clearance: 1.2
+  ceiling_height: 3.0
+racks:
+  per_row: 8
+  width: 0.6
+  depth: 1.2
+  height: 2.0
+  power_kw: 5.0
+  delta_t: 12.0
+  cabinet_walls: true
+special_racks:
+- row: A
+  position: 4
+  power_kw: 135
+  delta_t: 20
+  label: AI rack
+  liquid_fraction: 0.9
+cooling:
+  supply_temp_c: 22.0
+  supply_airflow_m3s: 6.6
+tiles:
+  open_fraction: 0.4
+  jet_height: 0.15
+  momentum_factor: 1.0
+containment: none
+limits:
+  class: A1
+mesh:
+  cell_size: 0.1
+solver:
+  iterations: 6000
+  cores: 4
+  rack_pressure_drop_pa: 300
+  turbulence_model: kEpsilon
+  turbulent_prandtl: 0.85
+  pressure_datum: ceiling
+plots:
+  plan_height: 1.7
+  inlet_band_m: 0.4
+  t_min_c: 20
+  t_max_c: 50
+  credit: ''

@@ -72,7 +72,11 @@ STUDIES = {
                                                   ("rdhx", "Rear-door cooler on the AI rack", None)]),
     "liquid": ("Liquid-cooled racks in the same slot", [("baseline", "43 kW air-cooled", None),
                                                         ("liq135", "135 kW, 90 % to water", None),
-                                                        ("liq227", "227 kW, 96 % to water", None)]),
+                                                        ("liq227", "227 kW, 96 % to water", None),
+                                                        ("liq135_l85", "135 kW, 85 % to water", None),
+                                                        ("liq155_l85", "155 kW, 85 % to water", None),
+                                                        ("liq135_dt10", "135 kW, 90 % to water, 10 K air rise", None),
+                                                        ("liq135_dt20", "135 kW, 90 % to water, 20 K air rise", None)]),
     "tiles_legacy": ("Tile open area, legacy room", [("leg25", "25 % open", 25), ("legacy", "40 % open", 40),
                                                      ("leg56", "56 % open", 56), ("leg100", "no tile force", 100)]),
     "tiles_baseline": ("Tile open area, baseline", [("base_t25", "25 % open", 25), ("baseline", "40 % open", 40),
@@ -82,6 +86,12 @@ STUDIES = {
                     ("leg25_h10", "layer 0.10 m", None), ("leg25_h30", "layer 0.30 m", None),
                     ("leg25_c16", "momentum factor 1.6", None),
                     ("leg25_m15", "0.15 m cells", None), ("leg25_m075", "0.075 m cells", None)]),
+    "tile_model_40_legacy": ("Tile force settings, legacy room with 40 % tiles",
+                             [("legacy", "reference: layer 0.15 m, factor 1.0", None),
+                              ("legacy_h30", "layer 0.30 m", None), ("legacy_c16", "momentum factor 1.6", None)]),
+    "tile_model_40_base": ("Tile force settings, baseline (40 % tiles, 43 kW rack)",
+                           [("baseline", "reference: layer 0.15 m, factor 1.0", None),
+                            ("base_h30", "layer 0.30 m", None), ("base_c16", "momentum factor 1.6", None)]),
     # 0.10 m is the baseline run itself; the 0.075 m run has 8,000 iterations because a finer mesh settles later
     "mesh": ("Cell size, baseline", [("m15", "0.15 m", 0.15), ("baseline", "0.10 m", 0.10), ("m075", "0.075 m", 0.075)]),
     "turbulence": ("Turbulence model, baseline", [("baseline", "standard k-ε", None), ("base_rng", "RNG k-ε", None)]),
@@ -327,6 +337,7 @@ def build(data):
             studies[key] = dict(title=title, rows=have)
     # differences against the reference run of each verification study
     refs = dict(mesh=None, turbulence="baseline", fan="baseline", tile_model="leg25", prandtl="baseline",
+                tile_model_40_legacy="legacy", tile_model_40_base="baseline",
                 relaxation="baseline", return_bc="baseline_long")
     for key, ref in refs.items():
         if key not in studies:

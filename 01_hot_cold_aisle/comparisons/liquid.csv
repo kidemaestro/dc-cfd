@@ -1,4 +1,5 @@
 run,x,hottest_inlet_c,mean_inlet_c,racks_above_recommended,racks_above_allowable,rci_hi_A1,rci_hi_H1,shi,rti,return_temp_c,bypass_fraction,heat_out_kw,heat_in_kw,heat_expected_at_return_kw
 baseline,43 kW air-cooled,33.97,24.14,8,1,92.3,28.6,0.153,113.620,37.01,0.052,117.59,118.00,117.58
 liq135,"135 kW, 90 % to water",25.20,22.83,0,0,100.0,72.4,0.062,91.858,33.26,0.138,88.18,88.50,88.14
+liq135_l85,"135 kW, 85 % to water",29.16,23.08,3,0,99.1,63.9,0.084,97.504,34.12,0.110,94.96,95.25,94.86
 liq227,"227 kW, 96 % to water",24.78,22.66,0,0,100.0,77.9,0.051,88.533,32.74,0.163,84.11,84.08,83.73

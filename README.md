@@ -9,13 +9,13 @@ file and one command that returns images and numbers.
 | 1. Hot aisle / cold aisle room with an AI rack dropped into a legacy row | `01_hot_cold_aisle/` | working, version 2, reviewed six times |
 | 2. GPU cold plate, liquid microchannels, parameter sweep | – | next |
 | 3. Chiller-free hours and water use for Gulf climates | `03_gulf_free_cooling/` | working, first version |
-| 4. The same server block and solver, at given airflows, checked against a measured server room (Aalborg University open data) | `04_aau_validation/` | idle scored as a measurement-conditioned benchmark: rack inlets 0.67 K off before the mesh check, air speeds far too low; load cases and mesh check running |
+| 4. The same server block and solver, at given airflows, checked against a measured server room (Aalborg University open data) | `04_aau_validation/` | scored as a measurement-conditioned benchmark: rack inlets 0.67 K off at idle (mesh check passed narrowly) and 0.47 to 0.56 K at four load steps; rack exhausts 1.5 to 4.3 K low, more at higher load; air speeds far too low |
 | 3D / 2D explorer page for the results | `viewer/` | working |
 
 **Read this first.** These are model results, not measurements. The step-1 room
 model passes its own consistency checks (listed below) but has not been compared
 with a measured room. Step 4 tests the same server block (fan push and resistance) and solver in a
-small, measured server room at idle. Its server airflows are given, not sized
+small, measured server room, at idle and four load steps. Its server airflows are given, not sized
 from a temperature rise. That room has no raised floor, so the floor-tile model
 is still untested; see `04_aau_validation/README.md` for what that comparison shows and
 what it does not. Use the models to see how air moves and how the answer changes
@@ -237,10 +237,17 @@ to rebuild with the runs you have.
   step is in the pressure with the air's weight removed (`p_rgh`). The static
   pressure itself rises only about 0.5 Pa, because the air's weight takes 1.7 Pa
   over the layer.
-  In the legacy room the low pressure at the floor draws room air in at the open
-  row ends. Simple momentum theory gives real jets a similar pressure before
+  In the legacy room warm room air enters the cold aisle at the open row ends;
+  with 25 % tiles a 0.30 m layer raises that inflow by about two thirds and warms
+  it by 2.5 K (`planes.json`). That the low pressure at the floor drives it is an
+  inference. Simple momentum theory gives real jets a similar pressure before
   they merge, but this is not measured, and the model has no fast jets. The
   scripts and their output are in `01_hot_cold_aisle/verification/tile_budget/`.
+  The layer thickness and strength cannot be looked up, so both were varied
+  (0.30 instead of 0.15 m, factor 1.6 instead of 1.0). With 25 % tiles they move
+  single racks by up to 6 K. With the 40 % tiles of the scenarios, up to 2.5 K
+  in the legacy room and up to 4.3 K in the room with the 43 kW rack, mostly at
+  the row ends; there the racks above 32 °C go from 1 to 2 or 3.
 - **Racks.** Each rack is a closed cabinet (walls on top and sides) containing a
   heat source (its air-side power), a fan force and a flow resistance. Force and
   resistance balance at the design airflow `power / (cp x delta_t)`, sized with
@@ -371,8 +378,10 @@ measurements for small server rooms were found: Wibron et al. 2018 (tables and
 plots in the paper), Kuzay et al. 2022 and Aalborg University (datasets, the
 latter first released in October 2025). Step 4 rebuilt the Aalborg room with the
 same solver and server blocks, at given airflows (`04_aau_validation/`). At idle
-its rack inlets are 0.67 K off before the mesh check, with the fan-coil airflow
-set from measured temperatures. Its room air speeds are far too low.
+its rack inlets are 0.67 K off, with the fan-coil airflow set from measured
+temperatures; the planned mesh check passed, narrowly. At the four load steps
+they are 0.47 to 0.56 K off, while the rack exhausts read up to 4.3 K low. Its
+room air speeds are far too low.
 
 ## What the model leaves out
 

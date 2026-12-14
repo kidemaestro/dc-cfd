@@ -1,0 +1,2294 @@
+{
+ "name": "aau_p50",
+ "period": "p50",
+ "window": [
+  "2024-09-19 02:40:00",
+  "2024-09-19 08:40:00"
+ ],
+ "cells": 523733,
+ "it_power_W": 2850.9,
+ "power_source": "measured channel means split by power_split",
+ "fan_coils": [
+  {
+   "name": "wall",
+   "slot": [
+    1.175,
+    1.3,
+    2.7,
+    1.175,
+    2.8,
+    2.775
+   ],
+   "q": 0.283,
+   "t_supply": 18.4085,
+   "mdot": 0.3382,
+   "a_slot": 0.1125,
+   "u_slot": 2.5152,
+   "u_measured": 2.4984,
+   "momentum_N": 0.8505,
+   "momentum_target_N": 0.8449,
+   "anemometer_in_slot": true,
+   "instruments_in_slot": true,
+   "k_in": 0.0949,
+   "l_in": 0.01,
+   "t_return_guess": 24.7495
+  },
+  {
+   "name": "window",
+   "slot": [
+    1.175,
+    3.975,
+    2.7,
+    1.175,
+    5.35,
+    2.8
+   ],
+   "q": 0.2074,
+   "t_supply": 21.9953,
+   "mdot": 0.2449,
+   "a_slot": 0.1375,
+   "u_slot": 1.5085,
+   "u_measured": 1.5001,
+   "momentum_N": 0.3694,
+   "momentum_target_N": 0.3673,
+   "anemometer_in_slot": true,
+   "instruments_in_slot": true,
+   "k_in": 0.0341,
+   "l_in": 0.0131,
+   "t_return_guess": 25.2062
+  }
+ ],
+ "scores": {
+  "rack_front_inlet": {
+   "label": "rack fronts (PT100)",
+   "n": 9,
+   "mae": 0.667,
+   "bias": -0.667,
+   "rmse": 1.01,
+   "max_abs": 2.746
+  },
+  "rack_rear_outlet": {
+   "label": "rack rears (PT100)",
+   "n": 28,
+   "mae": 3.229,
+   "bias": -3.225,
+   "rmse": 3.658,
+   "max_abs": 7.282
+  },
+  "room_vertical_profile_behind_racks": {
+   "label": "pole behind the racks (PT100)",
+   "n": 5,
+   "mae": 0.753,
+   "bias": -0.753,
+   "rmse": 0.966,
+   "max_abs": 1.626
+  },
+  "rear_zone_below_fancoil_intake": {
+   "label": "anemometers behind the racks",
+   "n": 9,
+   "mae": 0.806,
+   "bias": -0.806,
+   "rmse": 0.829,
+   "max_abs": 1.022
+  },
+  "rear_zone_below_fancoil_intake_with_k": {
+   "label": "anemometers behind the racks, model sqrt(|U|^2 + 2k)",
+   "n": 9,
+   "mae": 0.737,
+   "bias": -0.737,
+   "rmse": 0.757,
+   "max_abs": 0.936
+  },
+  "room_vertical_profile_in_front_of_racks": {
+   "label": "anemometer pole in front of the racks",
+   "n": 5,
+   "mae": 0.782,
+   "bias": -0.782,
+   "rmse": 0.798,
+   "max_abs": 0.974
+  },
+  "room_vertical_profile_in_front_of_racks_with_k": {
+   "label": "anemometer pole in front of the racks, model sqrt(|U|^2 + 2k)",
+   "n": 5,
+   "mae": 0.692,
+   "bias": -0.692,
+   "rmse": 0.711,
+   "max_abs": 0.869
+  },
+  "all_temperatures": {
+   "label": "all validation PT100 (fronts, rears, pole)",
+   "n": 42,
+   "mae": 2.385,
+   "bias": -2.382,
+   "rmse": 3.041,
+   "max_abs": 7.282
+  },
+  "all_temperatures_without_R1": {
+   "label": "all validation PT100 except the empty rack 1",
+   "n": 39,
+   "mae": 2.466,
+   "bias": -2.463,
+   "rmse": 3.128,
+   "max_abs": 7.282
+  },
+  "all_speeds": {
+   "label": "all validation anemometers",
+   "n": 14,
+   "mae": 0.797,
+   "bias": -0.797,
+   "rmse": 0.818,
+   "max_abs": 1.022
+  },
+  "all_speeds_with_k": {
+   "label": "all validation anemometers, model sqrt(|U|^2 + 2k)",
+   "n": 14,
+   "mae": 0.721,
+   "bias": -0.721,
+   "rmse": 0.741,
+   "max_abs": 0.936
+  },
+  "rack_inlet_means_R2_R6": {
+   "label": "mean inlet per rack, racks 2-6 (the paper's metric)",
+   "n": 5,
+   "mae": 0.539,
+   "bias": -0.539,
+   "rmse": 0.6,
+   "max_abs": 0.892
+  },
+  "alternative_sensor_order": {
+   "room_vertical_profile_behind_racks": {
+    "label": "pole behind the racks (PT100), paper's sensor order",
+    "n": 5,
+    "mae": 0.879,
+    "bias": -0.753,
+    "rmse": 1.104,
+    "max_abs": 1.994
+   },
+   "room_vertical_profile_in_front_of_racks": {
+    "label": "anemometer pole in front of the racks, paper's sensor order",
+    "n": 5,
+    "mae": 0.782,
+    "bias": -0.782,
+    "rmse": 0.806,
+    "max_abs": 0.991
+   }
+  },
+  "rack_inlet_face_means_R2_R6": {
+   "label": "mean over the server fronts of each rack (first cell layer), racks 2-6",
+   "n": 5,
+   "mae": 0.653,
+   "bias": -0.611,
+   "rmse": 0.801,
+   "max_abs": 1.508
+  },
+  "rack_inlet_band_means_R2_R6": {
+   "label": "mean over the front band z 0.175-1.95 of each rack, racks 2-6 (secondary)",
+   "n": 5,
+   "mae": 0.588,
+   "bias": -0.588,
+   "rmse": 0.75,
+   "max_abs": 1.506
+  }
+ },
+ "noise": {
+  "pt100_setup_K": 0.21,
+  "note": "per-sensor 10-min std is in sensors[].measured_std_10min"
+ },
+ "racks": {
+  "R1": {
+   "measured": 23.584,
+   "model": 22.947,
+   "sensors": 1,
+   "diff": -0.637,
+   "model_face_mean": null,
+   "model_band_mean": 22.931
+  },
+  "R2": {
+   "measured": 23.453,
+   "model": 22.78,
+   "sensors": 1,
+   "diff": -0.673,
+   "model_face_mean": 22.839,
+   "model_band_mean": 23.037
+  },
+  "R3": {
+   "measured": 23.371,
+   "model": 22.813,
+   "sensors": 1,
+   "diff": -0.558,
+   "model_face_mean": 22.799,
+   "model_band_mean": 23.074
+  },
+  "R4": {
+   "measured": 23.379,
+   "model": 22.897,
+   "sensors": 1,
+   "diff": -0.482,
+   "model_face_mean": 22.913,
+   "model_band_mean": 22.917
+  },
+  "R5": {
+   "measured": 24.649,
+   "model": 23.757,
+   "sensors": 4,
+   "diff": -0.892,
+   "model_face_mean": 23.141,
+   "model_band_mean": 23.143
+  },
+  "R6": {
+   "measured": 23.41,
+   "model": 23.319,
+   "sensors": 1,
+   "diff": -0.091,
+   "model_face_mean": 23.516,
+   "model_band_mean": 23.152
+  }
+ },
+ "sensors": [
+  {
+   "id": "T_m2c7",
+   "name": "Rack1 front",
+   "quantity": "T",
+   "role": "rack_front_inlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.935,
+    1.25,
+    1.19
+   ],
+   "measured": 23.5838,
+   "measured_std": 0.5816,
+   "measured_std_10min": 0.1882,
+   "model": 22.947,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.636,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m1c1",
+   "name": "Rack2 front",
+   "quantity": "T",
+   "role": "rack_front_inlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.935,
+    1.87,
+    1.19
+   ],
+   "measured": 23.4526,
+   "measured_std": 0.6442,
+   "measured_std_10min": 0.2038,
+   "model": 22.78,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.673,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m1c8",
+   "name": "Rack3 front",
+   "quantity": "T",
+   "role": "rack_front_inlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.935,
+    2.46,
+    1.19
+   ],
+   "measured": 23.3712,
+   "measured_std": 0.821,
+   "measured_std_10min": 0.2344,
+   "model": 22.813,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.558,
+   "model_se": 0.0
+  },
+  {
+   "id": "T_m1c6",
+   "name": "Rack4 front",
+   "quantity": "T",
+   "role": "rack_front_inlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.935,
+    3.06,
+    1.19
+   ],
+   "measured": 23.379,
+   "measured_std": 0.7405,
+   "measured_std_10min": 0.2132,
+   "model": 22.897,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.482,
+   "model_se": 0.0
+  },
+  {
+   "id": "T_m1c7",
+   "name": "Rack6 front",
+   "quantity": "T",
+   "role": "rack_front_inlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.935,
+    4.26,
+    1.19
+   ],
+   "measured": 23.4103,
+   "measured_std": 0.5671,
+   "measured_std_10min": 0.1847,
+   "model": 23.319,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.091,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m7c3",
+   "name": "Rack1 back 1",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.865,
+    1.307,
+    0.83
+   ],
+   "measured": 24.0291,
+   "measured_std": 0.4753,
+   "measured_std_10min": 0.1818,
+   "model": 22.933,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -1.096,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m7c2",
+   "name": "Rack1 back 2",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.865,
+    1.307,
+    1.8
+   ],
+   "measured": 25.9926,
+   "measured_std": 0.2604,
+   "measured_std_10min": 0.1098,
+   "model": 23.732,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -2.261,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m6c1",
+   "name": "Rack2 back 1",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    1.91,
+    0.78
+   ],
+   "measured": 25.0771,
+   "measured_std": 0.4674,
+   "measured_std_10min": 0.1521,
+   "model": 25.141,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": 0.064,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m7c4",
+   "name": "Rack2 back 2",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    1.91,
+    1.76
+   ],
+   "measured": 28.175,
+   "measured_std": 0.5191,
+   "measured_std_10min": 0.1545,
+   "model": 25.772,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -2.403,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m6c3",
+   "name": "Rack3 back 1",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    2.51,
+    0.78
+   ],
+   "measured": 25.3044,
+   "measured_std": 0.3414,
+   "measured_std_10min": 0.1468,
+   "model": 23.786,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -1.518,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m6c2",
+   "name": "Rack3 back 2",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    2.51,
+    1.76
+   ],
+   "measured": 27.4799,
+   "measured_std": 0.2556,
+   "measured_std_10min": 0.1274,
+   "model": 24.613,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -2.867,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m5c4",
+   "name": "Rack4 back 1",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.11,
+    0.76
+   ],
+   "measured": 26.3477,
+   "measured_std": 0.1129,
+   "measured_std_10min": 0.0836,
+   "model": 23.936,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -2.412,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m6c4",
+   "name": "Rack4 back 2",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.11,
+    1.76
+   ],
+   "measured": 27.7746,
+   "measured_std": 0.1525,
+   "measured_std_10min": 0.0987,
+   "model": 26.279,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -1.495,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m1c2",
+   "name": "Rack6 back 1",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    4.32,
+    0.74
+   ],
+   "measured": 23.3569,
+   "measured_std": 0.2505,
+   "measured_std_10min": 0.116,
+   "model": 22.808,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.549,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m2c3",
+   "name": "Rack6 back 2",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    4.32,
+    1.76
+   ],
+   "measured": 27.6945,
+   "measured_std": 0.1353,
+   "measured_std_10min": 0.0855,
+   "model": 25.602,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -2.093,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m1c3",
+   "name": "Rack5 front 1",
+   "quantity": "T",
+   "role": "rack_front_inlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.935,
+    3.66,
+    0.36
+   ],
+   "measured": 22.5492,
+   "measured_std": 0.3694,
+   "measured_std_10min": 0.1514,
+   "model": 22.345,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.204,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m1c4",
+   "name": "Rack5 front 2",
+   "quantity": "T",
+   "role": "rack_front_inlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.935,
+    3.66,
+    0.89
+   ],
+   "measured": 23.1638,
+   "measured_std": 0.6874,
+   "measured_std_10min": 0.2088,
+   "model": 22.839,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.325,
+   "model_se": 0.0
+  },
+  {
+   "id": "T_m1c5",
+   "name": "Rack5 front 3",
+   "quantity": "T",
+   "role": "rack_front_inlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.935,
+    3.66,
+    1.54
+   ],
+   "measured": 23.9711,
+   "measured_std": 0.676,
+   "measured_std_10min": 0.1802,
+   "model": 23.679,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.292,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m7c1",
+   "name": "Rack5 front 4",
+   "quantity": "T",
+   "role": "rack_front_inlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.935,
+    3.66,
+    1.91
+   ],
+   "measured": 28.9113,
+   "measured_std": 0.8003,
+   "measured_std_10min": 0.2369,
+   "model": 26.165,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -2.746,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m2c8",
+   "name": "Rack5 back L1",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.84,
+    0.3
+   ],
+   "measured": 24.3457,
+   "measured_std": 0.3127,
+   "measured_std_10min": 0.1335,
+   "model": 23.262,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -1.084,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m3c4",
+   "name": "Rack5 back R1",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.57,
+    0.3
+   ],
+   "measured": 24.5261,
+   "measured_std": 0.2476,
+   "measured_std_10min": 0.1259,
+   "model": 22.962,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -1.564,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m2c6",
+   "name": "Rack5 back L2",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.71,
+    0.53
+   ],
+   "measured": 30.7099,
+   "measured_std": 0.2712,
+   "measured_std_10min": 0.1431,
+   "model": 23.428,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -7.282,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m3c8",
+   "name": "Rack5 back R2",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.51,
+    0.53
+   ],
+   "measured": 25.8609,
+   "measured_std": 0.3519,
+   "measured_std_10min": 0.1329,
+   "model": 23.464,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -2.397,
+   "model_se": 0.002
+  },
+  {
+   "id": "T_m2c2",
+   "name": "Rack5 back L3",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.84,
+    0.76
+   ],
+   "measured": 27.8732,
+   "measured_std": 0.7875,
+   "measured_std_10min": 0.1845,
+   "model": 24.56,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -3.313,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m3c5",
+   "name": "Rack5 back R3",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.57,
+    0.76
+   ],
+   "measured": 29.3203,
+   "measured_std": 0.9946,
+   "measured_std_10min": 0.2211,
+   "model": 24.056,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -5.265,
+   "model_se": 0.002
+  },
+  {
+   "id": "T_m2c5",
+   "name": "Rack5 back L4",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.71,
+    0.93
+   ],
+   "measured": 30.8083,
+   "measured_std": 0.2843,
+   "measured_std_10min": 0.1485,
+   "model": 25.057,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -5.751,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m4c6",
+   "name": "Rack5 back R4",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.51,
+    0.93
+   ],
+   "measured": 28.4465,
+   "measured_std": 0.7504,
+   "measured_std_10min": 0.2247,
+   "model": 24.789,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -3.657,
+   "model_se": 0.002
+  },
+  {
+   "id": "T_m2c1",
+   "name": "Rack5 back L5",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.84,
+    1.15
+   ],
+   "measured": 30.8025,
+   "measured_std": 0.3003,
+   "measured_std_10min": 0.1426,
+   "model": 26.048,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -4.755,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m4c8",
+   "name": "Rack5 back R5",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.57,
+    1.15
+   ],
+   "measured": 30.8664,
+   "measured_std": 0.2626,
+   "measured_std_10min": 0.1534,
+   "model": 25.591,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -5.276,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m2c4",
+   "name": "Rack5 back L6",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.71,
+    1.34
+   ],
+   "measured": 31.5969,
+   "measured_std": 0.2998,
+   "measured_std_10min": 0.1435,
+   "model": 26.628,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -4.968,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m4c7",
+   "name": "Rack5 back R6",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.51,
+    1.34
+   ],
+   "measured": 31.1029,
+   "measured_std": 0.3285,
+   "measured_std_10min": 0.1904,
+   "model": 26.309,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -4.794,
+   "model_se": 0.002
+  },
+  {
+   "id": "T_m3c3",
+   "name": "Rack5 back L7",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.84,
+    1.56
+   ],
+   "measured": 32.1219,
+   "measured_std": 0.4797,
+   "measured_std_10min": 0.168,
+   "model": 27.588,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -4.534,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m5c1",
+   "name": "Rack5 back R7",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.57,
+    1.56
+   ],
+   "measured": 31.6768,
+   "measured_std": 0.4466,
+   "measured_std_10min": 0.1699,
+   "model": 27.334,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -4.342,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m3c6",
+   "name": "Rack5 back L8",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.71,
+    1.73
+   ],
+   "measured": 32.7669,
+   "measured_std": 0.1936,
+   "measured_std_10min": 0.1443,
+   "model": 28.697,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -4.07,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m5c2",
+   "name": "Rack5 back R8",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.51,
+    1.73
+   ],
+   "measured": 32.1988,
+   "measured_std": 0.4066,
+   "measured_std_10min": 0.1696,
+   "model": 28.537,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -3.662,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m3c7",
+   "name": "Rack5 back L9",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.84,
+    1.92
+   ],
+   "measured": 33.8716,
+   "measured_std": 0.315,
+   "measured_std_10min": 0.1552,
+   "model": 30.206,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -3.666,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m5c3",
+   "name": "Rack5 back R9",
+   "quantity": "T",
+   "role": "rack_rear_outlet",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    1.115,
+    3.57,
+    1.92
+   ],
+   "measured": 33.3786,
+   "measured_std": 0.2225,
+   "measured_std_10min": 0.1608,
+   "model": 30.101,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -3.278,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m8c2",
+   "name": "Cooling wall Front L",
+   "quantity": "T",
+   "role": "fancoil_supply",
+   "kind": "bc_input",
+   "used_for_bc": true,
+   "point": [
+    1.185,
+    1.7,
+    2.76
+   ],
+   "measured": 20.0393,
+   "measured_std": 3.0201,
+   "measured_std_10min": 0.6285,
+   "model": 18.454,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -1.585
+  },
+  {
+   "id": "T_m8c1",
+   "name": "Cooling wall Front R",
+   "quantity": "T",
+   "role": "fancoil_supply",
+   "kind": "bc_input",
+   "used_for_bc": true,
+   "point": [
+    1.185,
+    2.32,
+    2.76
+   ],
+   "measured": 20.0063,
+   "measured_std": 3.5159,
+   "measured_std_10min": 0.6746,
+   "model": 18.453,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -1.553
+  },
+  {
+   "id": "T_m8c4",
+   "name": "Cooling window Front L",
+   "quantity": "T",
+   "role": "fancoil_supply",
+   "kind": "bc_input",
+   "used_for_bc": true,
+   "point": [
+    1.185,
+    4.37,
+    2.76
+   ],
+   "measured": 23.4324,
+   "measured_std": 2.7274,
+   "measured_std_10min": 1.0228,
+   "model": 21.996,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -1.437
+  },
+  {
+   "id": "T_m8c3",
+   "name": "Cooling window Front R",
+   "quantity": "T",
+   "role": "fancoil_supply",
+   "kind": "bc_input",
+   "used_for_bc": true,
+   "point": [
+    1.185,
+    4.96,
+    2.76
+   ],
+   "measured": 21.881,
+   "measured_std": 2.6446,
+   "measured_std_10min": 1.0206,
+   "model": 21.995,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": 0.114
+  },
+  {
+   "id": "T_m3c2",
+   "name": "Back cooling wall",
+   "quantity": "T",
+   "role": "fancoil_return",
+   "kind": "closure_input",
+   "used_for_bc": true,
+   "point": [
+    0.54,
+    2.1,
+    2.76
+   ],
+   "measured": 24.7495,
+   "measured_std": 0.6629,
+   "measured_std_10min": 0.1489,
+   "model": 24.116,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.634
+  },
+  {
+   "id": "T_m3c1",
+   "name": "Back cooling window",
+   "quantity": "T",
+   "role": "fancoil_return",
+   "kind": "closure_input",
+   "used_for_bc": true,
+   "point": [
+    0.54,
+    4.65,
+    2.76
+   ],
+   "measured": 25.2062,
+   "measured_std": 0.5409,
+   "measured_std_10min": 0.1978,
+   "model": 24.462,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.744
+  },
+  {
+   "id": "T_m4c1",
+   "name": "Gradient 1",
+   "quantity": "T",
+   "role": "room_vertical_profile_behind_racks",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.27,
+    3.77,
+    0.3
+   ],
+   "measured": 23.0723,
+   "measured_std": 0.2958,
+   "measured_std_10min": 0.1204,
+   "model": 22.889,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.183,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m4c2",
+   "name": "Gradient 2",
+   "quantity": "T",
+   "role": "room_vertical_profile_behind_racks",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.27,
+    3.77,
+    0.84
+   ],
+   "measured": 23.5814,
+   "measured_std": 0.5473,
+   "measured_std_10min": 0.1836,
+   "model": 22.928,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.654,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m4c3",
+   "name": "Gradient 3",
+   "quantity": "T",
+   "role": "room_vertical_profile_behind_racks",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.27,
+    3.77,
+    1.33
+   ],
+   "measured": 24.2116,
+   "measured_std": 0.5059,
+   "measured_std_10min": 0.1646,
+   "model": 22.962,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -1.249,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m4c5",
+   "name": "Gradient 4",
+   "quantity": "T",
+   "role": "room_vertical_profile_behind_racks",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.27,
+    3.77,
+    1.84
+   ],
+   "measured": 24.8133,
+   "measured_std": 0.3975,
+   "measured_std_10min": 0.1033,
+   "model": 23.187,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -1.626,
+   "model_se": 0.001
+  },
+  {
+   "id": "T_m4c4",
+   "name": "Gradient 5",
+   "quantity": "T",
+   "role": "room_vertical_profile_behind_racks",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.27,
+    3.77,
+    2.3
+   ],
+   "measured": 25.1816,
+   "measured_std": 0.4346,
+   "measured_std_10min": 0.1244,
+   "model": 25.13,
+   "model_speed_with_k": null,
+   "model_mean_speed": null,
+   "diff": -0.051,
+   "model_se": 0.001
+  },
+  {
+   "id": "V_01",
+   "name": "Cooling wall",
+   "quantity": "U",
+   "role": "fancoil_supply_jet",
+   "kind": "bc_input",
+   "used_for_bc": true,
+   "point": [
+    1.2,
+    2.18,
+    2.72
+   ],
+   "measured": 1.8917,
+   "measured_std": 1.0714,
+   "measured_std_10min": 0.147,
+   "model": 2.493,
+   "model_speed_with_k": 2.539,
+   "model_mean_speed": 2.493,
+   "diff": 0.602
+  },
+  {
+   "id": "V_12",
+   "name": "Cooling window",
+   "quantity": "U",
+   "role": "fancoil_supply_jet",
+   "kind": "bc_input",
+   "used_for_bc": true,
+   "point": [
+    1.2,
+    4.68,
+    2.72
+   ],
+   "measured": 1.3698,
+   "measured_std": 0.4225,
+   "measured_std_10min": 0.1236,
+   "model": 1.488,
+   "model_speed_with_k": 1.518,
+   "model_mean_speed": 1.488,
+   "diff": 0.119
+  },
+  {
+   "id": "V_02",
+   "name": "Mount L 1",
+   "quantity": "U",
+   "role": "rear_zone_below_fancoil_intake",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.34,
+    1.74,
+    2.35
+   ],
+   "measured": 0.8467,
+   "measured_std": 0.1243,
+   "measured_std_10min": 0.0186,
+   "model": 0.371,
+   "model_speed_with_k": 0.401,
+   "model_mean_speed": 0.371,
+   "diff": -0.476,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_03",
+   "name": "Mount L 2",
+   "quantity": "U",
+   "role": "rear_zone_below_fancoil_intake",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.43,
+    1.74,
+    2.35
+   ],
+   "measured": 0.8724,
+   "measured_std": 0.1145,
+   "measured_std_10min": 0.0191,
+   "model": 0.341,
+   "model_speed_with_k": 0.374,
+   "model_mean_speed": 0.341,
+   "diff": -0.531,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_04",
+   "name": "Mount L 3",
+   "quantity": "U",
+   "role": "rear_zone_below_fancoil_intake",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.52,
+    1.74,
+    2.35
+   ],
+   "measured": 0.9676,
+   "measured_std": 0.0972,
+   "measured_std_10min": 0.0152,
+   "model": 0.315,
+   "model_speed_with_k": 0.354,
+   "model_mean_speed": 0.315,
+   "diff": -0.652,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_13",
+   "name": "Mount M 1",
+   "quantity": "U",
+   "role": "rear_zone_below_fancoil_intake",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.34,
+    3.18,
+    2.35
+   ],
+   "measured": 1.0465,
+   "measured_std": 0.0784,
+   "measured_std_10min": 0.0147,
+   "model": 0.05,
+   "model_speed_with_k": 0.18,
+   "model_mean_speed": 0.05,
+   "diff": -0.996,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_05",
+   "name": "Mount M 2",
+   "quantity": "U",
+   "role": "rear_zone_below_fancoil_intake",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.43,
+    3.18,
+    2.35
+   ],
+   "measured": 1.1327,
+   "measured_std": 0.1745,
+   "measured_std_10min": 0.0336,
+   "model": 0.111,
+   "model_speed_with_k": 0.197,
+   "model_mean_speed": 0.111,
+   "diff": -1.022,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_06",
+   "name": "Mount M 3",
+   "quantity": "U",
+   "role": "rear_zone_below_fancoil_intake",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.52,
+    3.18,
+    2.35
+   ],
+   "measured": 1.1051,
+   "measured_std": 0.0904,
+   "measured_std_10min": 0.018,
+   "model": 0.171,
+   "model_speed_with_k": 0.242,
+   "model_mean_speed": 0.171,
+   "diff": -0.934,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_15",
+   "name": "Mount R 1",
+   "quantity": "U",
+   "role": "rear_zone_below_fancoil_intake",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.34,
+    4.59,
+    2.35
+   ],
+   "measured": 1.0813,
+   "measured_std": 0.1399,
+   "measured_std_10min": 0.0383,
+   "model": 0.083,
+   "model_speed_with_k": 0.151,
+   "model_mean_speed": 0.083,
+   "diff": -0.998,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_14",
+   "name": "Mount R 2",
+   "quantity": "U",
+   "role": "rear_zone_below_fancoil_intake",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.43,
+    4.59,
+    2.35
+   ],
+   "measured": 0.8606,
+   "measured_std": 0.1598,
+   "measured_std_10min": 0.0438,
+   "model": 0.093,
+   "model_speed_with_k": 0.173,
+   "model_mean_speed": 0.093,
+   "diff": -0.768,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_07",
+   "name": "Mount R 3",
+   "quantity": "U",
+   "role": "rear_zone_below_fancoil_intake",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    0.52,
+    4.59,
+    2.35
+   ],
+   "measured": 0.9809,
+   "measured_std": 0.1341,
+   "measured_std_10min": 0.0353,
+   "model": 0.108,
+   "model_speed_with_k": 0.189,
+   "model_mean_speed": 0.108,
+   "diff": -0.873,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_09",
+   "name": "Front 1",
+   "quantity": "U",
+   "role": "room_vertical_profile_in_front_of_racks",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    2.565,
+    3.7,
+    0.45
+   ],
+   "measured": 0.9255,
+   "measured_std": 0.1873,
+   "measured_std_10min": 0.0448,
+   "model": 0.155,
+   "model_speed_with_k": 0.22,
+   "model_mean_speed": 0.155,
+   "diff": -0.77,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_10",
+   "name": "Front 2",
+   "quantity": "U",
+   "role": "room_vertical_profile_in_front_of_racks",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    2.565,
+    3.7,
+    0.58
+   ],
+   "measured": 1.0722,
+   "measured_std": 0.1458,
+   "measured_std_10min": 0.0352,
+   "model": 0.116,
+   "model_speed_with_k": 0.203,
+   "model_mean_speed": 0.116,
+   "diff": -0.956,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_11",
+   "name": "Front 3",
+   "quantity": "U",
+   "role": "room_vertical_profile_in_front_of_racks",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    2.565,
+    3.7,
+    0.81
+   ],
+   "measured": 1.0554,
+   "measured_std": 0.1368,
+   "measured_std_10min": 0.035,
+   "model": 0.082,
+   "model_speed_with_k": 0.188,
+   "model_mean_speed": 0.082,
+   "diff": -0.974,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_08",
+   "name": "Front 4",
+   "quantity": "U",
+   "role": "room_vertical_profile_in_front_of_racks",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    2.565,
+    3.7,
+    1.12
+   ],
+   "measured": 0.6475,
+   "measured_std": 0.1478,
+   "measured_std_10min": 0.0372,
+   "model": 0.068,
+   "model_speed_with_k": 0.18,
+   "model_mean_speed": 0.068,
+   "diff": -0.579,
+   "model_se": 0.0,
+   "direction_wander": false
+  },
+  {
+   "id": "V_16",
+   "name": "Front 5",
+   "quantity": "U",
+   "role": "room_vertical_profile_in_front_of_racks",
+   "kind": "validation",
+   "used_for_bc": false,
+   "point": [
+    2.565,
+    3.7,
+    1.56
+   ],
+   "measured": 0.8223,
+   "measured_std": 0.1152,
+   "measured_std_10min": 0.0256,
+   "model": 0.193,
+   "model_speed_with_k": 0.273,
+   "model_mean_speed": 0.193,
+   "diff": -0.629,
+   "model_se": 0.0,
+   "direction_wander": false
+  }
+ ],
+ "bc_check": {
+  "sensors": [
+   {
+    "name": "Cooling wall Front L",
+    "kind": "bc_input",
+    "quantity": "T",
+    "measured": 20.0393,
+    "model": 18.454,
+    "diff": -1.585
+   },
+   {
+    "name": "Cooling wall Front R",
+    "kind": "bc_input",
+    "quantity": "T",
+    "measured": 20.0063,
+    "model": 18.453,
+    "diff": -1.553
+   },
+   {
+    "name": "Cooling window Front L",
+    "kind": "bc_input",
+    "quantity": "T",
+    "measured": 23.4324,
+    "model": 21.996,
+    "diff": -1.437
+   },
+   {
+    "name": "Cooling window Front R",
+    "kind": "bc_input",
+    "quantity": "T",
+    "measured": 21.881,
+    "model": 21.995,
+    "diff": 0.114
+   },
+   {
+    "name": "Back cooling wall",
+    "kind": "closure_input",
+    "quantity": "T",
+    "measured": 24.7495,
+    "model": 24.116,
+    "diff": -0.634
+   },
+   {
+    "name": "Back cooling window",
+    "kind": "closure_input",
+    "quantity": "T",
+    "measured": 25.2062,
+    "model": 24.462,
+    "diff": -0.744
+   },
+   {
+    "name": "Cooling wall",
+    "kind": "bc_input",
+    "quantity": "U",
+    "measured": 1.8917,
+    "model": 2.493,
+    "diff": 0.602
+   },
+   {
+    "name": "Cooling window",
+    "kind": "bc_input",
+    "quantity": "U",
+    "measured": 1.3698,
+    "model": 1.488,
+    "diff": 0.119
+   }
+  ],
+  "fan_coils": [
+   {
+    "name": "wall",
+    "q_m3s": 0.283,
+    "slot_area_m2": 0.1125,
+    "slot_speed": 2.515,
+    "measured_discharge_speed": 2.498,
+    "momentum_N": 0.8505,
+    "momentum_target_N": 0.8449,
+    "anemometer_in_slot": true,
+    "instruments_in_slot": true
+   },
+   {
+    "name": "window",
+    "q_m3s": 0.2074,
+    "slot_area_m2": 0.1375,
+    "slot_speed": 1.509,
+    "measured_discharge_speed": 1.5,
+    "momentum_N": 0.3694,
+    "momentum_target_N": 0.3673,
+    "anemometer_in_slot": true,
+    "instruments_in_slot": true
+   }
+  ]
+ },
+ "heat_balance": {
+  "wall": {
+   "m_in": 0.33816,
+   "m_out": 0.33816,
+   "t_return_flux_mean": 24.81712,
+   "heat_W": 2177.97578
+  },
+  "window": {
+   "m_in": 0.24487,
+   "m_out": 0.24487,
+   "t_return_flux_mean": 24.72617,
+   "heat_W": 672.05062
+  },
+  "opening": {
+   "net_kg_s": 0.0,
+   "exchange_kg_s": 0.00258,
+   "heat_W": -0.26218
+  },
+  "total_heat_W": 2849.8,
+  "it_power_W": 2850.9,
+  "residual_W": 1.1,
+  "residual_fraction": 0.0004,
+  "supply_mass_error": 0.0,
+  "snapshots": 40
+ },
+ "convergence": {
+  "averaged_iterations": [
+   11100,
+   15000
+  ],
+  "snapshots": 40,
+  "settling": {
+   "level": 0.001,
+   "unit": 0.05,
+   "blocks": [
+    {
+     "first": 300,
+     "last": 500,
+     "ratio": 21.59
+    },
+    {
+     "first": 600,
+     "last": 800,
+     "ratio": 15.8
+    },
+    {
+     "first": 900,
+     "last": 1100,
+     "ratio": 8.44
+    },
+    {
+     "first": 1200,
+     "last": 1400,
+     "ratio": 8.51
+    },
+    {
+     "first": 1500,
+     "last": 1700,
+     "ratio": 8.5
+    },
+    {
+     "first": 1800,
+     "last": 2000,
+     "ratio": 9.28
+    },
+    {
+     "first": 2100,
+     "last": 2300,
+     "ratio": 8.93
+    },
+    {
+     "first": 2400,
+     "last": 2600,
+     "ratio": 9.29
+    },
+    {
+     "first": 2700,
+     "last": 2900,
+     "ratio": 9.68
+    },
+    {
+     "first": 3000,
+     "last": 3200,
+     "ratio": 8.72
+    },
+    {
+     "first": 3300,
+     "last": 3500,
+     "ratio": 7.23
+    },
+    {
+     "first": 3600,
+     "last": 3800,
+     "ratio": 5.71
+    },
+    {
+     "first": 3900,
+     "last": 4100,
+     "ratio": 4.74
+    },
+    {
+     "first": 4200,
+     "last": 4400,
+     "ratio": 3.41
+    },
+    {
+     "first": 4500,
+     "last": 4700,
+     "ratio": 2.77
+    },
+    {
+     "first": 4800,
+     "last": 5000,
+     "ratio": 2.05
+    },
+    {
+     "first": 5100,
+     "last": 5300,
+     "ratio": 1.61
+    },
+    {
+     "first": 5400,
+     "last": 5600,
+     "ratio": 1.54
+    },
+    {
+     "first": 5700,
+     "last": 5900,
+     "ratio": 1.39
+    },
+    {
+     "first": 6000,
+     "last": 6200,
+     "ratio": 1.17
+    },
+    {
+     "first": 6300,
+     "last": 6500,
+     "ratio": 0.99
+    },
+    {
+     "first": 6600,
+     "last": 6800,
+     "ratio": 0.89
+    },
+    {
+     "first": 6900,
+     "last": 7100,
+     "ratio": 0.8
+    },
+    {
+     "first": 7200,
+     "last": 7400,
+     "ratio": 0.69
+    },
+    {
+     "first": 7500,
+     "last": 7700,
+     "ratio": 0.56
+    },
+    {
+     "first": 7800,
+     "last": 8000,
+     "ratio": 0.47
+    },
+    {
+     "first": 8100,
+     "last": 8300,
+     "ratio": 0.43
+    },
+    {
+     "first": 8400,
+     "last": 8600,
+     "ratio": 0.38
+    },
+    {
+     "first": 8700,
+     "last": 8900,
+     "ratio": 0.31
+    },
+    {
+     "first": 9000,
+     "last": 9200,
+     "ratio": 0.24
+    },
+    {
+     "first": 9300,
+     "last": 9500,
+     "ratio": 0.23
+    },
+    {
+     "first": 9600,
+     "last": 9800,
+     "ratio": 0.22
+    },
+    {
+     "first": 9900,
+     "last": 10100,
+     "ratio": 0.19
+    },
+    {
+     "first": 10200,
+     "last": 10400,
+     "ratio": 0.15
+    },
+    {
+     "first": 10500,
+     "last": 10700,
+     "ratio": 0.12
+    },
+    {
+     "first": 10800,
+     "last": 11000,
+     "ratio": 0.09
+    }
+   ],
+   "limit": 1.35,
+   "settled_after": 5900,
+   "averaging_from": 11100,
+   "settled": true
+  },
+  "sampling_T": {
+   "max_se": 0.002,
+   "tau": 658.0,
+   "tau_measured": false,
+   "tau_lower_bound": true,
+   "n_eff": 3.6
+  },
+  "sampling_U": {
+   "max_se": 0.0,
+   "batch_ratio": 0.81,
+   "tau": 334.0,
+   "tau_measured": false,
+   "tau_lower_bound": true,
+   "n_eff": 6.5
+  },
+  "max_half_window_change_T": 0.005,
+  "final_residuals": {
+   "Ux": 2.604728e-07,
+   "Uy": 5.578785e-06,
+   "Uz": 5.436965e-06,
+   "h": 5.050858e-06,
+   "p_rgh": 0.002468416,
+   "epsilon": 5.740931e-06,
+   "k": 3.078351e-06
+  }
+ },
+ "history": {
+  "iterations": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600,
+   1700,
+   1800,
+   1900,
+   2000,
+   2100,
+   2200,
+   2300,
+   2400,
+   2500,
+   2600,
+   2700,
+   2800,
+   2900,
+   3000,
+   3100,
+   3200,
+   3300,
+   3400,
+   3500,
+   3600,
+   3700,
+   3800,
+   3900,
+   4000,
+   4100,
+   4200,
+   4300,
+   4400,
+   4500,
+   4600,
+   4700,
+   4800,
+   4900,
+   5000,
+   5100,
+   5200,
+   5300,
+   5400,
+   5500,
+   5600,
+   5700,
+   5800,
+   5900,
+   6000,
+   6100,
+   6200,
+   6300,
+   6400,
+   6500,
+   6600,
+   6700,
+   6800,
+   6900,
+   7000,
+   7100,
+   7200,
+   7300,
+   7400,
+   7500,
+   7600,
+   7700,
+   7800,
+   7900,
+   8000,
+   8100,
+   8200,
+   8300,
+   8400,
+   8500,
+   8600,
+   8700,
+   8800,
+   8900,
+   9000,
+   9100,
+   9200,
+   9300,
+   9400,
+   9500,
+   9600,
+   9700,
+   9800,
+   9900,
+   10000,
+   10100,
+   10200,
+   10300,
+   10400,
+   10500,
+   10600,
+   10700,
+   10800,
+   10900,
+   11000,
+   11100,
+   11200,
+   11300,
+   11400,
+   11500,
+   11600,
+   11700,
+   11800,
+   11900,
+   12000,
+   12100,
+   12200,
+   12300,
+   12400,
+   12500,
+   12600,
+   12700,
+   12800,
+   12900,
+   13000,
+   13100,
+   13200,
+   13300,
+   13400,
+   13500,
+   13600,
+   13700,
+   13800,
+   13900,
+   14000,
+   14100,
+   14200,
+   14300,
+   14400,
+   14500,
+   14600,
+   14700,
+   14800,
+   14900,
+   15000
+  ],
+  "rack_front_mean": [
+   24.403,
+   22.022,
+   22.654,
+   22.904,
+   23.005,
+   23.355,
+   23.414,
+   23.301,
+   23.237,
+   23.214,
+   23.204,
+   23.2,
+   23.131,
+   23.054,
+   23.026,
+   23.008,
+   22.991,
+   22.982,
+   22.978,
+   22.993,
+   23.013,
+   23.038,
+   23.067,
+   23.1,
+   23.121,
+   23.123,
+   23.102,
+   23.082,
+   23.065,
+   23.059,
+   23.066,
+   23.084,
+   23.109,
+   23.136,
+   23.164,
+   23.19,
+   23.211,
+   23.23,
+   23.245,
+   23.258,
+   23.27,
+   23.28,
+   23.287,
+   23.29,
+   23.292,
+   23.291,
+   23.29,
+   23.289,
+   23.288,
+   23.288,
+   23.286,
+   23.285,
+   23.283,
+   23.279,
+   23.275,
+   23.27,
+   23.265,
+   23.261,
+   23.258,
+   23.258,
+   23.259,
+   23.261,
+   23.264,
+   23.267,
+   23.271,
+   23.275,
+   23.279,
+   23.283,
+   23.285,
+   23.287,
+   23.289,
+   23.29,
+   23.291,
+   23.291,
+   23.291,
+   23.291,
+   23.292,
+   23.292,
+   23.292,
+   23.293,
+   23.294,
+   23.294,
+   23.295,
+   23.296,
+   23.297,
+   23.298,
+   23.299,
+   23.3,
+   23.3,
+   23.301,
+   23.301,
+   23.302,
+   23.302,
+   23.302,
+   23.302,
+   23.302,
+   23.302,
+   23.303,
+   23.303,
+   23.303,
+   23.303,
+   23.304,
+   23.304,
+   23.305,
+   23.305,
+   23.306,
+   23.306,
+   23.307,
+   23.307,
+   23.307,
+   23.307,
+   23.308,
+   23.308,
+   23.308,
+   23.308,
+   23.308,
+   23.308,
+   23.308,
+   23.308,
+   23.308,
+   23.308,
+   23.308,
+   23.309,
+   23.309,
+   23.309,
+   23.309,
+   23.309,
+   23.309,
+   23.309,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.31,
+   23.311,
+   23.311,
+   23.311
+  ]
+ },
+ "paper_fig7b": {
+  "source": "Sarikaya et al., Scientific Reports 15:24952 (2025), doi 10.1038/s41598-025-11048-0, Fig. 7b (AAU mean inlet temperature per rack). Values read from the figure pixels (about +/-0.02 K); the paper gives only the average absolute difference, 1.6 C.",
+  "measured_C": {
+   "R2": 23.38,
+   "R3": 23.32,
+   "R4": 23.34,
+   "R5": 24.18,
+   "R6": 23.25
+  },
+  "cfd_C": {
+   "R2": 21.69,
+   "R3": 22.08,
+   "R4": 21.84,
+   "R5": 21.9,
+   "R6": 21.89
+  }
+ },
+ "inputs": {
+  "fan_coils": "speed_weighted",
+  "supply_temperature": "speed_weighted",
+  "airflow_scale": 1.0,
+  "discharge": "slot",
+  "jet_speed": "momentum",
+  "power_per": "entry",
+  "heated_depth": 0.35,
+  "blank_empty_fronts": false,
+  "turbulence_model": "kEpsilon",
+  "cell_size": 0.05,
+  "iterations": 15000,
+  "scored_mesh": true,
+  "params_file": "/home/user/dc-cfd/04_aau_validation/aau_params.yaml",
+  "params_file_sha256": "e123dff3b80a8cdedd6a4b9fc07897a01be8645e5bbb88d5b5a4cba23f8ad436",
+  "overrides": [
+   "period=p50"
+  ],
+  "physics_sha256": "3d3dda07c922d82c0de3c1f863bd0f95b75b943cce6a9f754bc5495d14c79b80",
+  "physics_sha256_without_period": "3797096ccff0b2837dc5ea8cb458b2e38627c1879f33a8015eaed44c180dfb62",
+  "file_sha256": {
+   "04_aau_validation/aau_case.py": "7b45ee4e280005d278d33532bb54f734015acfaaa3feab6cfff64b11dd15fdf0",
+   "04_aau_validation/aau_post.py": "2691a75b55bf5330d0405976bb3e171421209f7b9af16eb22fd91cd5e605f3b5",
+   "04_aau_validation/run_aau.py": "c0a57ae3843fb71237929eaac99192d1f5d04eda670a62a39b1ebfa86d5ffe6e",
+   "04_aau_validation/make_inputs.py": "5eb74bc596551991d8735f6bb6e94bc88c9a30762e32bd80cb262ea6563f07c3",
+   "04_aau_validation/data/sensors.csv": "65ec63f01f8b939db24a67d841840676eeb5e425b8eac1a0aa199f3264a04b30",
+   "04_aau_validation/data/measured_p50.json": "44bebdfa1688a5898cd7fb8df96b26ff430998ac2bee3cf2aff0ffe5b880aca3",
+   "04_aau_validation/data/paper_fig7b_digitised.json": "9e15b5ab5f06dc55d57674be99af14ba5127183bf6cc77af69d2a9ca3199d9c7",
+   "01_hot_cold_aisle/foamcase.py": "0799ed347c8e2933a94da9e0f77045edfdcbaf0a0b9aef7a9508f57d2c544425",
+   "01_hot_cold_aisle/post.py": "1f4f98f4780cf6a8ce29cd51123ebf01b828c1913b486bb6ff0e05a9933b8229",
+   "01_hot_cold_aisle/run.py": "5e914851aed60ccc31fcc826fcb543625ecf8dbd6ea5ff489c2655020a49e515"
+  }
+ }
+}

@@ -1,0 +1,65 @@
+id,name,quantity,role,kind,x,y,z,measured,measured_std_10min,model,model_se,model_minus_measured,model_speed_with_k,model_mean_speed
+T_m2c7,Rack1 front,T,rack_front_inlet,validation,1.935,1.25,1.19,23.7583,0.2701,23.4,0.007,-0.359,,
+T_m1c1,Rack2 front,T,rack_front_inlet,validation,1.935,1.87,1.19,23.6204,0.2822,23.171,0.008,-0.45,,
+T_m1c8,Rack3 front,T,rack_front_inlet,validation,1.935,2.46,1.19,23.5455,0.3223,22.859,0.006,-0.687,,
+T_m1c6,Rack4 front,T,rack_front_inlet,validation,1.935,3.06,1.19,23.449,0.3378,22.803,0.005,-0.646,,
+T_m1c7,Rack6 front,T,rack_front_inlet,validation,1.935,4.26,1.19,23.3498,0.3238,23.654,0.007,0.304,,
+T_m7c3,Rack1 back 1,T,rack_rear_outlet,validation,0.865,1.307,0.83,23.8491,0.1687,23.031,0.006,-0.818,,
+T_m7c2,Rack1 back 2,T,rack_rear_outlet,validation,0.865,1.307,1.8,25.695,0.1454,24.405,0.007,-1.29,,
+T_m6c1,Rack2 back 1,T,rack_rear_outlet,validation,1.115,1.91,0.78,25.3617,0.1419,25.314,0.007,-0.048,,
+T_m7c4,Rack2 back 2,T,rack_rear_outlet,validation,1.115,1.91,1.76,28.3263,0.1522,26.493,0.006,-1.833,,
+T_m6c3,Rack3 back 1,T,rack_rear_outlet,validation,1.115,2.51,0.78,25.5878,0.1804,23.75,0.004,-1.837,,
+T_m6c2,Rack3 back 2,T,rack_rear_outlet,validation,1.115,2.51,1.76,27.3626,0.1405,24.634,0.005,-2.729,,
+T_m5c4,Rack4 back 1,T,rack_rear_outlet,validation,1.115,3.11,0.76,26.433,0.2335,23.876,0.011,-2.557,,
+T_m6c4,Rack4 back 2,T,rack_rear_outlet,validation,1.115,3.11,1.76,27.7763,0.1644,26.132,0.005,-1.644,,
+T_m1c2,Rack6 back 1,T,rack_rear_outlet,validation,1.115,4.32,0.74,23.4422,0.1954,23.105,0.006,-0.337,,
+T_m2c3,Rack6 back 2,T,rack_rear_outlet,validation,1.115,4.32,1.76,27.5545,0.1527,25.998,0.005,-1.556,,
+T_m1c3,Rack5 front 1,T,rack_front_inlet,validation,1.935,3.66,0.36,22.7422,0.4706,22.811,0.004,0.069,,
+T_m1c4,Rack5 front 2,T,rack_front_inlet,validation,1.935,3.66,0.89,23.2087,0.393,23.132,0.005,-0.076,,
+T_m1c5,Rack5 front 3,T,rack_front_inlet,validation,1.935,3.66,1.54,23.8329,0.2916,23.718,0.006,-0.114,,
+T_m7c1,Rack5 front 4,T,rack_front_inlet,validation,1.935,3.66,1.91,28.2059,0.2148,25.508,0.007,-2.698,,
+T_m2c8,Rack5 back L1,T,rack_rear_outlet,validation,1.115,3.84,0.3,24.3757,0.1632,24.038,0.003,-0.338,,
+T_m3c4,Rack5 back R1,T,rack_rear_outlet,validation,1.115,3.57,0.3,24.6211,0.1251,23.198,0.006,-1.423,,
+T_m2c6,Rack5 back L2,T,rack_rear_outlet,validation,1.115,3.71,0.53,29.6613,0.2254,24.321,0.007,-5.34,,
+T_m3c8,Rack5 back R2,T,rack_rear_outlet,validation,1.115,3.51,0.53,25.8311,0.148,23.378,0.008,-2.453,,
+T_m2c2,Rack5 back L3,T,rack_rear_outlet,validation,1.115,3.84,0.76,27.1473,0.2757,25.885,0.003,-1.262,,
+T_m3c5,Rack5 back R3,T,rack_rear_outlet,validation,1.115,3.57,0.76,28.4735,0.3134,23.981,0.012,-4.493,,
+T_m2c5,Rack5 back L4,T,rack_rear_outlet,validation,1.115,3.71,0.93,29.3802,0.2523,25.662,0.008,-3.718,,
+T_m4c6,Rack5 back R4,T,rack_rear_outlet,validation,1.115,3.51,0.93,28.0896,0.2766,24.315,0.015,-3.775,,
+T_m2c1,Rack5 back L5,T,rack_rear_outlet,validation,1.115,3.84,1.15,29.6954,0.2182,26.702,0.002,-2.994,,
+T_m4c8,Rack5 back R5,T,rack_rear_outlet,validation,1.115,3.57,1.15,29.5153,0.2337,25.28,0.014,-4.235,,
+T_m2c4,Rack5 back L6,T,rack_rear_outlet,validation,1.115,3.71,1.34,30.2056,0.2098,26.721,0.006,-3.485,,
+T_m4c7,Rack5 back R6,T,rack_rear_outlet,validation,1.115,3.51,1.34,29.4899,0.2224,25.775,0.014,-3.715,,
+T_m3c3,Rack5 back L7,T,rack_rear_outlet,validation,1.115,3.84,1.56,30.1787,0.1587,27.517,0.003,-2.662,,
+T_m5c1,Rack5 back R7,T,rack_rear_outlet,validation,1.115,3.57,1.56,30.306,0.2422,26.84,0.009,-3.466,,
+T_m3c6,Rack5 back L8,T,rack_rear_outlet,validation,1.115,3.71,1.73,30.3435,0.1657,28.075,0.005,-2.269,,
+T_m5c2,Rack5 back R8,T,rack_rear_outlet,validation,1.115,3.51,1.73,30.3791,0.2252,27.754,0.008,-2.626,,
+T_m3c7,Rack5 back L9,T,rack_rear_outlet,validation,1.115,3.84,1.92,31.285,0.1661,29.118,0.005,-2.167,,
+T_m5c3,Rack5 back R9,T,rack_rear_outlet,validation,1.115,3.57,1.92,30.6033,0.178,28.953,0.005,-1.65,,
+T_m8c2,Cooling wall Front L,T,fancoil_supply,bc_input,1.185,1.7,2.76,20.6356,1.1227,19.288,,-1.347,,
+T_m8c1,Cooling wall Front R,T,fancoil_supply,bc_input,1.185,2.32,2.76,20.5658,1.1356,19.288,,-1.278,,
+T_m8c4,Cooling window Front L,T,fancoil_supply,bc_input,1.185,4.37,2.76,22.2358,0.9555,21.11,,-1.126,,
+T_m8c3,Cooling window Front R,T,fancoil_supply,bc_input,1.185,4.96,2.76,21.2431,0.9941,21.087,,-0.156,,
+T_m3c2,Back cooling wall,T,fancoil_return,closure_input,0.54,2.1,2.76,24.6776,0.1931,24.453,,-0.224,,
+T_m3c1,Back cooling window,T,fancoil_return,closure_input,0.54,4.65,2.76,24.8249,0.288,24.206,,-0.619,,
+T_m4c1,Gradient 1,T,room_vertical_profile_behind_racks,validation,0.27,3.77,0.3,23.0593,0.1974,22.936,0.006,-0.124,,
+T_m4c2,Gradient 2,T,room_vertical_profile_behind_racks,validation,0.27,3.77,0.84,23.5392,0.2259,23.005,0.006,-0.534,,
+T_m4c3,Gradient 3,T,room_vertical_profile_behind_racks,validation,0.27,3.77,1.33,24.0077,0.1923,23.096,0.006,-0.912,,
+T_m4c5,Gradient 4,T,room_vertical_profile_behind_racks,validation,0.27,3.77,1.84,24.4788,0.147,23.354,0.004,-1.125,,
+T_m4c4,Gradient 5,T,room_vertical_profile_behind_racks,validation,0.27,3.77,2.3,24.7432,0.1846,24.907,0.005,0.164,,
+V_01,Cooling wall,U,fancoil_supply_jet,bc_input,1.2,2.18,2.72,1.9127,0.3,2.478,,0.565,2.523,2.478
+V_12,Cooling window,U,fancoil_supply_jet,bc_input,1.2,4.68,2.72,1.3675,0.1108,1.479,,0.112,1.506,1.479
+V_02,Mount L 1,U,rear_zone_below_fancoil_intake,validation,0.34,1.74,2.35,0.892,0.0402,0.318,0.0,-0.574,0.347,0.318
+V_03,Mount L 2,U,rear_zone_below_fancoil_intake,validation,0.43,1.74,2.35,0.9207,0.0393,0.3,0.0,-0.621,0.333,0.3
+V_04,Mount L 3,U,rear_zone_below_fancoil_intake,validation,0.52,1.74,2.35,1.0061,0.0376,0.287,0.0,-0.719,0.325,0.287
+V_13,Mount M 1,U,rear_zone_below_fancoil_intake,validation,0.34,3.18,2.35,1.011,0.0189,0.08,0.0,-0.931,0.195,0.08
+V_05,Mount M 2,U,rear_zone_below_fancoil_intake,validation,0.43,3.18,2.35,1.0911,0.0324,0.134,0.0,-0.957,0.22,0.134
+V_06,Mount M 3,U,rear_zone_below_fancoil_intake,validation,0.52,3.18,2.35,1.063,0.0185,0.19,0.0,-0.873,0.261,0.19
+V_15,Mount R 1,U,rear_zone_below_fancoil_intake,validation,0.34,4.59,2.35,1.1076,0.0317,0.093,0.0,-1.015,0.178,0.093
+V_14,Mount R 2,U,rear_zone_below_fancoil_intake,validation,0.43,4.59,2.35,0.9026,0.0395,0.089,0.0,-0.813,0.193,0.089
+V_07,Mount R 3,U,rear_zone_below_fancoil_intake,validation,0.52,4.59,2.35,1.0171,0.0356,0.105,0.0,-0.912,0.208,0.105
+V_09,Front 1,U,room_vertical_profile_in_front_of_racks,validation,2.565,3.7,0.45,0.9479,0.0465,0.176,0.0,-0.772,0.231,0.176
+V_10,Front 2,U,room_vertical_profile_in_front_of_racks,validation,2.565,3.7,0.58,1.0868,0.0373,0.118,0.0,-0.968,0.193,0.118
+V_11,Front 3,U,room_vertical_profile_in_front_of_racks,validation,2.565,3.7,0.81,1.0702,0.0355,0.05,0.0,-1.02,0.163,0.05
+V_08,Front 4,U,room_vertical_profile_in_front_of_racks,validation,2.565,3.7,1.12,0.6883,0.039,0.073,0.0,-0.615,0.19,0.073
+V_16,Front 5,U,room_vertical_profile_in_front_of_racks,validation,2.565,3.7,1.56,0.8368,0.0265,0.249,0.0,-0.588,0.324,0.249

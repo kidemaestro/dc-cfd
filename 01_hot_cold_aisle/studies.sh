@@ -36,6 +36,11 @@ SCENARIOS=(
   "rdhx|--set special_racks.0.rear_door_fraction=0.8"
   "liq135|--set special_racks.0.power_kw=135 --set special_racks.0.liquid_fraction=0.9 --set special_racks.0.delta_t=15"
   "liq227|--set special_racks.0.power_kw=227 --set special_racks.0.liquid_fraction=0.96 --set special_racks.0.delta_t=15"
+  # liquid racks: the higher vendor air share (15 %) and the air-side temperature rise
+  "liq135_l85|--set special_racks.0.power_kw=135 --set special_racks.0.liquid_fraction=0.85 --set special_racks.0.delta_t=15"
+  "liq155_l85|--set special_racks.0.power_kw=155 --set special_racks.0.liquid_fraction=0.85 --set special_racks.0.delta_t=15"
+  "liq135_dt10|--set special_racks.0.power_kw=135 --set special_racks.0.liquid_fraction=0.9 --set special_racks.0.delta_t=10"
+  "liq135_dt20|--set special_racks.0.power_kw=135 --set special_racks.0.liquid_fraction=0.9 --set special_racks.0.delta_t=20"
 )
 
 CHECKS=(
@@ -51,6 +56,11 @@ CHECKS=(
   "leg25_c16|--set special_racks=[] --set tiles.open_fraction=0.25 --set tiles.momentum_factor=1.6"
   "leg25_m15|--set special_racks=[] --set tiles.open_fraction=0.25 --set mesh.cell_size=0.15"
   "leg25_m075|--set special_racks=[] --set tiles.open_fraction=0.25 --set mesh.cell_size=0.075 --set solver.iterations=8000"
+  # the same two settings with the 40 % tiles of the scenarios, legacy room and baseline
+  "legacy_h30|--set special_racks=[] --set tiles.jet_height=0.30"
+  "legacy_c16|--set special_racks=[] --set tiles.momentum_factor=1.6"
+  "base_h30|--set tiles.jet_height=0.30"
+  "base_c16|--set tiles.momentum_factor=1.6"
   # rack fan stiffness and turbulence model
   "base_dp150|--set solver.rack_pressure_drop_pa=150"
   "base_dp600|--set solver.rack_pressure_drop_pa=600"
