@@ -1,5 +1,12 @@
 # dc-cfd: data centre cooling models for Gulf conditions
 
+## ▶ [Open the interactive 3D explorer](https://kidemaestro.github.io/dc-cfd/)
+
+[![The explorer: a 3D view of the server room with temperature slices, air tracers and the scenario panel](viewer/preview.png)](https://kidemaestro.github.io/dc-cfd/)
+
+Runs in the browser, nothing to install. Rotate the room, follow the air, move the
+temperature slices and click a rack.
+
 Small, laptop-sized thermal and airflow models of AI data centre cooling, built
 with free tools (OpenFOAM + Python). Each step is one folder with one parameter
 file and one command that returns images and numbers.
@@ -10,7 +17,7 @@ file and one command that returns images and numbers.
 | 2. GPU cold plate, liquid microchannels, parameter sweep | – | next |
 | 3. Chiller-free hours and water use for Gulf climates | `03_gulf_free_cooling/` | working, first version |
 | 4. The same server block and solver, at given airflows, checked against a measured server room (Aalborg University open data) | `04_aau_validation/` | scored as a measurement-conditioned benchmark: rack inlets 0.67 K off at idle (mesh check passed narrowly) and 0.47 to 0.56 K at four load steps; rack exhausts 1.5 to 4.3 K low, more at higher load; air speeds far too low |
-| 3D / 2D explorer page for the results | `viewer/` | working |
+| 3D / 2D explorer page for the results ([open it](https://kidemaestro.github.io/dc-cfd/)) | `viewer/` | working |
 
 **Read this first.** These are model results, not measurements. The step-1 room
 model passes its own consistency checks (listed below) but has not been compared
@@ -197,7 +204,9 @@ land in `comparisons/`. The runs must exist (the four above are made by
 `viewer/index.html` is a single page: a 3D view of the room with air tracers and
 temperature slices, a 2D slice view, the rack table, the study charts, how the
 model works, how it was checked, and the sources. It reads the files in
-`viewer/data/` and `viewer/img/`, which are included. To look at it, from the
+`viewer/data/` and `viewer/img/`, which are included. It is online at
+https://kidemaestro.github.io/dc-cfd/ (published from `viewer/` by
+`.github/workflows/pages.yml` on every change to it). To run it yourself, from the
 project's top folder (`cd ..` if you are still in `01_hot_cold_aisle`):
 
 ```bash
@@ -530,6 +539,7 @@ folder under `runs/` when it is no longer needed.
 viewer/
   index.html       the explorer page
   build_data.py    collects run results into viewer/data and viewer/img
+  preview.png      the picture at the top of this page
 examples/          figures of the baseline and legacy runs, the comparison images (including
                    tile_settings.png) and review_rounds.png
 requirements.txt   Python packages
