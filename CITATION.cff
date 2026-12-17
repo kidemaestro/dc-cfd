@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these models or results, please cite them as below."
+type: software
+title: "dc-cfd: data centre cooling models for Gulf conditions"
+authors:
+  - family-names: Dakic
+    given-names: Dejan
+license: MIT
+repository-code: "https://github.com/kidemaestro/dc-cfd"
+url: "https://kidemaestro.github.io/dc-cfd/"
