@@ -7,6 +7,9 @@
 Runs in the browser, nothing to install. Rotate the room, follow the air, move the
 temperature slices and click a rack.
 
+Archived on Zenodo: [DOI 10.5281/zenodo.25330561](https://doi.org/10.5281/zenodo.25330561)
+(all versions). The v1.0.0 release is [DOI 10.5281/zenodo.25330562](https://doi.org/10.5281/zenodo.25330562).
+
 Small, laptop-sized thermal and airflow models of AI data centre cooling, built
 with free tools (OpenFOAM + Python). Each step is one folder with one parameter
 file and one command that returns images and numbers.
